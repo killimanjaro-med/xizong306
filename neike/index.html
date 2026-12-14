@@ -86,7 +86,7 @@ mark{background:#fef08a;padding:0 2px;border-radius:3px}
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
   <div class="tabs">
-    <a href="../西综306题库/index.html">西综 306</a>
+    <a id="lnkWest" href="../西综306题库/index.html">西综 306</a>
     <a class="on" href="#">人卫内科</a>
   </div>
 </header>
@@ -334,6 +334,14 @@ document.addEventListener('keydown', e=>{
 renderTree();
 document.getElementById('mSeq').classList.add('on');
 rebuild();
+
+/* 西综入口按宿主自动切换：本地发布副本 / GitHub Pages / 豆包网页 */
+(function(){
+  var a = document.getElementById('lnkWest'); if(!a) return;
+  var h = location.hostname || '';
+  if(h.indexOf('github.io') >= 0){ a.href = '../index.html'; }
+  else if(h.indexOf('doubao.link') >= 0){ a.href = 'https://4mqy471r2z7cu.doubao.link/app/app_17kyu98b90w'; }
+})();
 </script>
 </body>
 </html>
