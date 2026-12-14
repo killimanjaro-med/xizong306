@@ -10,7 +10,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .wrap{max-width:1120px;margin:24px auto;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.panel,.question{background:var(--card);border:1px solid var(--line);border-radius:15px}.stat{padding:14px 17px}.stat b{display:block;font-size:25px}.stat small{color:var(--muted)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab,button,.filelabel{border:0;border-radius:9px;padding:9px 14px;cursor:pointer;font:inherit}.tab{background:#e9edf5;color:#46536a}.tab.active{background:var(--blue);color:#fff}button.primary,.filelabel{background:var(--blue);color:#fff}button.soft{background:var(--blue2);color:var(--blue)}button.ghost{background:#f0f2f6;color:#46536a}button.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
 .panel{padding:18px;margin-bottom:16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar select,.toolbar input,.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:inherit}.toolbar input{flex:1;min-width:180px}
-.question{padding:24px;margin:14px 0}.qmeta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}.pill{background:#f0f3f8;border-radius:99px;padding:3px 9px}.pill.warn{background:#fff6e5;color:var(--gold)}.qtitle{font-size:19px;font-weight:700;margin:18px 0;white-space:pre-wrap;line-height:1.6}.qno{display:inline-block;background:var(--blue);color:#fff;border-radius:7px;padding:1px 9px;margin-right:8px;font-size:15px;font-weight:800;vertical-align:2px}.option{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;margin:9px 0;cursor:pointer}.option:hover{border-color:#9bb2f7;background:#fafbff}.option.selected{border-color:var(--blue);background:var(--blue2)}.option.correct{border-color:#8bc8ad;background:#effaf4}.option.wrong{border-color:#e6a0a0;background:#fff3f3}.letter{font-weight:800;color:var(--blue);min-width:22px}.explain{margin-top:18px;padding:15px;border-radius:11px;background:#f6f8fc;border-left:4px solid var(--blue)}.explain h4{margin:0 0 6px}.explain .actions{margin-top:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.muted{color:var(--muted)}.hidden{display:none!important}.field{display:grid;gap:6px;margin:12px 0}.field textarea{min-height:95px;resize:vertical}.field label{font-weight:650}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.empty{text-align:center;padding:45px 15px;color:var(--muted)}.table{width:100%;border-collapse:collapse}.table td,.table th{padding:10px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted);font-size:13px}
+.question{padding:24px;margin:14px 0}.qmeta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}.pill{background:#f0f3f8;border-radius:99px;padding:3px 9px}.pill.warn{background:#fff6e5;color:var(--gold)}.qtitle{font-size:19px;font-weight:700;margin:18px 0;white-space:pre-wrap;line-height:1.6}.qno{display:inline-block;background:var(--blue);color:#fff;border-radius:7px;padding:1px 9px;margin-right:8px;font-size:15px;font-weight:800;vertical-align:2px}.pill.focusTag{background:#fff4dc;color:#a9711c;border:1px solid #f0d9a8;font-weight:700}.question.focus{border-left:5px solid #e0a52e}.fstar{color:#e0a52e;font-weight:900}.cardcell.focus{border-color:#e3b155;color:#a9711c;font-weight:700}.liststar{color:#e0a52e;margin-right:4px}.option{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;margin:9px 0;cursor:pointer}.option:hover{border-color:#9bb2f7;background:#fafbff}.option.selected{border-color:var(--blue);background:var(--blue2)}.option.correct{border-color:#8bc8ad;background:#effaf4}.option.wrong{border-color:#e6a0a0;background:#fff3f3}.letter{font-weight:800;color:var(--blue);min-width:22px}.explain{margin-top:18px;padding:15px;border-radius:11px;background:#f6f8fc;border-left:4px solid var(--blue)}.explain h4{margin:0 0 6px}.explain .actions{margin-top:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.muted{color:var(--muted)}.hidden{display:none!important}.field{display:grid;gap:6px;margin:12px 0}.field textarea{min-height:95px;resize:vertical}.field label{font-weight:650}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.empty{text-align:center;padding:45px 15px;color:var(--muted)}.table{width:100%;border-collapse:collapse}.table td,.table th{padding:10px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted);font-size:13px}
 .progress{height:8px;background:#edf0f5;border-radius:9px;overflow:hidden;margin:10px 0 0}.progress i{display:block;height:100%;background:var(--blue)}
 .exambar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
 .timer{font-weight:800;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:.5px}.timer.warn{color:var(--red)}
@@ -61,7 +61,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
   <select id="topicFilter"><option value="">全部考点</option></select>
   <select id="typeFilter"><option value="">全部题型</option><option>单选题</option><option>多选题</option></select>
   <select id="secFilter"><option value="">全部题型分类</option><option value="A1">A 型题（1~40，1.5 分）</option><option value="A2">A 型题（41 起，2 分）</option><option value="B">B 型题（1.5 分，两题一组）</option><option value="X">X 型题（2 分，多选）</option></select>
-  <select id="modeFilter"><option value="all">全部题目</option><option value="unanswered">未做题</option><option value="wrong">只看错题</option><option value="random">随机抽题</option></select>
+  <select id="modeFilter"><option value="all">全部题目</option><option value="unanswered">未做题</option><option value="wrong">只看错题</option><option value="focus">只看重点题</option><option value="random">随机抽题</option></select>
   <input id="searchBox" placeholder="搜索题干 / 关键词">
   <button class="soft" id="resetFilters">重置筛选</button>
  </div>
@@ -142,6 +142,27 @@ function secOf(q){
 }
 function weightOf(q){return secOf(q).per}
 function qNoTag(q){return qNum(q)?`<span class="qno">第 ${qNum(q)} 题</span>`:""}
+// ===== 重点题标记（用户从老师勾选的重点题清单录入；按「试卷 + 卷面题号」匹配）=====
+const FOCUS_TEXT={
+  "四套卷（一）":"1,2,4,5,6,14,15,17,22,24,29,33,35,52,54,57,65,67,68,73-75,77,87,88,93-95,98,100-102,104,106-107,122,123,130,131,134,135,137,138,140-143,145-150,153,161-164",
+  "四套卷（二）":"1,3,8,11,13-16,18-20,22-27,32,35,38,40,46,47,50,51,54,56,58,60,61,62,64,66,76-78,79-81,82-84,85-87,93-94,95-97,98-100,103-105,106-107,120,122-124,126,127,130-133,136-146,151,152,156-158,160,163-165",
+  "四套卷（三）":"1,3,5,6,11,14,17,19,21,22,24,25,31,36,38,43,55,57,59,63,67,75,84,85-87,88-90,93-94,95-97,103,104,105-107,121,131,134,135,150,152,153,156,157,160,162"
+};
+const FOCUS_CACHE={};
+function focusHas(sub,n){
+  if(!FOCUS_CACHE[sub]){
+    const s=new Set();
+    String(FOCUS_TEXT[sub]||"").split(",").forEach(p=>{
+      p=p.trim();if(!p)return;
+      const m=p.split("-").map(Number);
+      if(m.length===2){for(let i=m[0];i<=m[1];i++)s.add(i)}else s.add(m[0]);
+    });
+    FOCUS_CACHE[sub]=s;
+  }
+  return FOCUS_CACHE[sub].has(n);
+}
+function isFocus(q){return !!q&&focusHas(q.subject,qNum(q))}
+function focusTag(q){return isFocus(q)?'<span class="pill focusTag">★ 重点</span>':""}
 function bPartner(q){
   if(!q)return null;
   const s=secOf(q);
@@ -195,7 +216,8 @@ function buildPool(){
   pool=db.questions.filter(x=>(!sub||x.subject===sub)&&(!topic||(x.topic||"其他·未分类")===topic)&&(!type||x.type===type)&&(!sec||secOf(x).key===sec)
     &&(!kw||((x.question||"")+" "+Object.values(x.options||{}).join(" ")).toLowerCase().includes(kw))
     &&(mode!=="unanswered"||!db.answers[x.id])
-    &&(mode!=="wrong"||db.wrong.includes(x.id)));
+    &&(mode!=="wrong"||db.wrong.includes(x.id))
+    &&(mode!=="focus"||isFocus(x)));
   if(mode==="random")pool=pool.sort(()=>Math.random()-.5);
   idx=0;selected=[];revealed=false;retryId=null;fillId=null;bSel={};renderQuestion();
 }
@@ -231,9 +253,9 @@ function renderQuestion(){
   const extraBtn=`<button class="ghost" id="fillAnswer">${hasStd?"改答案":"补录答案"}</button>`;
   const answeredPill=ans?'<span class="pill">已作答</span>':'';
   const sec=secOf(q);
-  area.innerHTML=`<div class="qmeta"><span class="pill">${esc(q.subject||"未分类")}</span>${q.topic?`<span class="pill">${esc(q.topic)}</span>`:""}<span class="pill">${esc(sec.name)} · 每小题 ${sec.per} 分</span><span class="pill">第 ${idx+1} / ${pool.length} 题</span>${answeredPill}${pillNoAns}</div>
+  area.innerHTML=`<div class="qmeta"><span class="pill">${esc(q.subject||"未分类")}</span>${q.topic?`<span class="pill">${esc(q.topic)}</span>`:""}${focusTag(q)}<span class="pill">${esc(sec.name)} · 每小题 ${sec.per} 分</span><span class="pill">第 ${idx+1} / ${pool.length} 题</span>${answeredPill}${pillNoAns}</div>
 <div class="sectionbar"><b>${esc(sec.name)}</b>　第 ${sec.from}~${sec.to} 小题 · 每小题 ${sec.per} 分　|　${esc(sec.note)}</div>
-<article class="question"><div class="qtitle">${qNoTag(q)}${esc(q.question)}</div><div id="opts">${optHtml}</div>
+<article class="question ${isFocus(q)?"focus":""}"><div class="qtitle">${qNoTag(q)}${esc(q.question)}</div><div id="opts">${optHtml}</div>
 <div class="actions"><button class="primary" id="submitAnswer" ${revealed?"disabled":""}>提交答案</button>${hasStd?'<button class="soft" id="showAnswer">查看答案</button>':''}${extraBtn}<button class="ghost" id="favBtn">${isFav?"★ 已收藏":"☆ 收藏"}</button></div><div id="feedback"></div></article>
 <div class="progress"><i style="width:${Math.max(2,Math.round((idx+1)/pool.length*100))}%"></i></div>
 <div class="actions"><button class="ghost" id="prevBtn" ${idx===0?"disabled":""}>上一题</button><button class="primary" id="nextBtn">${idx===pool.length-1?"完成本组":"下一题"}</button><span class="muted">快捷键：← → 切题 · A–E / 1–5 选项 · 空格或回车提交</span></div>`;
@@ -289,7 +311,7 @@ function bCardHtml(q){
   }
   const btn=shown?`<button class="ghost" data-retry="${esc(q.id)}">重做本题</button>`:`<button class="primary" data-submit="${esc(q.id)}">提交第 ${qNum(q)} 题</button>`;
   const note=shown&&q.explanation?`<div class="muted" style="margin-top:6px">${esc(q.explanation)}</div>`:"";
-  return `<div class="bcard ${shown?"done":""}" data-id="${esc(q.id)}"><div class="bhead"><span class="bno">${qNum(q)}</span>${esc(q.question)}</div><div class="bchips">${chips}</div>${btn}${res}${note}</div>`;
+  return `<div class="bcard ${shown?"done":""}" data-id="${esc(q.id)}"><div class="bhead"><span class="bno">${qNum(q)}</span>${isFocus(q)?'<span class="fstar">★</span> ':""}${esc(q.question)}</div><div class="bchips">${chips}</div>${btn}${res}${note}</div>`;
 }
 function renderBPair(pair){
   const a=pair[0],b=pair[1],sec=secOf(a);
@@ -297,7 +319,7 @@ function renderBPair(pair){
   const ia=pool.findIndex(x=>x.id===a.id),ib=pool.findIndex(x=>x.id===b.id);
   const at=(ia>=0?ia:(ib>=0?ib:idx));
   const area=document.getElementById("questionArea");
-  area.innerHTML=`<div class="qmeta"><span class="pill">${esc(a.subject||"未分类")}</span>${a.topic?`<span class="pill">${esc(a.topic)}</span>`:""}<span class="pill">${esc(sec.name)} · 每小题 ${sec.per} 分</span><span class="pill">第 ${at+1}–${Math.min(at+2,pool.length)} / ${pool.length} 题</span></div>
+  area.innerHTML=`<div class="qmeta"><span class="pill">${esc(a.subject||"未分类")}</span>${a.topic?`<span class="pill">${esc(a.topic)}</span>`:""}${focusTag(a)}<span class="pill">${esc(sec.name)} · 每小题 ${sec.per} 分</span><span class="pill">第 ${at+1}–${Math.min(at+2,pool.length)} / ${pool.length} 题</span></div>
 <div class="sectionbar"><b>${esc(sec.name)}</b>　第 ${sec.from}~${sec.to} 小题 · 每小题 ${sec.per} 分　|　${esc(sec.note)}</div>
 <article class="question"><div class="bshared"><div class="h">共用备选答案（下面的题都从这组里选）</div>${shared}</div>${bCardHtml(a)}${bCardHtml(b)}
 <div class="actions"><button class="ghost" id="favBtn">${db.favs.includes(a.id)?"★ 已收藏":"☆ 收藏"}（本组）</button></div></article>
@@ -396,7 +418,7 @@ function renderList(which){
   const el=document.getElementById(which==="wrong"?"wrongList":"favList");
   const qs=ids.map(id=>db.questions.find(q=>q.id===id)).filter(Boolean);
   if(!qs.length){el.innerHTML='<div class="empty">这里暂时没有题目</div>';return}
-  el.innerHTML=qs.map(q=>`<div class="panel" data-id="${esc(q.id)}"><b>${qNoTag(q)}${esc(q.question)}</b><p class="muted">${esc(q.subject||"未分类")} · ${esc(q.type||"单选题")} · ${q.answer?"答案 "+esc(letters(q.answer).split("").join("、")):"暂无答案"}</p><div class="actions"><button class="soft" data-act="go">去练习（重做）</button><button class="ghost" data-act="rm">移除</button></div></div>`).join("");
+  el.innerHTML=qs.map(q=>`<div class="panel" data-id="${esc(q.id)}"><b>${isFocus(q)?'<span class="liststar">★</span>':""}${qNoTag(q)}${esc(q.question)}</b><p class="muted">${esc(q.subject||"未分类")} · ${esc(q.type||"单选题")} · ${q.answer?"答案 "+esc(letters(q.answer).split("").join("、")):"暂无答案"}</p><div class="actions"><button class="soft" data-act="go">去练习（重做）</button><button class="ghost" data-act="rm">移除</button></div></div>`).join("");
   el.querySelectorAll("button[data-act]").forEach(b=>{
     const id=b.closest(".panel").dataset.id;
     b.onclick=()=>{ if(b.dataset.act==="go")jumpTo(id); else removeFrom(which,id); };
@@ -638,7 +660,8 @@ function renderExamRun(){
   const answered=ids.filter(id=>(ex.answers[id]||[]).length).length;
   const cells=ids.map((id,i)=>{
     const done=(ex.answers[id]||[]).length;
-    return `<button class="cardcell ${done?"done":""} ${i===ex.idx?"cur":""}" data-i="${i}">${i+1}</button>`;
+    const cq=db.questions.find(x=>x.id===id);
+    return `<button class="cardcell ${done?"done":""} ${i===ex.idx?"cur":""} ${isFocus(cq)?"focus":""}" data-i="${i}">${i+1}</button>`;
   }).join("");
   let mid="";
   if(pair){
@@ -646,7 +669,7 @@ function renderExamRun(){
     const card=t=>{
       const sel=ex.answers[t.id]||[];
       const chips=Object.keys(t.options||{}).map(k=>`<button class="bchip ${sel.includes(k)?"selected":""}" data-id="${esc(t.id)}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
-      return `<div class="bcard" data-id="${esc(t.id)}"><div class="bhead"><span class="bno">${qNum(t)}</span>${esc(t.question)}</div><div class="bchips">${chips}</div><div class="mini">点字母作答 · 本题 ${secOf(t).per} 分</div></div>`;
+      return `<div class="bcard" data-id="${esc(t.id)}"><div class="bhead"><span class="bno">${qNum(t)}</span>${isFocus(t)?'<span class="fstar">★</span> ':""}${esc(t.question)}</div><div class="bchips">${chips}</div><div class="mini">点字母作答 · 本题 ${secOf(t).per} 分</div></div>`;
     };
     mid=`<div class="bshared"><div class="h">共用备选答案（下面的题都从这组里选）</div>${shared}</div>${card(pair[0])}${card(pair[1])}`;
   }else{
@@ -663,7 +686,7 @@ function renderExamRun(){
    <div class="progress"><i style="width:${Math.round(answered/n*100)}%"></i></div>
    <div class="mini">已答 ${answered} / ${n} 题 · B 型题两题共用一组备选答案、分别作答 · 快捷键：← → 切题，A–E 选答，回车下一题</div>
   </div>
-  <div class="qmeta"><span class="pill">${esc(q.subject||"")}</span>${q.topic?`<span class="pill">${esc(q.topic)}</span>`:""}<span class="pill">${esc(sec.name)} · ${sec.per} 分</span><span class="pill">第 ${ex.idx+1}${tail} / ${n} 题</span></div>
+  <div class="qmeta"><span class="pill">${esc(q.subject||"")}</span>${q.topic?`<span class="pill">${esc(q.topic)}</span>`:""}${focusTag(q)}<span class="pill">${esc(sec.name)} · ${sec.per} 分</span><span class="pill">第 ${ex.idx+1}${tail} / ${n} 题</span></div>
   <div class="sectionbar"><b>${esc(sec.name)}</b>　第 ${sec.from}~${sec.to} 小题 · 每小题 ${sec.per} 分　|　${esc(sec.note)}</div>
   <article class="question">${mid}
    <div class="actions"><button class="ghost" id="examPrev" ${ex.idx===0?"disabled":""}>上一题</button><button class="soft" id="examNext" ${ex.idx===n-1?"disabled":""}>下一题</button><button class="primary" id="examSubmit">交卷</button></div>
