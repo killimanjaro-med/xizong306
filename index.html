@@ -156,7 +156,7 @@ function renderQuestion(){
 <article class="question"><div class="qtitle">${esc(q.question)}</div><div id="opts">${optHtml}</div>
 <div class="actions"><button class="primary" id="submitAnswer" ${revealed?"disabled":""}>提交答案</button>${hasStd?'<button class="soft" id="showAnswer">查看答案</button>':''}${extraBtn}<button class="ghost" id="favBtn">${isFav?"★ 已收藏":"☆ 收藏"}</button></div><div id="feedback"></div></article>
 <div class="progress"><i style="width:${Math.max(2,Math.round((idx+1)/pool.length*100))}%"></i></div>
-<div class="actions"><button class="ghost" id="prevBtn" ${idx===0?"disabled":""}>上一题</button><button class="primary" id="nextBtn">${idx===pool.length-1?"完成本组":"下一题"}</button><span class="muted">快捷键：← → 切题 · A–D / 1–4 选项 · 空格或回车提交</span></div>`;
+<div class="actions"><button class="ghost" id="prevBtn" ${idx===0?"disabled":""}>上一题</button><button class="primary" id="nextBtn">${idx===pool.length-1?"完成本组":"下一题"}</button><span class="muted">快捷键：← → 切题 · A–E / 1–5 选项 · 空格或回车提交</span></div>`;
 
   area.querySelectorAll(".option").forEach(el=>el.onclick=()=>{
     if(revealed)return;
@@ -401,7 +401,7 @@ document.addEventListener("keydown",ev=>{
   }
   const lower=String(k||"").toLowerCase();
   let i=-1;
-  if(lower.length===1){i="abcd".indexOf(lower);if(i<0)i="1234".indexOf(lower)}
+  if(lower.length===1){i="abcde".indexOf(lower);if(i<0)i="12345".indexOf(lower)}
   if(i>=0){
     const opts=document.querySelectorAll("#opts .option");
     if(opts[i]){ev.preventDefault();opts[i].click()}
