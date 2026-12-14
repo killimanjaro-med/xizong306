@@ -21,6 +21,23 @@ header .sp{flex:1}
 .wrap{display:flex;gap:16px;padding:16px;align-items:flex-start;max-width:1240px;margin:0 auto}
 aside{width:268px;flex:0 0 268px;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
 aside h3{margin:6px 6px 8px;font-size:13px;color:var(--sub);font-weight:600;letter-spacing:.04em}
+aside{display:flex;flex-direction:column}
+.pinbar{display:flex;align-items:center;gap:6px;padding:2px 2px 7px;position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);margin-bottom:6px}
+.pinbar .ico{font-size:13px;line-height:1}
+.pinbar .lbl{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--brand);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pinbar .lbl.off{color:var(--sub);font-weight:400}
+.pinbar .btn{padding:2px 7px;font-size:12px;border-radius:8px;line-height:1.5}
+.asideBody{min-width:0}
+.foldRail{display:none;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;padding:2px 0 6px;width:100%;color:var(--brand)}
+.foldRail .ico{font-size:15px}
+.foldRail .rt{writing-mode:vertical-rl;font-size:12px;font-weight:600;letter-spacing:.08em;max-height:52vh;overflow:hidden;white-space:nowrap}
+.foldRail .rc{font-size:10.5px;color:var(--sub);writing-mode:horizontal-tb}
+aside.folded{width:54px;flex:0 0 54px;padding:8px 5px}
+aside.folded .pinbar,aside.folded .asideBody{display:none}
+aside.folded .foldRail{display:flex}
+.unit.pinned{box-shadow:inset 0 0 0 1px var(--brand2)}
+.unit .pin{font-size:10.5px;color:var(--brand);margin-left:2px}
+.sysrow.pinned{background:#e6f7f4}
 .sysrow{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;border-radius:9px;cursor:pointer;font-weight:600;font-size:14px}
 .sysrow:hover{background:#f1f5f9}
 .sysrow .n{font-size:11.5px;color:var(--sub);font-weight:400}
@@ -115,10 +132,23 @@ mark{background:#fef08a;padding:0 2px;border-radius:3px}
 </header>
 
 <div class="wrap">
-  <aside>
-    <input type="search" id="q" placeholder="搜题干 / 关键词" style="width:100%;margin-bottom:8px">
-    <h3>系统 · 大纲单元（题量）</h3>
-    <div id="tree"></div>
+  <aside id="aside">
+    <div class="pinbar" id="pinbar">
+      <span class="ico" id="pinIco">📌</span>
+      <span class="lbl off" id="pinLabel">未固定目录</span>
+      <button class="btn" id="pinClear" title="取消固定，回到全部题目" style="display:none">×</button>
+      <button class="btn" id="foldBtn" title="收起侧栏">⟨</button>
+    </div>
+    <button class="foldRail" id="foldRail" title="展开侧栏">
+      <span class="ico">📌</span>
+      <span class="rt" id="railTxt">全部</span>
+      <span class="rc" id="railCnt"></span>
+    </button>
+    <div class="asideBody" id="asideBody">
+      <input type="search" id="q" placeholder="搜题干 / 关键词" style="width:100%;margin-bottom:8px">
+      <h3>系统 · 大纲单元（题量）</h3>
+      <div id="tree"></div>
+    </div>
   </aside>
 
   <main>
@@ -210,38 +240,68 @@ function rebuild(keepKey){
   if(keepKey){ const k = cards.findIndex(c=>c.key===keepKey); if(k>=0) i=k; }
   else { const k = cards.findIndex(c=>c.qs.some(q=>q.id===state.lastId)); if(k>=0) i=k; }
   cur = Math.max(0, Math.min(i, cards.length-1));
+  updatePin();
   render();
 }
 
 function renderTree(){
   const box = document.getElementById('tree');
+  const aside = document.getElementById('aside');
+  const keepTop = aside ? aside.scrollTop : 0;
   const bySys = {};
   UNITS.forEach(u => { (bySys[u.sys] = bySys[u.sys]||[]).push(u); });
   let html = '';
   for(const sys in bySys){
     const tot = bySys[sys].reduce((a,u)=>a+u.count,0);
-    html += `<div class="sysrow" data-sys="${sys}"><span>${sys}</span><span class="n">${tot}</span></div><div class="units">`;
+    const pinnedSys = (filter.sys===sys && !filter.unit) ? ' pinned' : '';
+    html += `<div class="sysrow${pinnedSys}" data-sys="${sys}"><span>${sys}${pinnedSys?' <span class="pin">📌</span>':''}</span><span class="n">${tot}</span></div><div class="units">`;
     bySys[sys].forEach(u=>{
-      const on = (filter.sys===sys && filter.unit===u.unit) ? ' active' : '';
-      html += `<div class="unit${on}" data-sys="${sys}" data-unit="${u.unit}"><span>${u.unit}</span><span class="n">${u.count}</span></div>`;
+      const on = (filter.sys===sys && filter.unit===u.unit) ? ' active pinned' : '';
+      html += `<div class="unit${on}" data-sys="${sys}" data-unit="${u.unit}"><span>${u.unit}${on?' <span class="pin">📌</span>':''}</span><span class="n">${u.count}</span></div>`;
     });
     html += '</div>';
   }
   box.innerHTML = html;
   box.querySelectorAll('.sysrow').forEach(el=>el.onclick=()=>{
-    filter.sys = (filter.sys===el.dataset.sys ? '' : el.dataset.sys); filter.unit=''; rebuild();
+    filter.sys = (filter.sys===el.dataset.sys && !filter.unit ? '' : el.dataset.sys); filter.unit=''; rebuild(); renderTree();
   });
   box.querySelectorAll('.unit').forEach(el=>el.onclick=()=>{
     const s=el.dataset.sys,u=el.dataset.unit;
     if(filter.sys===s && filter.unit===u){ filter.unit=''; } else { filter.sys=s; filter.unit=u; }
-    rebuild();
+    rebuild(); renderTree();
   });
+  if(aside) aside.scrollTop = keepTop;
+  updatePin();
+}
+
+/* 固定目录指示：顶部固定条 + 收起后的竖排图标 */
+function updatePin(){
+  const lbl = document.getElementById('pinLabel');
+  const clear = document.getElementById('pinClear');
+  const railTxt = document.getElementById('railTxt');
+  const railCnt = document.getElementById('railCnt');
+  const pinned = !!(filter.sys || filter.unit);
+  const title = filter.unit ? (filter.sys + ' · ' + filter.unit) : (filter.sys ? filter.sys + ' · 全部单元' : '');
+  lbl.textContent = pinned ? title : '未固定目录';
+  lbl.classList.toggle('off', !pinned);
+  clear.style.display = pinned ? '' : 'none';
+  railTxt.textContent = filter.unit || filter.sys || '全部';
+  const n = cards.reduce((a,c)=>a+c.qs.length,0);
+  railCnt.textContent = cards.length ? n + '题' : '';
+  document.getElementById('aside').title = pinned ? ('已固定：' + title) : '未固定目录';
+}
+
+/* 侧栏收起 / 展开 */
+function setFold(on){
+  document.getElementById('aside').classList.toggle('folded', !!on);
+  localStorage.setItem('nk_fold', on ? '1' : '0');
+  updatePin();
 }
 
 function stats(){
   const done = Object.keys(state.marks).length;
   const ok = Object.values(state.marks).filter(v=>v==='ok').length;
-  document.getElementById('hdrStat').innerHTML = `已做 <b>${done}</b> / ${QS.length}　自评会 <b>${ok}</b>　收藏 <b>${Object.keys(state.fav).length}</b>`;
+  document.getElementById('hdrStat').innerHTML = `已做 <b>${done}</b> / ${QS.length}　答对 <b>${ok}</b>　收藏 <b>${Object.keys(state.fav).length}</b>`;
   document.getElementById('pos').textContent = cards.length ? `第 ${cur+1} / ${cards.length}` : '无题目';
 }
 
@@ -275,8 +335,6 @@ function render(){
         <button class="btn pri" id="submit">提交</button>
         <button class="btn" id="prev">← 上一题</button>
         <button class="btn" id="next">下一题 →</button>
-        <button class="btn" id="ok">我记得 √</button>
-        <button class="btn" id="no">没把握 ×</button>
       </div>
       <div id="fb"></div></div>`;
     bindSingle(q);
@@ -309,8 +367,6 @@ function bindSingle(q){
   if(sel) mark();
   opts.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{ sel = el.dataset.k; pick[q.id]=sel; mark(); });
   document.getElementById('submit').onclick = ()=>submitOne(q, sel);
-  document.getElementById('ok').onclick = ()=>{ state.marks[q.id]='ok'; save(); document.getElementById('next').click(); };
-  document.getElementById('no').onclick = ()=>{ state.marks[q.id]='no'; save(); document.getElementById('next').click(); };
 }
 function submitOne(q, sel){
   const fb = document.getElementById('fb');
@@ -318,7 +374,7 @@ function submitOne(q, sel){
   const ans = (q.answer||'').toUpperCase();
   if(!ans){
     state.marks[q.id] = 'tried'; save(); stats();
-    fb.innerHTML = `<div class="tip">这道题答案还没整理（本批 AI 答案待补）。你选了 <b>${sel}</b>，先用右侧「我记得 / 没把握」自评，答案补好后回来对。</div>`;
+    fb.innerHTML = `<div class="tip">这道题答案还没整理（AI 答案待补）。你选了 <b>${sel}</b>，已记为「已作答待对答案」，答案补好后回来还能改。</div>`;
     return;
   }
   const opts = document.getElementById('opts');
@@ -390,6 +446,9 @@ document.querySelectorAll('#typeSeg .btn').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('mSheet').onclick = openSheet;
 document.getElementById('sheetClose').onclick = closeSheet;
+document.getElementById('pinClear').onclick = ()=>{ filter.sys=''; filter.unit=''; rebuild(); renderTree(); };
+document.getElementById('foldBtn').onclick = ()=>setFold(true);
+document.getElementById('foldRail').onclick = ()=>setFold(false);
 document.getElementById('sheet').onclick = e=>{ if(e.target.id==='sheet') closeSheet(); };
 const modeBtns = {mSeq:'seq',mRnd:'rnd',mTodo:'todo',mLow:'low',mFav:'fav'};
 Object.entries(modeBtns).forEach(([id,m])=>{
@@ -419,6 +478,7 @@ document.addEventListener('keydown', e=>{
 renderTree();
 document.getElementById('mSeq').classList.add('on');
 rebuild();
+setFold(localStorage.getItem('nk_fold')==='1');
 
 /* 西综入口按宿主自动切换：本地发布副本 / GitHub Pages / 豆包网页 */
 (function(){
