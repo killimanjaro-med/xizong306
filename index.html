@@ -1,8 +1,17 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3568e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="306题库">
+<meta name="application-name" content="306题库">
 <title>我的医学题库 · 刷题系统</title>
+<link rel="apple-touch-icon" sizes="180x180" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QHCvbROT4oMVhvxxUQkcwHrLnQd">
+<link rel="icon" type="image/png" sizes="192x192" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ChA1bVZwSo9CgQxF2SocrmTMnFf">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22306%20%E5%8C%BB%E8%80%83%E9%A2%98%E5%BA%93%22%2C%22short_name%22%3A%22306%E9%A2%98%E5%BA%93%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23f5f7fb%22%2C%22theme_color%22%3A%22%233568e8%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A//media.doubao.com/space/api/box/stream/download/all_by_mount_point/ChA1bVZwSo9CgQxF2SocrmTMnFf%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image/png%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22https%3A//media.doubao.com/space/api/box/stream/download/all_by_mount_point/TkoabZSeXoHLgPxzGtvcdyCVn2d%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/png%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e5eaf2;--blue:#3568e8;--blue2:#edf2ff;--green:#16845b;--red:#c74747;--gold:#b7791f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
@@ -60,8 +69,52 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .bresult.ok{color:var(--green)}.bresult.no{color:var(--red)}
 @media(max-width:700px){.scorebox{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.head{padding:12px 15px}.wrap{padding:0 12px}.question{padding:17px}.qtitle{font-size:17px}}
+
+/* ===== 移动端（手机桌面版） ===== */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(15,23,42,.06)}
+.mbar button{flex:1;min-height:46px;font-size:15.5px;padding:0 8px}
+.mbar button.primary{flex:1.35}
+.mbar button:disabled{opacity:.4}
+.installbar{display:none;position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:41;background:#eef3ff;border:1px solid #c9d6f2;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:#33415c;box-shadow:0 8px 24px rgba(15,23,42,.12)}
+.installbar.on{display:block}
+.installbar b{color:var(--blue)}
+.installbar .x{float:right;margin-left:8px;color:var(--blue);font-weight:700;cursor:pointer}
+@media (max-width:760px){
+  body{padding-bottom:74px}
+  .head{padding:10px 12px;gap:8px}.brand{font-size:17px}
+  .wrap{padding:0 12px;margin:14px auto}
+  .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat{padding:12px 14px}.stat b{font-size:22px}
+  .tabs{gap:6px;margin:12px 0}.tab{padding:9px 12px;font-size:14.5px}
+  .panel{padding:14px}
+  .toolbar{gap:8px}.toolbar select,.toolbar input{padding:11px;font-size:15px}
+  .question{padding:16px;border-radius:13px;margin:10px 0}
+  .qmeta{font-size:12px;gap:6px}.qtitle{font-size:17px;margin:12px 0;line-height:1.55}
+  .option{padding:14px 12px;min-height:52px;align-items:center;font-size:16px}
+  .option .letter{font-size:16px;min-width:20px}
+  .sectionbar{font-size:12.5px;padding:8px 10px}
+  .explain{padding:13px;font-size:14.5px}
+  .actions{gap:8px}.actions button{min-height:44px;padding:11px 12px;font-size:15px}
+  .actions #prevBtn,.actions #nextBtn,.actions #submitAnswer,.actions .muted{display:none}
+  .mbar{display:flex}
+  .cardgrid{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}
+  .bchip{width:52px;height:44px;font-size:16px}
+  .sheetMask{padding:10px}
+  .sheetBox{max-height:92vh;padding:14px 12px 16px;border-radius:14px}
+  .sheetHead{gap:8px;margin-bottom:6px;flex-wrap:nowrap}
+  .sheetHead b{white-space:nowrap;font-size:16px}
+  .sheetHead #sheetInfo{font-size:12px;line-height:1.35;flex:1 1 auto;min-width:0}
+  .sheetHead #sheetInfo br{display:none}
+  .sheetHead #sheetClose{flex:0 0 auto;white-space:nowrap;min-width:62px;min-height:38px;padding:8px 10px}
+  .sheetLegend{gap:8px 12px;font-size:11.5px;margin-bottom:8px}
+  .sheetLegend .lg:last-child{display:none}
+  .sheetGrid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+  .table{font-size:13.5px}.table td,.table th{padding:8px}
+}
 </style></head>
 <body>
+<div class="mbar" id="mbar"><button class="ghost" id="mbPrev">上一题</button><button class="primary" id="mbSub">提交答案</button><button class="ghost" id="mbNext">下一题</button></div>
+<div class="installbar" id="installbar"><span class="x" id="installClose">×</span><span>把本站加到手机桌面：<b>iPhone</b> 点底部分享按钮 → 添加到主屏幕；<b>安卓</b> 点右上菜单 → 安装应用 / 添加到主屏幕。以后可全屏打开，像 App 一样。</span></div>
 <header><div class="head"><div><div class="brand">医考<span>题库</span></div><small>个人专属 · 离线可用 · 数据保存在本机</small></div><small id="saveHint">自动保存已开启</small></div></header>
 <main class="wrap">
 <section class="stats">
@@ -284,7 +337,7 @@ function renderQuestion(){
   area.innerHTML=`<div class="qmeta"><span class="pill">${esc(q.subject||"未分类")}</span>${q.topic?`<span class="pill">${esc(q.topic)}</span>`:""}${focusTag(q)}<span class="pill">${esc(sec.name)} · 每小题 ${sec.per} 分</span><span class="pill">第 ${idx+1} / ${pool.length} 题</span>${answeredPill}${pillNoAns}</div>
 <div class="sectionbar"><b>${esc(sec.name)}</b>　第 ${sec.from}~${sec.to} 小题 · 每小题 ${sec.per} 分　|　${esc(sec.note)}</div>
 <article class="question ${isFocus(q)?"focus":""}"><div class="qtitle">${qNoTag(q)}${esc(q.question)}</div><div id="opts">${optHtml}</div>
-<div class="actions"><button class="primary" id="submitAnswer" ${revealed?"disabled":""}>提交答案</button>${hasStd?'<button class="soft" id="showAnswer">查看答案</button>':''}${extraBtn}<button class="ghost" id="favBtn">${isFav?"★ 已收藏":"☆ 收藏"}</button></div><div id="feedback"></div></article>
+<div class="actions"><button class="primary" id="submitAnswer" ${revealed?"disabled":""}>提交答案</button>${hasStd?'<button class="soft" id="showAnswer">查看答案</button>':''}${extraBtn}${ans?'<button class="ghost" id="redoBtn">↺ 重做本题</button>':''}<button class="ghost" id="favBtn">${isFav?"★ 已收藏":"☆ 收藏"}</button></div><div id="feedback"></div></article>
 <div class="progress"><i style="width:${Math.max(2,Math.round((idx+1)/pool.length*100))}%"></i></div>
 <div class="actions"><button class="ghost" id="prevBtn" ${idx===0?"disabled":""}>上一题</button><button class="primary" id="nextBtn">${idx===pool.length-1?"完成本组":"下一题"}</button><span class="muted">快捷键：← → 切题 · A–E / 1–5 选项 · 空格或回车提交</span></div>`;
 
@@ -300,6 +353,8 @@ function renderQuestion(){
   if(showBtn)showBtn.onclick=()=>{revealed=true;selected=[];renderQuestion();showFeedback(q,undefined)};
   const fillBtn=document.getElementById("fillAnswer");
   if(fillBtn)fillBtn.onclick=()=>{fillId=q.id;renderQuestion()};
+  const redoBtn=document.getElementById("redoBtn");
+  if(redoBtn)redoBtn.onclick=()=>redoQuestion(q);
   document.getElementById("favBtn").onclick=()=>toggleFav(q.id);
   document.getElementById("prevBtn").onclick=()=>goStep(-1);
   document.getElementById("nextBtn").onclick=()=>{if(!goStep(1))renderDone()};
@@ -400,6 +455,13 @@ function showFeedback(q,correct){
   if(!hasStd&&correct===null)extra=`<div class="actions"><button class="soft" data-grade="1">我答对了</button><button class="soft" data-grade="0">我答错了</button></div>`;
   f.innerHTML=`<div class="explain"><h4>${head}</h4><div>${esc(q.explanation||"暂无解析")}</div>${extra}</div>`;
   f.querySelectorAll("button[data-grade]").forEach(b=>b.onclick=()=>selfGrade(q,b.dataset.grade==="1"));
+}
+
+function redoQuestion(q){
+  delete db.answers[q.id];
+  db.wrong=db.wrong.filter(x=>x!==q.id);
+  retryId=q.id;fillId=null;selected=[];revealed=false;
+  save();stats();renderQuestion();
 }
 
 function checkAnswer(q){
@@ -887,6 +949,7 @@ document.addEventListener("keydown",ev=>{
   }
   if(view!=="practice")return;
   const k=ev.key,prev=document.getElementById("prevBtn"),next=document.getElementById("nextBtn"),sub=document.getElementById("submitAnswer");
+  if(k==="r"||k==="R"){const rb=document.getElementById("redoBtn");if(rb){ev.preventDefault();rb.click();return}}
   if(k==="ArrowLeft"||k==="PageUp"){ev.preventDefault();if(prev&&!prev.disabled)prev.click();return}
   if(k==="ArrowRight"||k==="PageDown"){ev.preventDefault();if(next)next.click();return}
   const bcards=[...document.querySelectorAll("#questionArea .bcard")];
@@ -922,6 +985,49 @@ document.addEventListener("keydown",ev=>{
     if(opts[i]){ev.preventDefault();opts[i].click()}
   }
 });
+// ===== 移动端：底部操作条 / 左右滑动切题 / 安装提示 =====
+(function(){
+  const mbar=document.getElementById("mbar"),mbPrev=document.getElementById("mbPrev"),mbSub=document.getElementById("mbSub"),mbNext=document.getElementById("mbNext");
+  function syncBar(){
+    const prev=document.getElementById("prevBtn"),sub=document.getElementById("submitAnswer"),next=document.getElementById("nextBtn");
+    const onMobile=window.innerWidth<=760;
+    mbar.style.display=onMobile?"flex":"none";
+    if(!prev&&!sub&&!next){mbar.style.display="none";return}
+    mbPrev.disabled=!prev||prev.disabled;
+    mbNext.disabled=!next;
+    if(sub){mbSub.style.display="";mbSub.disabled=!!sub.disabled;mbSub.textContent=sub.disabled?"已作答":"提交答案"}
+    else{mbSub.style.display="none"}
+    mbNext.textContent=next?next.textContent:"下一题";
+  }
+  mbPrev.onclick=()=>{const b=document.getElementById("prevBtn");if(b&&!b.disabled)b.click()};
+  mbSub.onclick=()=>{const b=document.getElementById("submitAnswer");if(b&&!b.disabled)b.click()};
+  mbNext.onclick=()=>{const b=document.getElementById("nextBtn");if(b)b.click()};
+  const area=document.getElementById("questionArea");
+  if(area&&window.MutationObserver){new MutationObserver(syncBar).observe(area,{childList:true,subtree:true})}
+  window.addEventListener("resize",syncBar);
+  document.addEventListener("click",()=>setTimeout(syncBar,0),true);
+  syncBar();setTimeout(syncBar,300);
+  // 左右滑动切题
+  let sx=0,sy=0,st=0;
+  document.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+  document.addEventListener("touchend",e=>{
+    if(!e.changedTouches||!e.changedTouches.length)return;
+    const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Date.now()-st>800)return;
+    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
+    if(!document.getElementById("questionArea"))return;
+    if(document.querySelector(".sheetMask.on"))return;
+    const b=dx<0?document.getElementById("nextBtn"):document.getElementById("prevBtn");
+    if(b&&!b.disabled)b.click();
+  },{passive:true});
+  // 安装提示（仅手机、只提示一次）
+  const ib=document.getElementById("installbar");
+  if(ib){
+    let hidden=false;try{hidden=localStorage.getItem("pwaHint")==="1"}catch(e){}
+    if(!hidden&&window.innerWidth<=760&&!window.matchMedia("(display-mode: standalone)").matches)ib.classList.add("on");
+    document.getElementById("installClose").onclick=()=>{ib.classList.remove("on");try{localStorage.setItem("pwaHint","1")}catch(e){}};
+  }
+})();
 (function(){
   let ok=true;
   try{localStorage.setItem("__probe","1");localStorage.removeItem("__probe")}catch(e){ok=false}
