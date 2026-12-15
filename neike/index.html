@@ -183,9 +183,9 @@ mark{background:#fef08a;padding:0 2px;border-radius:3px}
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
   <div class="tabs">
-    <a id="lnkWest" href="../西综306题库/index.html">西综 306</a>
+    <a id="lnkWest" data-on="{R}index.html" data-off="../西综306题库/index.html" href="../index.html">西综 306</a>
     <a class="on" href="#">人卫内科</a>
-    <a id="lnkLg" href="../亮哥冲刺补充题/index.html">亮哥冲刺</a>
+    <a id="lnkLg" data-on="{R}liangge/index.html" data-off="../亮哥冲刺补充题/index.html" href="../liangge/index.html">亮哥冲刺</a>
   </div>
 </header>
 
@@ -701,5 +701,6 @@ document.getElementById('wipe').onclick = e=>{
   else if(h.indexOf('doubao.link') >= 0){ a.href = 'https://4mqy471r2z7cu.doubao.link/app/app_17kyu98b90w'; }
 })();
 </script>
+<script>/* 站内互跳：线上(Pages)与本地(file)路径自适应 */(function(){try{var on=/\.github\.io$/i.test(location.hostname);var inSub=/\/neike\//.test(location.pathname);document.querySelectorAll('[data-on]').forEach(function(a){var g=function(k){return a.getAttribute(k)||''};var t=g('data-'+'on');var f=g('data-'+'off');if(on){t=t.replace('{R}',inSub?'../':'./');a.setAttribute('href',t)}else{a.setAttribute('href',f)}})}catch(e){}})();</script>
 </body>
 </html>
