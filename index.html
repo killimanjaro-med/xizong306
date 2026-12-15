@@ -430,6 +430,7 @@ function setView(v){
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setView(b.dataset.view));
 
 function buildPool(){
+  const curId=(pool[idx]&&pool[idx].id)||null;   /* 记住当前题，切换模式/筛选后尽量停在原地 */
   const sub=document.getElementById("subjectFilter").value;
   const sec=document.getElementById("secFilter").value;
   const mode=document.getElementById("modeFilter").value;
@@ -443,7 +444,8 @@ function buildPool(){
     &&(mode!=="wrong"||db.wrong.includes(x.id))
     &&(mode!=="focus"||isFocus(x)));
   if(mode==="random")pool=pool.sort(()=>Math.random()-.5);
-  idx=0;selected=[];revealed=false;retryId=null;fillId=null;bSel={};renderQuestion();
+  const keep=curId?pool.findIndex(x=>x.id===curId):-1;
+  idx=keep>=0?keep:0;selected=[];revealed=false;retryId=null;fillId=null;bSel={};renderQuestion();
 }
 
 function deptOf(q){
