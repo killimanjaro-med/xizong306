@@ -27,24 +27,41 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .cardcell.done{background:var(--blue2);border-color:#b9c9f8;color:var(--blue);font-weight:700}
 .cardcell.cur{box-shadow:0 0 0 2px var(--blue) inset;font-weight:800}
 .bar{height:8px;border-radius:6px;background:#edf0f5;overflow:hidden;min-width:70px}.bar i{display:block;height:100%}
-.sheetMask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.sheetMask{position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);z-index:60;display:none;align-items:center;justify-content:center;padding:18px;animation:sheetFade .18s ease}
 .sheetMask.on{display:flex}
-.sheetBox{background:#fff;border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;padding:16px 16px 18px;box-shadow:0 20px 50px rgba(15,23,42,.28)}
-.sheetHead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.sheetLegend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
-.lg{display:inline-flex;align-items:center;gap:5px}
-.lg i{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
-.lg i.ok{background:#ecfdf5;border-color:#a7f3d0}
-.lg i.no{background:#fef2f2;border-color:#fecaca}
-.lg i.tried{background:#fffbeb;border-color:#fde68a}
-.sheetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:7px;overflow:auto;padding:2px}
-.cell{border:1px solid var(--line);border-radius:9px;padding:6px 0 4px;text-align:center;font-size:13px;cursor:pointer;background:#fff;line-height:1.2;font-variant-numeric:tabular-nums;color:#46536a}
-.cell:hover{border-color:#9bb2f7;background:#fafbff}
-.cell.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46;font-weight:600}
-.cell.no{background:#fef2f2;border-color:#fecaca;color:#991b1b;font-weight:600}
-.cell.tried{background:#fffbeb;border-color:#fde68a;color:#92400e}
-.cell.cur{box-shadow:0 0 0 2px var(--blue) inset;font-weight:800}
-.cell .two{display:block;font-size:9px;color:var(--muted);font-weight:400;margin-top:1px}
+@keyframes sheetFade{from{opacity:0}to{opacity:1}}
+@keyframes sheetRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.sheetBox{position:relative;background:#fff;border-radius:20px;max-width:880px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.32),0 0 0 1px rgba(15,23,42,.05);animation:sheetRise .2s ease}
+.sheetBox::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#3568e8,#7aa2ff 55%,#c3d3ff)}
+.sheetHead{display:flex;align-items:center;gap:12px;padding:16px 18px 10px;flex-wrap:nowrap}
+.sheetTitle{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.sheetTitle b{font-size:17px;letter-spacing:.01em}
+.sheetInfo{display:flex;align-items:center;gap:6px;flex:1 1 auto;flex-wrap:wrap;min-width:0}
+.sChip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#5b6880;background:#f4f7fc;border:1px solid #e9eef7;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sChip b{font-size:12.5px;font-weight:700;color:#33415c;font-variant-numeric:tabular-nums}
+.sChip.ok{background:#f2fdf6;border-color:#c6f6d8;color:#15803d}.sChip.ok b{color:#15803d}
+.sChip.no{background:#fff5f6;border-color:#fecdd3;color:#be123c}.sChip.no b{color:#be123c}
+.sheetProgWrap{display:flex;align-items:center;gap:8px;flex:0 1 180px;min-width:110px}
+.sheetProg{flex:1;height:6px;border-radius:99px;background:#eef1f7;overflow:hidden}
+.sheetProg i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3568e8,#78a0ff);transition:width .35s ease}
+.sheetProgTxt{font-size:11.5px;color:#6d788c;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sheetCloseBtn{flex:0 0 auto;border-radius:999px;padding:7px 16px;font-size:13px;background:#f2f5fa;color:#46536a;transition:background .15s}
+.sheetCloseBtn:hover{background:#e4eaf4}
+.sheetLegend{display:flex;align-items:center;gap:8px;font-size:12px;color:#6d788c;padding:0 18px 10px;flex-wrap:wrap}
+.lg{display:inline-flex;align-items:center;gap:6px;background:#f7f9fc;border:1px solid #eef1f7;border-radius:999px;padding:4px 10px}
+.lg i{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid #dde3ee;background:#fff}
+.lg i.ok{background:linear-gradient(180deg,#eafff1,#bbf7d0);border-color:#86efac}
+.lg i.no{background:linear-gradient(180deg,#fff1f2,#fecdd3);border-color:#fda4af}
+.lg i.tried{background:linear-gradient(180deg,#fffcef,#fde68a);border-color:#fcd34d}
+.sheetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;overflow:auto;padding:2px 18px 14px;flex:1 1 auto;align-content:start}
+.cell{position:relative;border:1px solid #e3e8f1;border-radius:12px;padding:8px 0 5px;text-align:center;font-size:14px;font-weight:600;cursor:pointer;background:#fff;line-height:1.15;font-variant-numeric:tabular-nums;color:#46536a;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease,background .18s ease}
+.cell:hover{border-color:#9bb2f7;background:#f7f9ff;transform:translateY(-1px);box-shadow:0 4px 10px rgba(53,104,232,.14)}
+.cell.ok{background:linear-gradient(180deg,#f4fdf7,#defce8);border-color:#a7f3d0;color:#15803d}
+.cell.no{background:linear-gradient(180deg,#fff6f7,#ffe4e6);border-color:#fecdd3;color:#be123c}
+.cell.tried{background:linear-gradient(180deg,#fffdf4,#fef3c7);border-color:#fde68a;color:#92400e}
+.cell.cur{border-color:var(--blue);box-shadow:0 0 0 2px rgba(53,104,232,.34)}
+.cell .two{display:block;font-size:9px;color:#8a95a8;font-weight:500;margin-top:2px;letter-spacing:.02em}
+.sheetFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 18px 12px;font-size:11.5px;color:#98a2b3;border-top:1px solid #f0f3f8;background:#fcfdff}
 .mini{font-size:12.5px;color:var(--muted)}
 .reviewitem{border-bottom:1px solid var(--line);padding:12px 0}.reviewitem:last-child{border-bottom:0}.reviewitem b{display:block;margin:4px 0 6px;line-height:1.55}
 .scorebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:6px 0 4px}
@@ -99,15 +116,20 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
   .cardgrid{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}
   .bchip{width:52px;height:44px;font-size:16px}
   .sheetMask{padding:10px}
-  .sheetBox{max-height:92vh;padding:14px 12px 16px;border-radius:14px}
-  .sheetHead{gap:8px;margin-bottom:6px;flex-wrap:nowrap}
-  .sheetHead b{white-space:nowrap;font-size:16px}
-  .sheetHead #sheetInfo{font-size:12px;line-height:1.35;flex:1 1 auto;min-width:0}
-  .sheetHead #sheetInfo br{display:none}
-  .sheetHead #sheetClose{flex:0 0 auto;white-space:nowrap;min-width:62px;min-height:38px;padding:8px 10px}
-  .sheetLegend{gap:8px 12px;font-size:11.5px;margin-bottom:8px}
-  .sheetLegend .lg:last-child{display:none}
-  .sheetGrid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+  .sheetBox{max-height:92vh;border-radius:16px}
+  .sheetHead{gap:8px 10px;padding:12px 13px 8px;flex-wrap:wrap}
+  .sheetTitle{order:1}
+  .sheetTitle b{font-size:16px;white-space:nowrap}
+  .sheetCloseBtn{order:2;margin-left:auto;min-height:36px;padding:7px 14px}
+  .sheetInfo{order:3;flex-basis:100%;gap:5px}
+  .sChip{font-size:11px;padding:2px 8px}
+  .sheetProgWrap{order:4;flex-basis:100%;min-width:0;margin:0}
+  .sheetLegend{gap:6px;font-size:11.5px;padding:0 13px 8px}
+  .lg{padding:3px 8px}
+  .sheetGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:2px 13px 10px}
+  .cell{border-radius:10px;padding:7px 0 4px;font-size:13.5px}
+  .sheetFoot{padding:8px 13px 10px;font-size:11px}
+  .sheetFoot .footHint{display:none}
   .table{font-size:13.5px}.table td,.table th{padding:8px}
 }
 /* ===== 左侧目录 ===== */
@@ -119,29 +141,67 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .topTabs::-webkit-scrollbar{display:none}
 .topTabs .tab{padding:6px 13px;font-size:13px;border-radius:999px;white-space:nowrap;background:#eef1f7;color:#46536a}
 .topTabs .tab.active{background:var(--blue);color:#fff}
+/* 顶部导航：左侧「刷题模式」分段开关 + 右侧功能入口，两组视觉区分 */
+.tabGroups{display:flex;align-items:center;gap:9px;flex:1;justify-content:center;overflow-x:auto;padding:2px 0;margin:0;scrollbar-width:none}
+.tabGroups::-webkit-scrollbar{display:none}
+.modeGroup{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#e7ebf3;border:1px solid rgba(23,43,77,.06);box-shadow:inset 0 1px 2px rgba(23,43,77,.08);flex:0 0 auto}
+.modeGroup .tab{padding:6px 15px;font-size:13px;font-weight:600;border-radius:999px;background:transparent;color:#5b6880;letter-spacing:.01em;transition:background .18s,color .18s,box-shadow .18s}
+.modeGroup .tab:hover{background:rgba(255,255,255,.62);color:var(--blue)}
+.modeGroup .tab.active{background:#fff;color:var(--blue);border:1px solid rgba(23,43,77,.07);padding:5px 14px;box-shadow:0 1px 2px rgba(23,43,77,.12),0 2px 7px rgba(23,43,77,.09)}
+.modeGroup .tab.active:hover{background:#fff}
+.tabSep{width:1px;height:20px;background:linear-gradient(180deg,transparent,var(--line) 18%,var(--line) 82%,transparent);flex:0 0 auto}
+.utilGroup{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.utilGroup .tab{padding:6px 11px;font-size:12.5px;border-radius:999px;background:transparent;color:#6d788c;transition:background .18s,color .18s}
+.utilGroup .tab:hover{background:#eef1f7;color:#46536a}
+.utilGroup .tab.active{background:var(--blue2);color:var(--blue);font-weight:600}
+@media(max-width:780px){.tabGroups{justify-content:flex-start}.modeGroup .tab{padding:6px 13px}}
 .headRight{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .smBtn{padding:6px 12px;font-size:13px;border-radius:999px;white-space:nowrap}
-@media(max-width:780px){.head{flex-wrap:wrap;padding:10px 14px;gap:8px}.topTabs{order:3;flex-basis:100%;justify-content:flex-start}.head #saveHint{display:none}.headRight{order:2;margin-left:auto}}
+/* 答题卡按钮：渐变实心 + 九宫格图标 + 悬浮抬升 */
+.sheetBtn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 11px;font-weight:600;letter-spacing:.01em;border-radius:999px;background:linear-gradient(135deg,#3568e8 0%,#5b8cff 100%);color:#fff;box-shadow:0 2px 8px rgba(53,104,232,.30),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.sheetBtn .ico{width:13px;height:13px;flex:0 0 auto;fill:currentColor;opacity:.96}
+.sheetBtn:hover{background:linear-gradient(135deg,#2f5fdb 0%,#4f83ff 100%);box-shadow:0 5px 14px rgba(53,104,232,.4),inset 0 1px 0 rgba(255,255,255,.28);transform:translateY(-1px)}
+.sheetBtn:active{transform:translateY(0);box-shadow:0 2px 6px rgba(53,104,232,.3),inset 0 1px 0 rgba(255,255,255,.2);filter:brightness(.98)}
+@media(max-width:1180px){.head{flex-wrap:wrap}.topTabs{order:3;flex-basis:100%;justify-content:flex-start}}
+@media(max-width:780px){.head{flex-wrap:wrap;padding:10px 14px;gap:8px}.topTabs{order:3;flex-basis:100%;justify-content:flex-start}.head #saveHint{display:none}.headRight{order:2;margin-left:0;flex:1 1 100%;justify-content:flex-end;gap:6px}.head .headSearch{flex:1 1 auto;min-width:0}}
 aside#sideNav{width:340px;flex:0 0 340px;position:sticky;top:74px;max-height:calc(100vh - 96px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px;margin-top:24px;display:flex;flex-direction:column}
-.sideStats{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
-.sideStats .stat{padding:8px 10px;border-radius:11px}
-.sideStats .stat b{font-size:19px;line-height:1.25}
-.sideStats .stat small{font-size:11px}
-.sideFilters{display:flex;flex-direction:column;gap:8px;padding:10px;margin:0 0 10px;border-radius:12px}
-.sideFilters .row2{display:flex;gap:8px;align-items:center}
-.sideFilters .row2 input{flex:1.15;min-width:0}
-.sideFilters .row2 select{flex:1;min-width:0}
-.sideFilters select,.sideFilters input{width:100%;min-width:0;padding:8px 10px;font-size:13.5px}
+.sideFilters{display:flex;flex-direction:column;gap:8px;padding:10px;margin:0 0 10px;border-radius:12px;align-items:stretch}
+/* 顶栏搜索：胶囊输入 + 放大镜 */
+.headSearch{position:relative;display:flex;align-items:center;flex:0 1 226px;min-width:132px}
+.headSearch .si{position:absolute;left:11px;width:13.5px;height:13.5px;color:#98a5ba;pointer-events:none;transition:color .15s ease}
+.headSearch input{width:100%;min-width:0;padding:6px 12px 6px 31px;font-size:13px;color:var(--ink);border:1px solid #dfe6f2;border-radius:999px;background-color:#f7f9fd;transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease}
+.headSearch input::placeholder{color:#9aa6ba}
+.headSearch input:hover{border-color:#b7c7ee;background-color:#fff}
+.headSearch input:focus{outline:none;border-color:var(--blue);background-color:#fff;box-shadow:0 0 0 3px rgba(53,104,232,.13)}
+.headSearch:focus-within .si{color:var(--blue)}
+.srOnly{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* 试卷选择器：原生下拉去壳，自绘箭头 + 文档图标 + 聚焦光晕 */
+.selWrap{display:block;position:relative;width:100%}
+.selWrap::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:1.7px solid #8492a8;border-bottom:1.7px solid #8492a8;transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color .15s ease,transform .15s ease}
+.selWrap:hover::after{border-color:var(--blue)}
+.sideFilters .selWrap select{-webkit-appearance:none;appearance:none;width:100%;min-width:0;padding:9px 30px 9px 32px;font-size:13.5px;font-weight:600;color:#2f3c52;text-overflow:ellipsis;cursor:pointer;border:1px solid #dfe6f2;border-radius:10px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238b9ab3' stroke-width='1.35' stroke-linecap='round'%3E%3Crect x='2.6' y='2.2' width='10.8' height='11.6' rx='2.2'/%3E%3Cpath d='M5.4 5.6h5.2M5.4 8.1h5.2M5.4 10.6h3.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px center;background-size:14px 14px;box-shadow:0 1px 2px rgba(20,40,90,.04);transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease}
+.sideFilters .selWrap select:hover{border-color:#b7c7ee;background-color:#fdfeff;box-shadow:0 2px 7px rgba(53,104,232,.11)}
+.sideFilters .selWrap select:focus{outline:none;border-color:var(--blue);background-color:#fff;box-shadow:0 0 0 3px rgba(53,104,232,.14)}
+.sideFilters select,.sideFilters input{width:100%;min-width:0;padding:8px 10px;font-size:13.5px;border-radius:10px}
 .sideFilters .btnRow{display:flex;gap:8px;margin-top:2px}
 .sideFilters .btnRow button{flex:1;padding:8px 10px;font-size:13.5px}
 aside#sideNav h3{margin:6px 6px 8px;font-size:13px;color:var(--muted);font-weight:650;letter-spacing:.04em}
-.sideTop{display:flex;align-items:center;gap:6px;padding:2px 2px 7px;border-bottom:1px solid var(--line);margin-bottom:6px;position:sticky;top:0;background:#fff;z-index:2}
-.sideTop .t{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sideTop{display:flex;align-items:center;gap:6px;padding:2px 2px 7px;border-bottom:1px solid var(--line);margin-bottom:6px;position:sticky;top:0;background:#fff;z-index:2;transition:box-shadow .2s ease}
+.sideTop.pinned{box-shadow:0 6px 10px -8px rgba(53,104,232,.45)}
+.sideTop .ico{font-size:12.5px;line-height:1;opacity:.5;filter:grayscale(1);transition:opacity .18s,filter .18s,transform .18s}
+.sideTop.pinned .ico{opacity:1;filter:none;transform:rotate(-8deg) scale(1.05)}
+.sideTop .t{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:#8b94a6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .18s}
+.sideTop.pinned .t{color:var(--blue)}
 .sideTop button{padding:2px 8px;font-size:12px;border-radius:8px;background:#f0f2f6;color:#46536a}
+.sideTop #sideReset{padding:1px 7px;font-size:13px;line-height:1.5;background:#eef2ff;color:var(--blue)}
+.sideTop #sideReset:hover{background:#e0e9ff}
+.pin{font-size:10px;margin-left:3px;vertical-align:1px}
 .sideBody{min-width:0}
 .sysrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 8px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13.6px;color:var(--ink)}
 .sysrow:hover{background:#f4f6fa}
 .sysrow.active{background:var(--blue2);color:var(--blue)}
+.sysrow.pinned{box-shadow:inset 0 0 0 1px #cfdffb}
+.unit.pinned{box-shadow:inset 0 0 0 1px #cfdffb}
 .sysrow .n,.unit .n{font-size:11.5px;color:var(--muted);font-weight:400}
 .sysrow .arw{font-size:10px;color:var(--muted);margin-right:3px}
 .units{margin:2px 0 8px 8px;border-left:2px solid #eef2f4;padding-left:6px}
@@ -160,25 +220,15 @@ aside#sideNav.folded .rail{display:flex}
 <body>
 <div class="mbar" id="mbar"><button class="ghost" id="mbPrev">上一题</button><button class="primary" id="mbSub">提交答案</button><button class="ghost" id="mbNext">下一题</button></div>
 <div class="installbar" id="installbar"><span class="x" id="installClose">×</span><span>把本站加到手机桌面：<b>iPhone</b> 点底部分享按钮 → 添加到主屏幕；<b>安卓</b> 点右上菜单 → 安装应用 / 添加到主屏幕。以后可全屏打开，像 App 一样。</span></div>
-<header><div class="head"><div class="brandBox"><div class="brand">医考<span>题库</span></div><small>个人专属 · 离线可用 · 数据保存在本机</small></div><nav class="tabs topTabs">
- <button class="tab active" data-view="practice">开始刷题</button><button class="tab" data-view="recite">背题模式</button><button class="tab" data-view="wrong">错题本</button><button class="tab" data-view="fav">我的收藏</button><button class="tab" data-view="manage">题库管理</button><button class="tab" data-view="stats">学习统计</button>
-</nav><small id="saveHint">自动保存已开启</small><div class="headRight" id="quickBtns"><button class="soft smBtn" id="resetFilters">重置筛选</button><button class="primary smBtn" id="sheetBtn">答题卡</button></div></div><!--<div class="modBar"><span class="modTip">题库切换</span><a class="modA on" id="modA306" href="index.html">西综 306</a><a class="modA" id="modAhw" href="../人卫内科题库/内科模块.html">人卫内科</a><a class="modA" id="modAlg" href="../亮哥冲刺补充题/index.html">亮哥冲刺</a></div>--></header>
+<header><div class="head"><div class="brandBox"><div class="brand">医考<span>题库</span></div><small>个人专属 · 离线可用 · 数据保存在本机</small></div><nav class="tabs topTabs"><div class="tabGroups"><span class="modeGroup"><button class="tab active" data-view="practice">开始刷题</button><button class="tab" data-view="recite">背题模式</button></span><span class="tabSep"></span><span class="utilGroup"><button class="tab" data-view="wrong">错题本</button><button class="tab" data-view="fav">我的收藏</button><button class="tab" data-view="stats">学习统计</button></span></div>
+</nav><small id="saveHint" class="srOnly"></small><div class="headRight" id="quickBtns"><span class="headSearch"><svg class="si" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4 14.2 14.2"/></svg><input id="searchBox" placeholder="搜索题干 / 关键词" aria-label="搜索题干或关键词"></span><button class="primary smBtn sheetBtn" id="sheetBtn"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="4.8" height="4.8" rx="1.3"/><rect x="9.7" y="1.5" width="4.8" height="4.8" rx="1.3"/><rect x="1.5" y="9.7" width="4.8" height="4.8" rx="1.3"/><rect x="9.7" y="9.7" width="4.8" height="4.8" rx="1.3"/></svg>答题卡</button></div></div><!--<div class="modBar"><span class="modTip">题库切换</span><a class="modA on" id="modA306" href="index.html">西综 306</a><a class="modA" id="modAhw" href="../人卫内科题库/内科模块.html">人卫内科</a><a class="modA" id="modAlg" href="../亮哥冲刺补充题/index.html">亮哥冲刺</a></div>--></header>
 <div class="layout">
 <aside id="sideNav">
- <div class="sideTop"><span class="t" id="sideTitle">全部试卷 · 章节（题量）</span><button id="sideReset" title="回到全部题目">全部</button><button id="sideFold" title="收起侧栏">⟨</button></div>
+ <div class="sideTop" id="pinbar"><span class="ico" id="pinIco" aria-hidden="true">📌</span><span class="t" id="sideTitle">未固定目录</span><button id="sideReset" title="取消固定，回到全部题目" style="display:none">×</button><button id="sideFold" title="收起侧栏">⟨</button></div>
  <button class="rail" id="sideRail" title="展开侧栏"><span>📚</span><span class="rt">目录</span></button>
  <div class="sideBody">
-  <section class="stats sideStats">
-   <div class="stat"><b id="totalN">0</b><small>题库总题数</small></div>
-   <div class="stat"><b id="doneN">0</b><small>累计作答</small></div>
-   <div class="stat"><b id="rateN">—</b><small>累计正确率</small></div>
-   <div class="stat"><b id="wrongN">0</b><small>错题数量</small></div>
-  </section>
   <div class="panel toolbar sideFilters" id="sideFilters">
-   <div class="row2">
-    <input id="searchBox" placeholder="搜索题干 / 关键词">
-    <select id="subjectFilter"><option value="">全部试卷</option></select>
-   </div>
+   <span class="selWrap"><select id="subjectFilter"><option value="">全部试卷</option></select></span>
    <select id="secFilter"><option value="">全部题型分类</option><option value="A">A 型题（1.5 / 2 分）</option><option value="B">B 型题（1.5 分，两题一组）</option><option value="X">X 型题（2 分，多选）</option></select>
    <select id="modeFilter"><option value="all">全部题目</option><option value="unanswered">未做题</option><option value="wrong">只看错题</option><option value="focus">只看重点题</option><option value="random">随机抽题</option></select>
   </div>
@@ -205,16 +255,29 @@ aside#sideNav.folded .rail{display:flex}
  </div>
  <div class="panel"><h2>数据备份与维护</h2><p class="muted">建议定期导出 JSON 备份。清除数据不可恢复。</p><div class="toolbar"><button class="soft" id="cleanExtra">清理非内置题目（只留 1654 题）</button><button class="danger" id="clearAll">清空本机题库及记录</button></div></div>
 </section>
-<section id="statsView" class="hidden"><div class="panel"><h2>学习统计</h2><div id="statsDetail"></div><div id="statsTopic"></div></div></section>
+<section id="statsView" class="hidden"><div class="panel"><h2>学习统计</h2>
+ <div class="stats">
+  <div class="stat"><b id="totalN">0</b><small>题库总题数</small></div>
+  <div class="stat"><b id="doneN">0</b><small>累计作答</small></div>
+  <div class="stat"><b id="rateN">—</b><small>累计正确率</small></div>
+  <div class="stat"><b id="wrongN">0</b><small>错题数量</small></div>
+ </div>
+<div id="statsDetail"></div><div id="statsTopic"></div></div></section>
 </main>
 </div>
 <div class="sheetMask" id="sheetMask">
  <div class="sheetBox">
-  <div class="sheetHead"><b>答题卡</b><span class="mini" id="sheetInfo"></span><div style="flex:1"></div><button class="ghost" id="sheetClose">关闭</button></div>
+  <div class="sheetHead">
+   <div class="sheetTitle"><b>答题卡</b></div>
+   <div class="sheetInfo" id="sheetInfo"></div>
+   <div class="sheetProgWrap"><div class="sheetProg"><i id="sheetProgBar"></i></div><span class="sheetProgTxt" id="sheetProgTxt">0%</span></div>
+   <button class="ghost sheetCloseBtn" id="sheetClose">关闭</button>
+  </div>
   <div class="sheetLegend">
-   <span class="lg"><i></i>未做</span><span class="lg"><i class="ok"></i>做对</span><span class="lg"><i class="no"></i>做错</span><span class="lg"><i class="tried"></i>已答待对答案</span><span class="lg">点题号直接跳题 · Tab 打开 / Esc 关闭</span>
+   <span class="lg"><i></i>未做</span><span class="lg"><i class="ok"></i>做对</span><span class="lg"><i class="no"></i>做错</span><span class="lg"><i class="tried"></i>已答待对答案</span>
   </div>
   <div class="sheetGrid" id="sheetGrid"></div>
+  <div class="sheetFoot"><span>点题号直接跳到该题</span><span class="footHint">快捷键：Tab 打开答题卡 · Esc 关闭</span></div>
  </div>
 </div>
 <script>
@@ -231,7 +294,7 @@ const SEC_NOTE_A="每小题只有一个最符合题目要求的答案";
 const SEC_NOTE_B="每组题共用备选答案，每题只有一个最符合题目要求的答案";
 const SEC_NOTE_X="在每小题给出的 A、B、C、D 四个选项中，至少有两项符合题目要求，请选出所有符合题目要求的答案，错选、多选或少选均不得分";
 function secConf(a2to){return [["A1","A 型题",1,40,1.5,SEC_NOTE_A],["A2","A 型题",41,a2to,2,SEC_NOTE_A],["B","B 型题",a2to+1,a2to+20,1.5,SEC_NOTE_B],["X","X 型题",a2to+21,a2to+50,2,SEC_NOTE_X]]}
-const SEC_HC=[["HC","课后巩固题",1,999,1.5,"课后巩固题：单选题 1.5 分、多选题 2 分，按天天师兄讲义目录编排"]];
+const SEC_HC=[["HC","课后巩固题",1,999,1.5,"课后巩固题：单选题 1.5 分、多选题 2 分"]];
 const SEC_CONF={
  "四套卷（一）":secConf(115),"四套卷（二）":secConf(115),"四套卷（三）":secConf(115),"四套卷（四）":secConf(115),
  "课后巩固·生理":SEC_HC,"课后巩固·生化":SEC_HC,"课后巩固·病理":SEC_HC,"课后巩固·内科":SEC_HC,"课后巩固·外科":SEC_HC,
@@ -397,7 +460,7 @@ function unitInfo(q){
 }
 function unitBar(q,sec){
   const ui=unitInfo(q);
-  return ui?`<div class="sectionbar"><b>${esc(ui.dept)} · ${esc(ui.name)}</b>　本讲共 ${ui.total} 题（单选 ${ui.single} · 多选 ${ui.mul}）· 第 ${ui.pos} / ${ui.total} 题　|　按天天师兄讲义目录编排</div>`:`<div class="sectionbar"><b>${esc(sec.name)}</b>　第 ${sec.from}~${sec.to} 小题 · 每小题 ${sec.per} 分　|　${esc(sec.note)}</div>`;
+  return ui?`<div class="sectionbar"><b>${esc(ui.dept)} · ${esc(ui.name)}</b>　本讲共 ${ui.total} 题（单选 ${ui.single} · 多选 ${ui.mul}）· 第 ${ui.pos} / ${ui.total} 题</div>`:`<div class="sectionbar"><b>${esc(sec.name)}</b>　第 ${sec.from}~${sec.to} 小题 · 每小题 ${sec.per} 分　|　${esc(sec.note)}</div>`;
 }
 function renderQuestion(){
   const area=document.getElementById("questionArea");
@@ -433,12 +496,12 @@ function renderQuestion(){
   const sec=secOf(q);
   const ui=unitInfo(q);
   const bar=unitBar(q,sec);
-  area.innerHTML=`<div class="qmeta"><span class="pill">${esc(q.subject||"未分类")}</span>${focusTag(q)}<span class="pill">${esc(ui?ui.name:sec.name)} · 每小题 ${sec.per} 分</span><span class="pill">第 ${idx+1} / ${pool.length} 题</span>${answeredPill}${pillNoAns}</div>
+  area.innerHTML=`<div class="qmeta"><span class="pill">${esc(q.subject||"未分类")}</span>${focusTag(q)}<span class="pill">${esc(ui?ui.name:sec.name)}</span><span class="pill">第 ${idx+1} / ${pool.length} 题</span>${answeredPill}${pillNoAns}</div>
 ${bar}
 <article class="question ${isFocus(q)?"focus":""}"><div class="qtitle">${qNoTag(q)}${esc(q.question)}</div><div id="opts">${optHtml}</div>
-<div class="actions">${recite?`<button class="ghost" id="favBtn">${isFav?"★ 已收藏":"☆ 收藏"}</button><span class="muted">背题模式 · 答案与解析已直接显示</span>`:`<button class="primary" id="submitAnswer" ${revealed?"disabled":""}>提交答案</button>${hasStd?'<button class="soft" id="showAnswer">查看答案</button>':''}${extraBtn}<button class="ghost" id="favBtn">${isFav?"★ 已收藏":"☆ 收藏"}</button>`}</div><div id="feedback"></div></article>
+<div class="actions">${recite?`<button class="ghost" id="favBtn">${isFav?"★ 已收藏":"☆ 收藏"}</button>`:`<button class="primary" id="submitAnswer" ${revealed?"disabled":""}>提交答案</button>${hasStd?'<button class="soft" id="showAnswer">查看答案</button>':''}${extraBtn}<button class="ghost" id="favBtn">${isFav?"★ 已收藏":"☆ 收藏"}</button>`}</div><div id="feedback"></div></article>
 <div class="progress"><i style="width:${Math.max(2,Math.round((idx+1)/pool.length*100))}%"></i></div>
-<div class="actions"><button class="ghost" id="prevBtn" ${idx===0?"disabled":""}>上一题</button><button class="primary" id="nextBtn">${idx===pool.length-1?"完成本组":"下一题"}</button><span class="muted">快捷键：← → 切题 · A–E / 1–5 选项 · 空格或回车提交</span></div>`;
+<div class="actions"><button class="ghost" id="prevBtn" ${idx===0?"disabled":""}>上一题</button><button class="primary" id="nextBtn">${idx===pool.length-1?"完成本组":"下一题"}</button></div>`;
 
   area.querySelectorAll(".option").forEach(el=>el.onclick=()=>{
     if(revealed)return;
@@ -501,12 +564,12 @@ function renderBPair(pair){
   const ia=pool.findIndex(x=>x.id===a.id),ib=pool.findIndex(x=>x.id===b.id);
   const at=(ia>=0?ia:(ib>=0?ib:idx));
   const area=document.getElementById("questionArea");
-  area.innerHTML=`<div class="qmeta"><span class="pill">${esc(a.subject||"未分类")}</span>${focusTag(a)}<span class="pill">${esc(unitInfo(a)?unitInfo(a).name:sec.name)} · 每小题 ${sec.per} 分</span><span class="pill">第 ${at+1}–${Math.min(at+2,pool.length)} / ${pool.length} 题</span></div>
+  area.innerHTML=`<div class="qmeta"><span class="pill">${esc(a.subject||"未分类")}</span>${focusTag(a)}<span class="pill">${esc(unitInfo(a)?unitInfo(a).name:sec.name)}</span><span class="pill">第 ${at+1}–${Math.min(at+2,pool.length)} / ${pool.length} 题</span></div>
 ${unitBar(a,sec)}
 <article class="question"><div class="bshared"><div class="h">共用备选答案（下面的题都从这组里选）</div>${shared}</div>${bCardHtml(a)}${bCardHtml(b)}
 <div class="actions"><button class="ghost" id="favBtn">${db.favs.includes(a.id)?"★ 已收藏":"☆ 收藏"}（本组）</button></div></article>
 <div class="progress"><i style="width:${Math.max(2,Math.round((at+2)/pool.length*100))}%"></i></div>
-<div class="actions"><button class="ghost" id="prevBtn" ${at<=0?"disabled":""}>上一组</button><button class="primary" id="nextBtn">下一组</button>${recite?'<span class="muted">背题模式 · 答案与解析已直接显示</span>':'<span class="muted">快捷键：← → 切题 · A–D 选答 · 空格/回车提交当前小题</span>'}</div>`;
+<div class="actions"><button class="ghost" id="prevBtn" ${at<=0?"disabled":""}>上一组</button><button class="primary" id="nextBtn">下一组</button></div>`;
   area.querySelectorAll(".bchip").forEach(el=>el.onclick=()=>{
     const id=el.dataset.id;
     if(db.answers[id]&&retryId!==id)return;
@@ -626,6 +689,7 @@ function removeFrom(which,id){
 
 function pct(c,g){return g?Math.round(c/g*100):0}
 function renderStats(){
+  stats();
   const vals=Object.values(db.answers);
   const graded=vals.filter(x=>typeof x.correct==="boolean");
   const c=graded.filter(x=>x.correct).length;
@@ -694,7 +758,7 @@ function renderSide(){
     if(!e.n)return;
     const open=sideOpen.has(s);
     const act=sideSel.dept===s&&!sideSel.unit;
-    html+=`<div class="sysrow ${act?"active":""}" data-sub="${esc(s)}"><span><span class="arw">${open?"▾":"▸"}</span>${esc(s)}</span><span class="n">${e.n}</span></div>`;
+    html+=`<div class="sysrow ${act?"active pinned":""}" data-sub="${esc(s)}"><span><span class="arw">${open?"▾":"▸"}</span>${esc(s)}${act?'<span class="pin">📌</span>':''}</span><span class="n">${e.n}</span></div>`;
     if(open){
       const ord=CHAPTERS[s]||[];
       const keys=[...e.kids.keys()].sort((a,b)=>{
@@ -705,13 +769,24 @@ function renderSide(){
       html+='<div class="units">';
       keys.forEach(k=>{
         const act2=sideSel.dept===s&&sideSel.unit===k;
-        html+=`<div class="unit ${act2?"active":""}" data-sub="${esc(s)}" data-kid="${esc(k)}" data-label="${esc(k)}"><span>${esc(k)}</span><span class="n">${e.kids.get(k)}</span></div>`;
+        html+=`<div class="unit ${act2?"active pinned":""}" data-sub="${esc(s)}" data-kid="${esc(k)}" data-label="${esc(k)}"><span>${esc(k)}${act2?'<span class="pin">📌</span>':''}</span><span class="n">${e.kids.get(k)}</span></div>`;
       });
       html+="</div>";
     }
   });
   box.innerHTML=html||'<p class="muted" style="padding:8px">题库为空</p>';
-  document.getElementById("sideTitle").textContent=sideSel.unit?sideSel.dept+" · "+sideSel.unit:(sideSel.dept||"讲义目录（题量）");
+  updatePinBar();
+}
+// 固定条：显示当前固定在哪个目录，未固定时提示可点击固定
+function updatePinBar(){
+  const bar=document.getElementById("pinbar"),lbl=document.getElementById("sideTitle"),rst=document.getElementById("sideReset");
+  if(!bar||!lbl)return;
+  const pinned=!!(sideSel.dept||sideSel.unit);
+  const name=sideSel.unit?sideSel.dept+" · "+sideSel.unit:(sideSel.dept||"");
+  bar.classList.toggle("pinned",pinned);
+  lbl.textContent=pinned?"已固定："+name:"未固定目录";
+  bar.title=pinned?("已固定："+name+"（点题目时点左侧目录可换）"):"点左侧任一科或章节即可固定目录";
+  if(rst)rst.style.display=pinned?"":"none";
 }
 function sideApply(dept,unit,label){
   sideSel={dept:dept||"",unit:unit||"",label:label||""};
@@ -833,7 +908,8 @@ document.getElementById("clearAll").onclick=()=>{
   };
 });
 document.getElementById("searchBox").oninput=buildPool;
-document.getElementById("resetFilters").onclick=()=>{
+const resetFiltersBtn=document.getElementById("resetFilters");
+if(resetFiltersBtn)resetFiltersBtn.onclick=()=>{
   document.getElementById("subjectFilter").value="";
   document.getElementById("secFilter").value="";
   document.getElementById("searchBox").value="";
@@ -897,7 +973,15 @@ function openSheet(){
   const done=pool.filter(q=>db.answers[q.id]).length;
   const okc=pool.filter(q=>qStatus(q.id)==="ok").length;
   const noc=pool.filter(q=>qStatus(q.id)==="no").length;
-  document.getElementById("sheetInfo").textContent=`共 ${pool.length} 题 · 已答 ${done} · 做对 ${okc} · 做错 ${noc}`;
+  const todo=pool.length-done;
+  document.getElementById("sheetInfo").innerHTML=
+    `<span class="sChip">共 <b>${pool.length}</b> 题</span>`+
+    `<span class="sChip ok">做对 <b>${okc}</b></span>`+
+    `<span class="sChip no">做错 <b>${noc}</b></span>`+
+    `<span class="sChip">未做 <b>${todo}</b></span>`;
+  const pct=pool.length?Math.round(done*100/pool.length):0;
+  document.getElementById("sheetProgBar").style.width=pct+"%";
+  document.getElementById("sheetProgTxt").textContent=`${pct}%`;
   g.querySelectorAll(".cell").forEach(el=>el.onclick=()=>jumpPos(Number(el.dataset.i)));
   document.getElementById("sheetMask").classList.add("on");
 }
