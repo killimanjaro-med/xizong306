@@ -175,6 +175,25 @@ mark{background:#fef08a;padding:0 2px;border-radius:3px}
  .qtext{font-size:16px}
  header{padding:8px 12px;gap:8px}
 }
+
+/* ===== 访客统计：页面底部正中 ===== */
+.visitorBar{display:flex;width:max-content;max-width:calc(100% - 32px);margin:26px auto 20px;
+  align-items:center;gap:11px;padding:6px 15px;border-radius:999px;
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(15,118,110,.16);box-shadow:0 6px 18px rgba(15,23,42,.07);
+  font-size:12px;color:#334155;user-select:none;
+  animation:vbIn .5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes vbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.visitorBar .vi{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.visitorBar b{font-size:14px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;letter-spacing:.3px;transition:color .2s}
+.visitorBar i{font-style:normal;font-size:11px;color:#94a3b8;letter-spacing:.2px}
+.visitorBar .vsep{width:1px;height:12px;background:rgba(15,23,42,.13)}
+.visitorBar.loading b{color:#cbd5e1;font-weight:700}
+@media(max-width:820px){
+  .visitorBar{margin:20px auto 16px;padding:5px 12px;gap:9px;font-size:11px}
+  .visitorBar b{font-size:13px}
+  .visitorBar i{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -702,5 +721,40 @@ document.getElementById('wipe').onclick = e=>{
 })();
 </script>
 <script>/* 站内互跳：线上(Pages)与本地(file)路径自适应 */(function(){try{var on=/\.github\.io$/i.test(location.hostname);var inSub=/\/neike\//.test(location.pathname);document.querySelectorAll('[data-on]').forEach(function(a){var g=function(k){return a.getAttribute(k)||''};var t=g('data-'+'on');var f=g('data-'+'off');if(on){t=t.replace('{R}',inSub?'../':'./');a.setAttribute('href',t)}else{a.setAttribute('href',f)}})}catch(e){}})();</script>
+
+<div class="visitorBar loading" id="visitorBar" aria-label="访客统计">
+  <span class="vi"><b id="vToday">–</b><i>今日访客</i></span>
+  <span class="vsep"></span>
+  <span class="vi"><b id="vTotal">–</b><i>总访客</i></span>
+</div>
+<script>/* 访客统计：免费计数服务，同一浏览器同一天只计一次 */
+(function(){
+  var NS='xizong306nk', API='https://abacus.jasoncameron.dev';
+  var bar=document.getElementById('visitorBar');
+  if(!bar) return;
+  function p2(n){return (n<10?'0':'')+n}
+  var d=new Date(), dk='d'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
+  function call(m,key){
+    return fetch(API+'/'+m+'/'+NS+'/'+key,{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(j){return (j&&typeof j.value==='number')?j.value:null})
+      .catch(function(){return null});
+  }
+  function seen(k){try{return localStorage.getItem(k)==='1'}catch(e){return false}}
+  function mark(k){try{localStorage.setItem(k,'1')}catch(e){}}
+  var kd='nv_day_'+dk, kt='nv_total';
+  var pT = seen(kd) ? call('get',dk) : call('hit',dk);
+  var pA = seen(kt) ? call('get','total') : call('hit','total');
+  if(!seen(kd)) mark(kd);
+  if(!seen(kt)) mark(kt);
+  Promise.all([pT,pA]).then(function(v){
+    var a=v[0], b=v[1];
+    if(a===null && b===null){bar.style.display='none';return}
+    document.getElementById('vToday').textContent = (a===null?'—':a);
+    document.getElementById('vTotal').textContent = (b===null?'—':b);
+    bar.classList.remove('loading');
+  });
+})();
+</script>
 </body>
 </html>
