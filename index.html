@@ -342,6 +342,8 @@ function load(){
   }
   return d;
 }
+let lastQId=null;
+try{lastQId=localStorage.getItem(KEY+"_cur")||null}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));document.getElementById("saveHint").textContent="已自动保存"}catch(e){document.getElementById("saveHint").textContent="保存失败：存储空间不足"}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function letters(a){return [...String(a||"").toUpperCase().replace(/[^A-Z]/g,"")].sort().join("")}
@@ -430,7 +432,7 @@ function setView(v){
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setView(b.dataset.view));
 
 function buildPool(){
-  const curId=(pool[idx]&&pool[idx].id)||null;   /* 记住当前题，切换模式/筛选后尽量停在原地 */
+  const curId=(pool[idx]&&pool[idx].id)||lastQId||null;   /* 记住当前题：切换模式/筛选、以及刷新页面后都停在原地 */
   const sub=document.getElementById("subjectFilter").value;
   const sec=document.getElementById("secFilter").value;
   const mode=document.getElementById("modeFilter").value;
@@ -465,6 +467,7 @@ function unitBar(q,sec){
   return ui?`<div class="sectionbar"><b>${esc(ui.dept)} · ${esc(ui.name)}</b>　本讲共 ${ui.total} 题（单选 ${ui.single} · 多选 ${ui.mul}）· 第 ${ui.pos} / ${ui.total} 题</div>`:`<div class="sectionbar"><b>${esc(sec.name)}</b>　第 ${sec.from}~${sec.to} 小题 · 每小题 ${sec.per} 分　|　${esc(sec.note)}</div>`;
 }
 function renderQuestion(){
+  try{if(pool[idx])localStorage.setItem(KEY+"_cur",pool[idx].id)}catch(e){}   /* 记录当前题，刷新后回到这里 */
   const area=document.getElementById("questionArea");
   if(!db.questions.length){
     area.innerHTML='<div class="panel empty"><h3>题库还是空的</h3><p>到「题库管理」导入 JSON / CSV，或点下面的按钮载入内置题库（1875 题）。</p><div class="actions" style="justify-content:center"><button class="primary" id="emptySeed">载入内置题库</button><button class="soft" id="emptyManage">去题库管理</button></div></div>';
