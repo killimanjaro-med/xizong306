@@ -1087,8 +1087,8 @@ function inEditable(el){
 document.addEventListener("keydown",ev=>{
   if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.isComposing)return;
   if(inEditable(document.activeElement))return;
-  if(sheetOpen()){if(ev.key==="Escape"){ev.preventDefault();closeSheet()}return}
   if(ev.key==="Tab"&&view==="practice"){ev.preventDefault();if(sheetOpen())closeSheet();else openSheet();return}
+  if(sheetOpen()){if(ev.key==="Escape"){ev.preventDefault();closeSheet()}return}
   if(view!=="practice"&&view!=="recite")return;
   const k=ev.key,prev=document.getElementById("prevBtn"),next=document.getElementById("nextBtn"),sub=document.getElementById("submitAnswer");
   if(k==="r"||k==="R"){const rb=document.querySelector("#questionArea button[data-retry]");if(rb){ev.preventDefault();rb.click();return}}
