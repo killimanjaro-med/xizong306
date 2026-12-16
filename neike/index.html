@@ -8,6 +8,7 @@
 :root{--bg:#f6f7f9;--card:#fff;--line:#e5e7eb;--ink:#1f2329;--sub:#6b7280;--brand:#0f766e;--brand2:#14b8a6;--gold:#b45309;--red:#dc2626;--green:#059669;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+html{overflow-anchor:none}#stage{overflow-anchor:none}
 a{color:var(--brand);text-decoration:none}
 header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
@@ -99,7 +100,7 @@ input[type=search]:focus{border-color:var(--brand2)}
 .bq{padding:10px 0;border-top:1px dashed var(--line)}
 .bq:first-of-type{border-top:0}
 .bq .stem{font-weight:600;margin:4px 0 8px;white-space:pre-wrap}
-.foot{color:var(--sub);font-size:12px;text-align:center;padding:18px 10px 40px}
+.foot{color:var(--sub);font-size:12px;text-align:center;padding:18px 10px 40px}.linkBtn{border:0;background:none;color:#0f766e;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 mark{background:#fef08a;padding:0 2px;border-radius:3px}
 .empty{text-align:center;color:var(--sub);padding:60px 10px}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
@@ -194,17 +195,38 @@ mark{background:#fef08a;padding:0 2px;border-radius:3px}
   .visitorBar b{font-size:13px}
   .visitorBar i{font-size:10px}
 }
+/* ===== 统一视觉层：轻量玻璃感、层次与移动端可读性 ===== */
+body{background:linear-gradient(180deg,#f1fbf9 0,#f6f8f8 220px,var(--bg) 520px)}
+header{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(15,118,110,.06);border-bottom-color:rgba(15,118,110,.12);padding:12px 20px}
+.brand{font-size:17px;letter-spacing:.01em}.brand i{width:9px;height:22px;box-shadow:0 3px 10px rgba(20,184,166,.25)}
+.tabs a{transition:all .18s ease}.tabs a:hover{border-color:#9bded4;color:var(--brand);background:#f1fbf9}.tabs a.on{box-shadow:0 4px 10px rgba(15,118,110,.18)}
+.wrap{gap:20px;padding:22px 20px 10px}
+aside{border-color:rgba(15,118,110,.13);box-shadow:0 10px 28px rgba(15,23,42,.06);background:rgba(255,255,255,.92);padding:12px}
+.pinbar{padding:4px 4px 10px;border-bottom-color:#e4f0ee}.sysrow{transition:background .16s,transform .16s}.sysrow:hover{transform:translateX(2px)}
+.unit{transition:background .16s,color .16s}.unit:hover{background:#eefaf8}.unit.active{box-shadow:inset 3px 0 0 var(--brand2)}
+.toolbar{padding:12px;border:1px solid rgba(15,118,110,.10);border-radius:14px;background:rgba(255,255,255,.78);box-shadow:0 6px 18px rgba(15,23,42,.04)}
+input[type=search]{background:#fbfefd;border-color:#d9e9e6;box-shadow:inset 0 1px 2px rgba(15,23,42,.03);transition:border-color .18s,box-shadow .18s}
+input[type=search]:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(20,184,166,.12)}
+.card{border-color:rgba(15,118,110,.13);box-shadow:0 12px 30px rgba(15,23,42,.06);padding:22px 24px 20px}
+.qhead{margin-bottom:12px}.qtext{font-size:17px;letter-spacing:.01em}.qno{box-shadow:0 2px 6px rgba(15,118,110,.12)}
+.opt{padding:12px 14px;border-color:#dfeae8;box-shadow:0 2px 5px rgba(15,23,42,.025);transition:transform .14s,border-color .14s,background .14s,box-shadow .14s}
+.opt:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,118,110,.10)}
+.actions{margin-top:18px}.actions .btn.pri{box-shadow:0 4px 10px rgba(15,118,110,.18)}
+.tip{box-shadow:inset 3px 0 0 rgba(15,118,110,.18)}
+@media(max-width:820px){
+ header{padding:10px 12px}.brand{font-size:16px}.brand .stat{display:block;width:100%;font-size:11px}
+ .wrap{padding:12px 10px 6px}.toolbar{padding:10px}.card{border-radius:14px;padding:18px 16px}.qtext{font-size:16px}.opt{padding:11px 12px}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><i></i>人卫内科题库<span class="stat" id="hdrSub">大纲版 · 第10版教材分章</span></div>
+  <div class="brand"><i></i>人卫内科题库<span class="stat" id="hdrSub">4409 题 · 55 个讲义单元 · 第10版教材分章</span></div>
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
   <div class="tabs">
-    <a id="lnkWest" data-on="{R}index.html" data-off="../西综306题库/index.html" href="../index.html">西综 306</a>
+    <a id="lnkWest" data-on="{R}index.html" data-off="../西综306题库-网页发布/index.html" href="../index.html">西综 306</a>
     <a class="on" href="#">人卫内科</a>
-    <a id="lnkLg" data-on="{R}liangge/index.html" data-off="../亮哥冲刺补充题/index.html" href="../liangge/index.html">亮哥冲刺</a>
   </div>
 </header>
 
@@ -249,7 +271,7 @@ mark{background:#fef08a;padding:0 2px;border-radius:3px}
       <span class="stat" id="pos"></span>
     </div>
     <div id="stage"></div>
-    <div class="foot">题源：人卫《内科学》一类题库 44 册 + 一类新增 6 册 · 已按 2025 教学大纲过滤 · 键盘：← → 切题，A–E 选项，空格/回车提交，Tab 打开答题卡，Esc 关闭 · 答题记录已自动保存在本机浏览器 · <a href="#" id="wipe" style="color:#0f766e;text-decoration:underline">清空作答记录</a></div>
+    <div class="foot">题源：人卫《内科学》一类题库 44 册 + 一类新增 6 册 · 共 4409 题 · 键盘：← → 切题，A–E 选项，空格/回车提交，Tab 打开答题卡，Esc 关闭 · <button id="nkExport" class="linkBtn">导出学习记录</button><label for="nkImport" class="linkBtn">导入学习记录</label><input id="nkImport" type="file" accept=".json" hidden> · <a href="#" id="wipe" style="color:#0f766e;text-decoration:underline">清空作答记录</a></div>
   </main>
 </div>
 
@@ -282,6 +304,9 @@ if(!state.marks) state.marks = {};
 if(!state.fav) state.fav = {};
 if(!state.picks) state.picks = {};
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+function nkDownload(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function nkExport(){nkDownload('人卫内科学习记录.json',JSON.stringify({app:'neike',version:1,exportedAt:new Date().toISOString(),data:state},null,2))}
+function nkImport(file){return file.text().then(t=>{const p=JSON.parse(t),d=p&&p.data;if(!d||typeof d!=='object'||!d.marks)throw new Error('不是有效的人卫内科学习记录');state={marks:d.marks||{},fav:d.fav||{},picks:d.picks||{},lastId:d.lastId||null};save();rebuild();renderTree();alert('学习记录已导入')})}
 
 /* 分组：B1 共用备选答案的题合成卡片 */
 function buildCards(list){
@@ -509,16 +534,17 @@ function memPaintOne(q){
 }
 /* 依据 state.marks 重绘选项颜色与反馈（刷新、跳回时恢复） */
 function paintOne(q, sel){
+  const holdY=window.scrollY, restore=()=>requestAnimationFrame(()=>window.scrollTo(0,holdY));
   const opts = document.getElementById('opts');
   const fb = document.getElementById('fb');
   const ans = (q.answer||'').toUpperCase();
   const st = state.marks[q.id];
-  if(!st){ if(fb) fb.innerHTML=''; return; }
+  if(!st){ if(fb) fb.innerHTML=''; restore(); return; }
   if(opts) opts.querySelectorAll('.opt').forEach(el=>{
     el.classList.toggle('right', !!ans && el.dataset.k===ans);
     el.classList.toggle('wrong', !!sel && el.dataset.k===sel && sel!==ans);
   });
-  if(!fb) return;
+  if(!fb){restore();return;}
   const expl = fbExpl(q);
   if(!ans){
     fb.innerHTML = `<div class="tip">这道题答案还没整理（影像题），暂时空着。${sel?('你选了 <b>'+sel+'</b>。'):''}</div>`;
@@ -526,6 +552,7 @@ function paintOne(q, sel){
   }
   if(st==='tried') fb.innerHTML = `<div class="tip">答案 <b>${ans}</b>${sel?('，你选的是 <b>'+sel+'</b>'):''}${expl}</div>`;
   else fb.innerHTML = `<div class="tip ${st}">${st==='ok'?'答对了':'答错了'}，正确答案 <b>${ans}</b>。${expl}</div>`;
+  restore();
 }
 function submitOne(q, sel){
   if(!sel) sel = state.picks[q.id] || null;
@@ -663,10 +690,12 @@ Object.entries(modeBtns).forEach(([id,m])=>{
 });
 /* 刷题 / 背题：两种模式互斥切换 */
 function setMode(m){
+  const holdY=window.scrollY;
   memMode = (m === 'mem');
   document.getElementById('mQz').classList.toggle('on', !memMode);
   document.getElementById('mMem').classList.toggle('on', memMode);
   rebuild();
+  requestAnimationFrame(()=>window.scrollTo(0,holdY));
 }
 document.getElementById('mQz').onclick = ()=>setMode('qz');
 document.getElementById('mMem').onclick = ()=>setMode('mem');
@@ -674,7 +703,7 @@ document.addEventListener('keydown', e=>{
   if(e.target.tagName==='INPUT') return;
   const sheetOpen = document.getElementById('sheet').classList.contains('on');
   if(sheetOpen){ if(e.key==='Escape') closeSheet(); return; }
-  if(e.key==='Tab'){ e.preventDefault(); openSheet(); return; }
+  if(e.key==='Tab'){ e.preventDefault(); const sheet=document.getElementById('sheet'); if(sheet.classList.contains('on')) closeSheet(); else openSheet(); return; }
   const card = cards[cur]; if(!card) return;
   if(e.key==='ArrowLeft'){ document.getElementById('prev').click(); }
   else if(e.key==='ArrowRight'){ document.getElementById('next').click(); }
@@ -693,6 +722,8 @@ rebuild();
 setFold(localStorage.getItem('nk_fold')==='1');
 
 /* 清空作答记录：点两次确认，不用原生弹窗 */
+document.getElementById('nkExport').onclick=nkExport;
+document.getElementById('nkImport').onchange=e=>{const f=e.target.files[0];if(f)nkImport(f).catch(err=>alert('导入失败：'+err.message));e.target.value=''};
 var wipeArmed = 0;
 document.getElementById('wipe').onclick = e=>{
   e.preventDefault();

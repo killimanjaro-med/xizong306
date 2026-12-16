@@ -15,6 +15,7 @@
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e5eaf2;--blue:#3568e8;--blue2:#edf2ff;--green:#16845b;--red:#c74747;--gold:#b7791f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+html{overflow-anchor:none}#questionArea{overflow-anchor:none}
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.head{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:19px;font-weight:800}.brand span{color:var(--blue)}.head small{color:var(--muted)}
 .wrap{max-width:1120px;margin:24px auto;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.panel,.question{background:var(--card);border:1px solid var(--line);border-radius:15px}.stat{padding:14px 17px}.stat b{display:block;font-size:25px}.stat small{color:var(--muted)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab,button,.filelabel{border:0;border-radius:9px;padding:9px 14px;cursor:pointer;font:inherit}.tab{background:#e9edf5;color:#46536a}.tab.active{background:var(--blue);color:#fff}button.primary,.filelabel{background:var(--blue);color:#fff}button.soft{background:var(--blue2);color:var(--blue)}button.ghost{background:#f0f2f6;color:#46536a}button.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
@@ -156,6 +157,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .utilGroup .tab.active{background:var(--blue2);color:var(--blue);font-weight:600}
 @media(max-width:780px){.tabGroups{justify-content:flex-start}.modeGroup .tab{padding:6px 13px}}
 .headRight{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.siteLink{flex:0 0 auto;padding:6px 12px;border:1px solid #cbd8f5;border-radius:999px;background:#f4f7ff;color:var(--blue);font-size:12.5px;font-weight:650;white-space:nowrap;transition:.18s}.siteLink:hover{background:var(--blue2);border-color:#9bb2f7;transform:translateY(-1px)}
 .smBtn{padding:6px 12px;font-size:13px;border-radius:999px;white-space:nowrap}
 /* 答题卡按钮：渐变实心 + 九宫格图标 + 悬浮抬升 */
 .sheetBtn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 11px;font-weight:600;letter-spacing:.01em;border-radius:999px;background:linear-gradient(135deg,#3568e8 0%,#5b8cff 100%);color:#fff;box-shadow:0 2px 8px rgba(53,104,232,.30),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
@@ -216,11 +218,32 @@ aside#sideNav.folded .rail{display:flex}
 @media(max-width:900px){.layout{flex-direction:column;padding:0 14px}aside#sideNav{width:100%;flex:auto;position:static;max-height:44vh;margin-top:16px;order:2}aside#sideNav.folded{width:100%;flex:auto}.layout>.wrap{margin:16px 0}}
 
 .modBar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:1120px;margin:auto;padding:6px 22px 9px;background:#fff;border-top:1px dashed var(--line)}.modTip{font-size:12px;color:var(--muted);margin-right:2px}.modA{font-size:13px;font-weight:600;line-height:1.1;padding:5px 13px;border-radius:99px;background:#eef1f7;color:#46536a;text-decoration:none}.modA:hover{background:#e3e9f5}.modA.on{background:var(--blue);color:#fff}
+/* ===== 统一视觉层：更清晰的蓝色层次与卡片质感 ===== */
+body{background:linear-gradient(180deg,#f0f4ff 0,#f5f7fb 260px,var(--bg) 620px)}
+header{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(53,104,232,.07);border-bottom-color:rgba(53,104,232,.13)}
+.brand{letter-spacing:.01em}.brand span{ text-shadow:0 2px 8px rgba(53,104,232,.16)}.head small{font-size:12px}
+.tabGroups .tab,.headSearch input,.sheetBtn{transition:all .18s ease}.tabGroups .tab:hover{transform:translateY(-1px)}
+.headSearch input{box-shadow:inset 0 1px 2px rgba(23,32,51,.03)}
+.layout{gap:22px;padding-left:24px;padding-right:24px}.layout>.wrap{margin-top:26px}
+aside#sideNav{border-color:rgba(53,104,232,.14);box-shadow:0 12px 30px rgba(23,32,51,.06);background:rgba(255,255,255,.94);padding:12px}
+.sideFilters{border-color:rgba(53,104,232,.10);background:#fbfcff;box-shadow:0 5px 14px rgba(53,104,232,.04)}
+.sysrow,.unit{transition:background .16s,transform .16s}.sysrow:hover,.unit:hover{transform:translateX(2px);background:#f4f7ff}.sysrow.active,.unit.active{box-shadow:inset 3px 0 0 #6e96f4}
+.panel,.question{border-color:rgba(53,104,232,.13);box-shadow:0 10px 28px rgba(23,32,51,.05)}
+.panel{background:rgba(255,255,255,.92)}
+.question{padding:26px 28px;background:rgba(255,255,255,.96)}
+.qmeta{margin-bottom:10px}.qtitle{font-size:20px;letter-spacing:.01em}.qno{box-shadow:0 3px 8px rgba(53,104,232,.18)}
+.option{box-shadow:0 2px 5px rgba(23,32,51,.025);transition:transform .14s,border-color .14s,background .14s,box-shadow .14s}.option:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(53,104,232,.10)}
+.option.selected{box-shadow:0 4px 12px rgba(53,104,232,.12)}.explain{box-shadow:inset 3px 0 0 rgba(53,104,232,.18)}
+.sectionbar{background:linear-gradient(90deg,#f1f5ff,#fafbff);border-left-width:5px;box-shadow:0 3px 10px rgba(53,104,232,.04)}
+.sheetBtn{box-shadow:0 4px 12px rgba(53,104,232,.27),inset 0 1px 0 rgba(255,255,255,.28)}
+@media(max-width:760px){
+ body{padding-bottom:78px}.layout{padding:0 12px;gap:12px}.layout>.wrap{margin:14px 0}.question{padding:18px 16px;border-radius:14px}.qtitle{font-size:17.5px}.option{padding:14px 13px;min-height:52px}.sideFilters{padding:10px}.head{padding:10px 14px}
+}
 </style></head>
 <body>
 <div class="mbar" id="mbar"><button class="ghost" id="mbPrev">上一题</button><button class="primary" id="mbSub">提交答案</button><button class="ghost" id="mbNext">下一题</button></div>
 <div class="installbar" id="installbar"><span class="x" id="installClose">×</span><span>把本站加到手机桌面：<b>iPhone</b> 点底部分享按钮 → 添加到主屏幕；<b>安卓</b> 点右上菜单 → 安装应用 / 添加到主屏幕。以后可全屏打开，像 App 一样。</span></div>
-<header><div class="head"><div class="brandBox"><div class="brand">医考<span>题库</span></div><small>个人专属 · 离线可用 · 数据保存在本机</small></div><nav class="tabs topTabs"><div class="tabGroups"><span class="modeGroup"><button class="tab active" data-view="practice">开始刷题</button><button class="tab" data-view="recite">背题模式</button></span><span class="tabSep"></span><span class="utilGroup"><button class="tab" data-view="wrong">错题本</button><button class="tab" data-view="fav">我的收藏</button><button class="tab" data-view="stats">学习统计</button></span></div>
+<header><div class="head"><div class="brandBox"><div class="brand">医考<span>题库</span></div><small>西综 306 · 1875 题 · 离线可用</small></div><a class="siteLink" data-on="neike/index.html" data-off="../人卫内科题库-网页发布/index.html" href="neike/index.html">人卫内科</a><nav class="tabs topTabs"><div class="tabGroups"><span class="modeGroup"><button class="tab active" data-view="practice">开始刷题</button><button class="tab" data-view="recite">背题模式</button></span><span class="tabSep"></span><span class="utilGroup"><button class="tab" data-view="wrong">错题本</button><button class="tab" data-view="fav">我的收藏</button><button class="tab" data-view="stats">学习统计</button></span></div>
 </nav><small id="saveHint" class="srOnly"></small><div class="headRight" id="quickBtns"><span class="headSearch"><svg class="si" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4 14.2 14.2"/></svg><input id="searchBox" placeholder="搜索题干 / 关键词" aria-label="搜索题干或关键词"></span><button class="primary smBtn sheetBtn" id="sheetBtn"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="4.8" height="4.8" rx="1.3"/><rect x="9.7" y="1.5" width="4.8" height="4.8" rx="1.3"/><rect x="1.5" y="9.7" width="4.8" height="4.8" rx="1.3"/><rect x="9.7" y="9.7" width="4.8" height="4.8" rx="1.3"/></svg>答题卡</button></div></div><!--<div class="modBar"><span class="modTip">题库切换</span><a class="modA on" id="modA306" data-on="./" data-off="index.html" href="index.html">西综 306</a><a class="modA" id="modAhw" data-on="neike/index.html" data-off="../人卫内科题库/内科模块.html" href="neike/index.html">人卫内科</a><a class="modA" id="modAlg" data-on="liangge/index.html" data-off="../亮哥冲刺补充题/index.html" href="liangge/index.html">亮哥冲刺</a></div>--></header>
 <div class="layout">
 <aside id="sideNav">
@@ -262,6 +285,7 @@ aside#sideNav.folded .rail{display:flex}
   <div class="stat"><b id="rateN">—</b><small>累计正确率</small></div>
   <div class="stat"><b id="wrongN">0</b><small>错题数量</small></div>
  </div>
+<div class="toolbar" style="margin:14px 0"><button class="soft" id="backupExport">导出学习记录</button><label class="filelabel" for="backupImport">导入学习记录</label><input id="backupImport" type="file" accept=".json" hidden><span class="muted">记录只保存在当前浏览器，建议定期备份</span></div>
 <div id="statsDetail"></div><div id="statsTopic"></div></div></section>
 </main>
 </div>
@@ -340,11 +364,24 @@ function load(){
     d.ver=DATA_VER;
     try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
   }
+  // 纯净题库：移除本机曾导入的测试题/自定义题，只保留内置 1875 题
+  const builtIds=new Set(SEED.map(q=>q.id));
+  const removedIds=new Set(d.questions.filter(q=>!builtIds.has(q.id)).map(q=>q.id));
+  if(removedIds.size){
+    d.questions=d.questions.filter(q=>builtIds.has(q.id));
+    Object.keys(d.answers).forEach(id=>{if(removedIds.has(id))delete d.answers[id]});
+    d.wrong=d.wrong.filter(id=>!removedIds.has(id));
+    d.favs=d.favs.filter(id=>!removedIds.has(id));
+    d.ver=DATA_VER;
+    try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+  }
   return d;
 }
 let lastQId=null;
 try{lastQId=localStorage.getItem(KEY+"_cur")||null}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));document.getElementById("saveHint").textContent="已自动保存"}catch(e){document.getElementById("saveHint").textContent="保存失败：存储空间不足"}}
+function exportStudy(){download("西综306学习记录.json",JSON.stringify({app:"xizong306",version:DATA_VER,exportedAt:new Date().toISOString(),data:db,current:lastQId},null,2),"application/json")}
+function importStudy(file){return file.text().then(t=>{const p=JSON.parse(t),d=p&&p.data;if(!d||!Array.isArray(d.questions)||!d.answers)throw new Error("不是有效的西综306学习记录");db={...db,...d,ver:DATA_VER};save();lastQId=p.current||null;buildPool();stats();alert("学习记录已导入")})}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function letters(a){return [...String(a||"").toUpperCase().replace(/[^A-Z]/g,"")].sort().join("")}
 function qNum(q){const m=String((q&&q.id)||"").match(/(\d+)\s*$/);return m?Number(m[1]):0}
@@ -467,6 +504,7 @@ function unitBar(q,sec){
   return ui?`<div class="sectionbar"><b>${esc(ui.dept)} · ${esc(ui.name)}</b>　本讲共 ${ui.total} 题（单选 ${ui.single} · 多选 ${ui.mul}）· 第 ${ui.pos} / ${ui.total} 题</div>`:`<div class="sectionbar"><b>${esc(sec.name)}</b>　第 ${sec.from}~${sec.to} 小题 · 每小题 ${sec.per} 分　|　${esc(sec.note)}</div>`;
 }
 function renderQuestion(){
+  const holdY=window.scrollY;
   try{if(pool[idx])localStorage.setItem(KEY+"_cur",pool[idx].id)}catch(e){}   /* 记录当前题，刷新后回到这里 */
   const area=document.getElementById("questionArea");
   if(!db.questions.length){
@@ -526,6 +564,7 @@ ${bar}
   if(recite)showFeedback(q,undefined);
   else if(fillId===q.id)showFillForm(q);
   else if(ans&&retryId!==q.id)showFeedback(q,hasStd?ans.correct:null);
+  requestAnimationFrame(()=>window.scrollTo(0,holdY));
 }
 
 function renderDone(){
@@ -564,6 +603,7 @@ function bCardHtml(q){
   return `<div class="bcard ${shown?"done":""}" data-id="${esc(q.id)}"><div class="bhead"><span class="bno">${qNum(q)}</span>${isFocus(q)?'<span class="fstar">★</span> ':""}${esc(q.question)}</div><div class="bchips">${chips}</div>${btn}${res}${note}</div>`;
 }
 function renderBPair(pair){
+  const holdY=window.scrollY;
   const a=pair[0],b=pair[1],sec=secOf(a);
   const shared=Object.entries(a.options||{}).map(([k,v])=>`<div class="bs"><span class="letter">${esc(k)}.</span><span>${esc(v)}</span></div>`).join("");
   const ia=pool.findIndex(x=>x.id===a.id),ib=pool.findIndex(x=>x.id===b.id);
@@ -591,6 +631,7 @@ ${unitBar(a,sec)}
   document.getElementById("favBtn").onclick=()=>toggleFav(a.id);
   document.getElementById("prevBtn").onclick=()=>goStep(-1);
   document.getElementById("nextBtn").onclick=()=>{if(!goStep(1))renderDone()};
+  requestAnimationFrame(()=>window.scrollTo(0,holdY));
 }
 function submitB(id){
   const q=db.questions.filter(x=>x.id===id)[0];if(!q)return;
@@ -861,6 +902,8 @@ document.getElementById("fileInput").onchange=async e=>{
   e.target.value="";
 };
 document.getElementById("exportBtn").onclick=()=>download("我的医学题库.json",JSON.stringify(db.questions,null,2),"application/json");
+document.getElementById("backupExport").onclick=exportStudy;
+document.getElementById("backupImport").onchange=e=>{const f=e.target.files[0];if(f)importStudy(f).catch(err=>alert("导入失败："+err.message));e.target.value=""};
 document.getElementById("sampleBtn").onclick=()=>download("题库导入模板.json",JSON.stringify([{subject:"内科学",type:"单选题",question:"示例题干：下列哪项正确？",options:{A:"选项A",B:"选项B",C:"选项C",D:"选项D"},answer:"A",explanation:"这里填写详细解析。"}],null,2),"application/json");
 document.getElementById("seedBtn").onclick=loadSeed;
 document.getElementById("cleanExtra").onclick=()=>{
@@ -1006,7 +1049,7 @@ document.addEventListener("keydown",ev=>{
   if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.isComposing)return;
   if(inEditable(document.activeElement))return;
   if(sheetOpen()){if(ev.key==="Escape"){ev.preventDefault();closeSheet()}return}
-  if(ev.key==="Tab"&&view==="practice"){ev.preventDefault();openSheet();return}
+  if(ev.key==="Tab"&&view==="practice"){ev.preventDefault();if(sheetOpen())closeSheet();else openSheet();return}
   if(view!=="practice"&&view!=="recite")return;
   const k=ev.key,prev=document.getElementById("prevBtn"),next=document.getElementById("nextBtn"),sub=document.getElementById("submitAnswer");
   if(k==="r"||k==="R"){const rb=document.querySelector("#questionArea button[data-retry]");if(rb){ev.preventDefault();rb.click();return}}
