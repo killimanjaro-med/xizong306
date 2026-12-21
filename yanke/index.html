@@ -207,57 +207,101 @@ mark{background:#fef08a;padding:0 2px;border-radius:3px}
 .lightbox .lb-close:hover{background:rgba(255,255,255,.26)}
 .lightbox .lb-hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:rgba(255,255,255,.72);font-size:12.5px;pointer-events:none}
 body.lb-lock{overflow:hidden}
-/* ===== 优雅阅读主题：人卫青绿 ===== */
-:root{--bg:#f3f7f6;--card:#fff;--line:#e2ebe8;--ink:#1c2d31;--sub:#667a7c;--brand:#16786f;--brand2:#42aa9c;--gold:#9a6a26;--red:#bd4c54;--green:#16805c}
-body{background:radial-gradient(ellipse at 18% 0,rgba(48,155,141,.09),transparent 36%),linear-gradient(180deg,#f7faf9 0,var(--bg) 560px);color:var(--ink);letter-spacing:.005em}
-header{background:rgba(255,255,255,.92);border-bottom-color:#e3ece9;box-shadow:0 6px 24px rgba(27,55,53,.045);backdrop-filter:blur(16px)}
-.brand{letter-spacing:.015em}.brand i{height:21px;border-radius:4px;box-shadow:0 3px 9px rgba(22,120,111,.16)}
-.tabs{gap:7px}.tabs a{padding:6px 12px;border-color:#e5ecea;background:rgba(255,255,255,.75);transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
-.tabs a.on{background:linear-gradient(135deg,#1a8177,#167068);box-shadow:0 4px 12px rgba(22,120,111,.16)}
-.wrap{max-width:1340px;gap:24px;padding:24px 22px 12px}
-aside{border-color:#e3ebe9;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:0 12px 32px rgba(27,55,53,.045)}
-.pinbar{border-bottom-color:#e8efed}.unit.active{background:#edf7f5}
-.toolbar{padding:11px 12px;border-color:#e5eeeb;border-radius:14px;background:rgba(255,255,255,.8);box-shadow:0 6px 18px rgba(27,55,53,.035)}
-input[type=search]{background:#fff;border-color:#dfe9e6;border-radius:11px;min-height:40px}
-input[type=search]:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(66,170,156,.13)}
-.card{border-color:#e1eae7;border-radius:20px;padding:26px 28px 24px;box-shadow:0 14px 36px rgba(27,55,53,.055)}
-.qhead{margin-bottom:14px}.qno{background:#edf7f5;border-radius:8px;padding:3px 10px}.qtext{font-size:18px;line-height:1.82;letter-spacing:.012em;margin:8px 0 18px;color:#1c2d31}
-.gtext{background:#f5faf9;border-color:#dcece8;border-left-width:3px;border-radius:10px;padding:12px 15px}
-.opts{gap:10px}.opt{min-height:54px;padding:13px 15px;border-color:#e3ebe8;border-radius:13px;align-items:center;transition:background .16s,border-color .16s,box-shadow .16s}
-.opt:hover{transform:none;border-color:#a8d5cc;background:#fbfefd;box-shadow:0 5px 15px rgba(22,120,111,.07)}
-.opt.sel{background:#edf8f6;border-color:#79bdb3;box-shadow:inset 0 0 0 1px rgba(22,120,111,.06)}
-.opt.right{background:#f0faf5;border-color:#82c5a5}.opt.wrong{background:#fff4f3;border-color:#e2a2a0}
-.btn,.sheetBtn,.utilBtn{transition:background .16s,border-color .16s,color .16s,box-shadow .16s,transform .16s}
-.btn:focus-visible,.sheetBtn:focus-visible,.utilBtn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(22,120,111,.2);outline-offset:2px}
-.btn.pri{background:linear-gradient(135deg,#1a8177,#146d66);box-shadow:0 4px 12px rgba(22,120,111,.16)}
-.btn.pri:hover{background:#125f59;box-shadow:0 7px 16px rgba(22,120,111,.2);transform:translateY(-1px)}
-.modeGroup{background:#e9f0ee;border-color:#e1ebe8;box-shadow:inset 0 1px 2px rgba(18,52,48,.05)}
-.modeGroup .mBtn.on{box-shadow:0 2px 7px rgba(18,52,48,.1)}
-.sheetBtn{background:linear-gradient(135deg,#1a8177,#167068);box-shadow:0 3px 10px rgba(22,120,111,.2)}
-.tip{border-color:#e4ecea;background:#f7faf9;border-radius:11px}.tip.ok{background:#f0faf5}.tip.no{background:#fff4f3}
-.visitorBar{border-color:#e1ebe8;box-shadow:0 6px 18px rgba(27,55,53,.05)}
-@media(max-width:820px){
- header{padding:10px 13px}.wrap{gap:12px;padding:13px 12px 8px}.toolbar{padding:10px;border-radius:13px}
- .card{border-radius:17px;padding:20px 17px}.qtext{font-size:16.5px;line-height:1.78;margin:7px 0 16px}
- .opt{min-height:50px;padding:11px 12px;border-radius:12px}.actions{gap:8px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-
-
-/* 人卫学科目录 */
-.subjectNav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 4px 12px;margin-bottom:8px;border-bottom:1px solid var(--line);font-size:13px}.subjectNav span{color:var(--sub);font-size:12px;margin-right:3px}.subjectNav a{padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--sub);background:#fff}.subjectNav a.current{background:#e7f5f1;color:var(--brand);border-color:#b5dcd3;font-weight:650}.subjectNav a:hover{border-color:var(--brand2);color:var(--brand)}.subjectNav a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 </style>
-<style>header .subjectNav{padding:0;margin:0;border:0;flex-wrap:nowrap}header .subjectNav a{white-space:nowrap;padding:5px 13px}@media(max-width:820px){header .subjectNav{width:100%;justify-content:center}}</style>
+<style>#lnkWest{display:none!important;}</style>
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--ink:#183044;--sub:#526778;--line:#dce5eb;--brand:#176b77;--brand2:#2693a0;--green:#087e58;--red:#b83242}
+body{font-family:system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+header{padding:12px max(18px,calc((100vw - 1208px)/2));background:#15364a;color:#fff;border:0}
+header .brand{font-size:15px;white-space:nowrap}
+header .brand i{background:#55d0c4}
+header .brand .stat{display:none}
+header .stat,header .stat b{color:#d7e8ef}
+.subjectNav{display:flex;align-items:center;gap:5px;font-size:14px}
+.subjectNav>*{color:#fff;padding:5px 13px;border-radius:20px;white-space:nowrap}
+.subjectNav a:hover,.subjectNav a:focus-visible{background:#285568;text-decoration:underline}
+.subjectNav [aria-current]{background:#d4f5ef;color:#145a61;font-weight:650}
+.study-overview{max-width:1208px;margin:20px auto 0;padding:22px 24px 15px;background:linear-gradient(115deg,#fff 30%,#e2f3f1);border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:1fr auto;gap:12px 24px;box-shadow:0 4px 16px #15364a08}
+.study-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--brand)}
+.study-intro h1{font-size:29px;line-height:1.2;margin:5px 0 4px;color:var(--ink)}
+.study-intro p{margin:0;color:var(--sub);font-size:14px}
+.study-metrics{display:flex;align-items:center;gap:0}
+.study-metrics>div{padding:0 18px;border-left:1px solid #cbdedc;display:flex;flex-direction:column;min-width:100px}
+.study-metrics span,.study-metrics small{font-size:12px;color:var(--sub)}
+.study-metrics strong{font-size:27px;line-height:1.35;color:var(--brand);font-variant-numeric:tabular-nums}
+.study-progress{grid-column:1/-1;height:5px;border-radius:9px;background:#d8e8e8;overflow:hidden}
+.study-progress i{display:block;height:100%;width:0;background:var(--brand2);transition:width .2s}
+.study-tools{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.study-tools button,.mobile-tree{border:1px solid #c7d8df;background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.5;cursor:pointer}
+.study-tools button:hover,.mobile-tree:hover{border-color:var(--brand);color:var(--brand)}
+.study-tools .study-primary,.study-tools button[aria-pressed=true]{background:var(--brand);color:white;border-color:var(--brand)}
+.study-tools button[hidden]{display:none}
+.study-spacer{flex:1}
+#studyNotice:empty{display:none}
+#studyNotice{grid-column:1/-1;font-size:13px;color:var(--brand);padding:2px 0}
+.wrap{padding:16px 0;max-width:1208px}
+aside,.card{box-shadow:0 3px 12px #15364a08}
+.card{padding:22px 24px}
+.qtext{font-size:18px;color:var(--ink)}
+.opt{padding:12px 14px}
+.opt:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.bopt:focus-visible{outline:3px solid #2793a0;outline-offset:2px}
+.toolbar{padding:10px;background:#fff;border:1px solid var(--line);border-radius:13px}
+.mobile-tree{display:none}
+@media(max-width:1240px){.study-overview{margin:16px 16px 0}.wrap{padding:16px}}
+@media(max-width:820px){
+ header{padding:9px 14px;gap:7px}
+ .subjectNav{width:100%;justify-content:center}
+ .study-overview{grid-template-columns:1fr;padding:16px;margin:10px;gap:10px}
+ .study-metrics{justify-content:space-between}
+ .study-metrics>div{min-width:0;flex:1;padding:0 9px}
+ .study-metrics>div:first-child{border:0;padding-left:0}
+ .study-metrics strong{font-size:22px}
+ .study-metrics small{font-size:10px}
+ .study-spacer{display:none}
+ .wrap{padding:0 10px 12px;gap:10px}
+ .mobile-tree{display:block;order:0;text-align:left;width:100%}
+ aside,aside.folded{order:1;width:100%;flex:auto;max-height:55vh;overflow:auto}
+ aside.mobile-hidden{display:none}
+ aside.folded .asideBody,aside.folded .pinbar{display:block}
+ aside.folded .foldRail,#foldBtn,.foldRail{display:none!important}
+ main{order:2}
+ .card{padding:15px}
+ .qtext{font-size:16px}
+ .toolbar{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
 </head>
 <body>
 <header>
   <div class="brand"><i></i>眼科题库<span class="stat" id="hdrSub">《眼科学》第10版 · 19 章 524 题 · 逐项解析</span></div>
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
-  
-<nav class="subjectNav" aria-label="人卫学科"><a href="../neike/index.html" data-on="../neike/index.html" data-off="../人卫内科题库-网页发布/index.html">内科</a><a class="current" aria-current="page" href="#">眼科</a><a href="https://lu-xiaotong.github.io/ent-quiz/">耳鼻喉</a></nav>
+  <nav class="subjectNav" aria-label="学科切换"><a href="https://lu-xiaotong.github.io/xizong306/neike/index.html">内科</a><span aria-current="page">眼科</span><a href="https://lu-xiaotong.github.io/ent-quiz/">耳鼻喉</a></nav>
 </header>
 
+<section class="study-overview" aria-label="学习概览">
+  <div class="study-intro"><span class="study-kicker">学习工作台 / 眼科学</span><h1>眼科题库</h1><p>按章节练习，回顾错题，结合第 10 版教材理解考点。</p></div>
+  <div class="study-metrics">
+    <div><span>已练习</span><strong id="ovDone">0</strong><small id="ovTotal"></small></div>
+    <div><span>答题正确率</span><strong id="ovRate">—</strong><small>按已判分题目计算</small></div>
+    <div><span>待复练</span><strong id="ovWrong">0</strong><small>当前错题</small></div>
+  </div>
+  <div class="study-progress" aria-label="练习进度"><i id="ovBar"></i></div>
+  <div class="study-tools">
+    <button class="study-primary" id="resumeStudy">继续练习</button>
+    <button id="reviewStudy">错题复练</button>
+    <button id="randomStudy">随机练习</button>
+    <button id="allStudy" hidden>返回顺序练习</button>
+    <span class="study-spacer"></span>
+    <button id="exportStudy">导出记录</button>
+    <button id="importStudy">导入记录</button>
+    <button id="wipe">清空作答</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+  <div id="studyNotice" role="status" aria-live="polite"></div>
+</section>
 <div class="wrap">
   <aside id="aside">
   
@@ -300,7 +344,7 @@ input[type=search]:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(66
       <span class="stat" id="pos"></span>
     </div>
     <div id="stage"></div>
-    <div class="foot">题源：人卫《眼科学》题库（眼科 A 300 题 + 扫描版眼科1-21章A）· 已筛查重复题并按第10版教材分章 · 当前收录 19 章 524 题（含2026-12-17按大纲缺口新增13题），扫描版新增题分批补入中 · 键盘：← → 切题，A–E 选项，空格/回车提交，Tab 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器 · <a href="#" id="wipe" style="color:var(--brand);text-decoration:underline">清空作答记录</a></div>
+    <div class="foot">题源：人卫《眼科学》题库（眼科 A 300 题 + 扫描版眼科1-21章A）· 已筛查重复题并按第10版教材分章 · 当前收录 19 章 524 题（含2026-12-17按大纲缺口新增13题），扫描版新增题分批补入中 · 键盘：← → 切题，A–E 选项，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
   </main>
 </div>
 
@@ -319,7 +363,7 @@ input[type=search]:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(66
       <span class="lg"><i class="tried"></i>已作答待对答案</span>
     </div>
     <div class="sheetGrid" id="sheetGrid"></div>
-    <div class="sheetFoot"><span>点题号直接跳到该题</span><span class="footHint">快捷键：Tab 打开答题卡 · Esc 关闭</span></div>
+    <div class="sheetFoot"><span>点题号直接跳到该题</span><span class="footHint">快捷键：G 打开答题卡 · Esc 关闭</span></div>
   </div>
 </div>
 
@@ -328,11 +372,13 @@ input[type=search]:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(66
 const DB = window.YK_SEED;
 const QS = DB.qs, UNITS = DB.units;
 const KEY = 'yk_eye_v3';
-let state = JSON.parse(localStorage.getItem(KEY) || '{"marks":{},"fav":{},"picks":{},"last":0}');
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }
+catch (_) { state = {}; }
 if(!state.marks) state.marks = {};
 if(!state.fav) state.fav = {};
 if(!state.picks) state.picks = {};
-const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) { window.dispatchEvent(new Event('storagefailure')); } };
 
 /* 分组：B1 共用备选答案的题合成卡片 */
 function buildCards(list){
@@ -737,10 +783,10 @@ function setMode(m){
 document.getElementById('mQz').onclick = ()=>setMode('qz');
 document.getElementById('mMem').onclick = ()=>setMode('mem');
 document.addEventListener('keydown', e=>{
-  if(e.target.tagName==='INPUT') return;
+  if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return;
   const sheetOpen = document.getElementById('sheet').classList.contains('on');
   if(sheetOpen){ if(e.key==='Escape') closeSheet(); return; }
-  if(e.key==='Tab'){ e.preventDefault(); openSheet(); return; }
+  if(e.key.toLowerCase()==='g' && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); openSheet(); return; }
   const card = cards[cur]; if(!card) return;
   if(e.key==='ArrowLeft'){ document.getElementById('prev').click(); }
   else if(e.key==='ArrowRight'){ document.getElementById('next').click(); }
@@ -748,7 +794,7 @@ document.addEventListener('keydown', e=>{
     const k = e.key.toUpperCase();
     const el = document.querySelector(`#opts .opt[data-k="${k}"]`);
     if(el){ el.click(); }
-  } else if(!memMode && (e.key===' '||e.key==='Enter')){
+  } else if(!memMode && e.target.tagName!=='BUTTON' && (e.key===' '||e.key==='Enter')){
     const s = document.getElementById('submit'); if(s){ e.preventDefault(); s.click(); }
   }
 });
@@ -759,23 +805,11 @@ rebuild();
 setFold(localStorage.getItem('yk_eye_fold')==='1');
 
 /* 清空作答记录：点两次确认，不用原生弹窗 */
-var wipeArmed = 0;
-document.getElementById('wipe').onclick = e=>{
-  e.preventDefault();
-  const a = e.currentTarget;
-  const n = Object.keys(state.marks||{}).length;
-  if(!n){ a.textContent='暂无作答记录'; setTimeout(()=>{a.textContent='清空作答记录';},2000); return; }
-  if(!wipeArmed){
-    wipeArmed = 1; a.textContent = '再点一次确认清空';
-    setTimeout(()=>{ wipeArmed=0; a.textContent='清空作答记录'; }, 4000);
-    return;
-  }
-  wipeArmed = 0;
-  state = {marks:{}, fav:{}, picks:{}, lastId:null};
+document.getElementById('wipe').onclick = () => {
+  if (!confirm('清空本机作答记录？收藏将保留。')) return;
+  for(const id in pick) delete pick[id]; state.marks={}; state.picks={}; state.previous={}; state.lastId=null;
   save(); rebuild(); renderTree();
-  const sh = document.getElementById('sheet'); if(sh) sh.classList.remove('on');
-  a.textContent = '已清空';
-  setTimeout(()=>{a.textContent='清空作答记录';},2000);
+  document.getElementById('studyNotice').textContent='已清空作答记录，收藏已保留。';
 };
 
 </script>
@@ -886,6 +920,167 @@ document.getElementById('wipe').onclick = e=>{
   },{passive:false});
   lbImg.addEventListener('dblclick',function(e){ e.stopPropagation(); scale=scale>1?1:2; render(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+
+<script>
+(function(){
+  const byId = id => document.getElementById(id);
+  const notice = message => { byId('studyNotice').textContent = message; };
+  let studyMode = '';
+  let order = new Map();
+  const originalList = baseList;
+  baseList = function(){
+    let list = originalList();
+    if(studyMode === 'wrong') list = list.filter(q => state.marks[q.id] === 'no');
+    if(studyMode === 'random') list = list.slice().sort((a,b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+    return list;
+  };
+  function shuffle(){
+    const groups = buildCards(originalList()).map(c => c.qs);
+    for(let i=groups.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [groups[i],groups[j]] = [groups[j],groups[i]];
+    }
+    order = new Map();
+    groups.flat().forEach((q,i) => order.set(q.id,i));
+  }
+  function updateOverview(){
+    const marks = QS.map(q => state.marks[q.id]);
+    const done = marks.filter(Boolean).length;
+    const right = marks.filter(x => x === 'ok').length;
+    const wrong = marks.filter(x => x === 'no').length;
+    byId('ovDone').textContent = done;
+    byId('ovTotal').textContent = '共 ' + QS.length + ' 小题';
+    byId('ovRate').textContent = right + wrong ? Math.round(100*right/(right+wrong)) + '%' : '—';
+    byId('ovWrong').textContent = wrong;
+    byId('ovBar').style.width = (QS.length ? 100*done/QS.length : 0) + '%';
+    byId('reviewStudy').setAttribute('aria-pressed', String(studyMode === 'wrong'));
+    byId('randomStudy').setAttribute('aria-pressed', String(studyMode === 'random'));
+    byId('allStudy').hidden = !studyMode;
+  }
+  const oldStats = stats;
+  stats = function(){ oldStats(); updateOverview(); };
+  function clearFilters(){
+    filter.sys=''; filter.unit=''; filter.kw=''; filter.type=''; filter.mode='seq'; filter.flag='';
+    byId('q').value='';
+    document.querySelectorAll('#typeSeg .btn').forEach(b => b.classList.toggle('on', !b.dataset.type));
+    ['mTodo','mFav'].forEach(id => byId(id).classList.remove('on'));
+    if(byId('entFlag')) { byId('entFlag').value=''; byId('entFlag').classList.remove('on'); }
+  }
+  function start(mode){
+    clearFilters();
+    studyMode=mode;
+    if(mode === 'random') shuffle();
+    rebuild(); renderTree();
+    notice(mode === 'wrong' ? (cards.length ? '正在复练错题。完成后可返回顺序练习。' : '暂无错题，先做几道题吧。') :
+      mode === 'random' ? '已打乱题卡顺序，共用题干仍保持在同一组。' : '已返回顺序练习。');
+    updateOverview();
+  }
+  byId('reviewStudy').onclick = () => start('wrong');
+  byId('randomStudy').onclick = () => start('random');
+  byId('allStudy').onclick = () => start('');
+  byId('resumeStudy').onclick = () => {
+    if(studyMode) start('');
+    const idx = cards.findIndex(c => c.qs.some(q => q.id === state.lastId));
+    if(idx >= 0) { cur=idx; render(); }
+    byId('stage').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  // Existing filters take over when the learner selects a chapter or question type.
+  document.addEventListener('click', e => {
+    if(!studyMode || !e.target.closest('#tree .sysrow, #tree .unit, #typeSeg .btn, #mTodo, #mFav')) return;
+    if(e.target.closest('.yk-caret')) return;
+    studyMode=''; notice('已切换到所选筛选。'); updateOverview();
+  }, true);
+  document.addEventListener('change', e => {
+    if(e.target.id === 'entFlag' && studyMode) { studyMode=''; updateOverview(); }
+  }, true);
+  byId('q').addEventListener('input', () => {
+    if(studyMode) { studyMode=''; updateOverview(); }
+  }, true);
+  function decorate(){
+    const group = document.querySelectorAll('#stage .bq[data-id]');
+    if(group.length){
+      const firstFav=byId('fav');
+      if(firstFav) firstFav.hidden=true;
+      group.forEach(row => {
+        const qid=row.dataset.id;
+        const button=document.createElement('button');
+        button.className='btn sub-fav';
+        const label=() => { button.textContent=state.fav[qid] ? '★ 已收藏' : '☆ 收藏本题'; };
+        label();
+        button.onclick=() => {
+          if(state.fav[qid]) delete state.fav[qid]; else state.fav[qid]=1;
+          save(); label(); stats();
+        };
+        row.prepend(button);
+      });
+    }
+    document.querySelectorAll('#stage .opt, #stage [data-pick] .bopt').forEach(el => {
+      el.tabIndex=0; el.setAttribute('role','button');
+      el.onkeydown = e => {
+        if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); el.click(); }
+      };
+    });
+    document.querySelectorAll('#stage #prev, #stage #next').forEach(el => {
+      const disabled = el.id === 'prev' ? cur === 0 : cur === cards.length-1;
+      el.disabled=disabled; el.style.opacity=disabled ? '.5' : '';
+    });
+  }
+  const oldRender = render;
+  render = function(){ oldRender(); decorate(); };
+  const mobile = document.createElement('button');
+  mobile.className='mobile-tree'; mobile.type='button';
+  mobile.textContent='章节目录与搜索 ▾'; mobile.setAttribute('aria-controls','aside');
+  mobile.setAttribute('aria-expanded','false');
+  byId('aside').before(mobile);
+  byId('aside').classList.add('mobile-hidden');
+  mobile.onclick = () => {
+    const hidden=byId('aside').classList.toggle('mobile-hidden');
+    mobile.setAttribute('aria-expanded', String(!hidden));
+    mobile.textContent='章节目录与搜索 ' + (hidden ? '▾' : '▴');
+  };
+  byId('tree').addEventListener('click', e => {
+    if(!matchMedia('(max-width:820px)').matches || e.target.closest('.yk-caret')) return;
+    if(e.target.closest('.sysrow, .unit') && !byId('aside').classList.contains('mobile-hidden')){
+      mobile.click();
+      byId('stage').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+  const valid = new Map(QS.map(q => [String(q.id),q]));
+  byId('exportStudy').onclick = () => {
+    const data = JSON.stringify({format:'yanke-study-v1', exportedAt:new Date().toISOString(), state},null,2);
+    const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+    const a=document.createElement('a'); a.href=url; a.download='眼科学习记录-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+    notice('学习记录已生成下载文件。');
+  };
+  byId('importStudy').onclick = () => byId('importFile').click();
+  byId('importFile').onchange = async e => {
+    const file=e.target.files[0]; e.target.value='';
+    if(!file) return;
+    try{
+      if(file.size > 5*1024*1024) throw new Error('文件过大');
+      const data=JSON.parse(await file.text());
+      if(data.format !== 'yanke-study-v1' || !data.state || typeof data.state !== 'object') throw new Error('记录格式不匹配');
+      const incoming=data.state;
+      const next={marks:{},fav:{},picks:{},lastId:null,previous:{},contentRevision:incoming.contentRevision};
+      for(const [id,q] of valid){
+        const prior=incoming.previous?.[id];
+        if(q.original && prior && /^[A-E]$/.test(String(prior.pick))) next.previous[id]={pick:String(prior.pick),mark:['ok','no','tried'].includes(prior.mark)?prior.mark:null};
+        if(['ok','no','tried'].includes(incoming.marks?.[id])) next.marks[id]=incoming.marks[id];
+        if(incoming.fav?.[id]) next.fav[id]=1;
+        const p=incoming.picks?.[id];
+        if(typeof p === 'string' && Object.hasOwn(q.options || {},p)) next.picks[id]=p;
+      }
+      if(valid.has(String(incoming.lastId))) next.lastId=incoming.lastId;
+      if(!confirm('导入将替换本机学习记录。是否继续？')) return;
+      state=next; for(const id in pick) delete pick[id]; save(); start(''); notice('学习记录已导入。');
+    }catch(err){ notice('导入失败：'+err.message); }
+  };
+  window.addEventListener('storagefailure', () => notice('浏览器无法保存记录，请使用导出记录备份。'));
+  render();
 })();
 </script>
 </body>
