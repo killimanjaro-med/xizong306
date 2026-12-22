@@ -293,7 +293,7 @@ aside,.card{box-shadow:0 3px 12px #15364a08}
 </style><style>.bq.keyTarget{box-shadow:inset 3px 0 #08776d;padding-left:10px}</style><style>.bookPage{margin-top:10px;font-size:13px}</style></head>
 <body>
 <header>
-  <div class="brand"><i></i>内科题库<span class="stat" id="hdrSub">4409 题 · 55 个讲义单元 · 第10版教材分章</span></div>
+  <div class="brand"><i></i>内科题库<span class="stat" id="hdrSub">4379 题 · 55 个讲义单元 · 第10版教材分章</span></div>
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
   <nav class="subjectNav" aria-label="学科切换"><span aria-current="page">内科</span><a href="../yanke/index.html">眼科</a><a href="../../ent-quiz/">耳鼻喉</a></nav>
@@ -362,7 +362,7 @@ aside,.card{box-shadow:0 3px 12px #15364a08}
       <span class="stat" id="pos"></span>
     </div>
     <div id="stage"></div>
-    <div class="foot">题源：人卫《内科学》一类题库 44 册 + 一类新增 6 册 · 共 4409 题 · 键盘：← → 切题，1–5 选择 A–E，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
+    <div class="foot">题源：人卫《内科学》一类题库 44 册 + 一类新增 6 册 · 共 4379 题 · 键盘：← → 切题，1–5 选择 A–E，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
   </main>
 </div>
 
@@ -402,7 +402,63 @@ function explainChoices(q,r){
   (r.label?'<small>'+esc(r.label)+'</small>':'')+parts.join('')+
   (r.ref?'<a target="_blank" rel="noopener noreferrer" href="'+r.ref[1]+'">'+esc(r.ref[0])+' ↗</a>':'')+'</section>';
 }
-const QS = DB.qs, UNITS = DB.units;
+// 日常练习使用代表题。原题留在 seed.js，供旧记录迁移和来源核对。
+const mergedIds = new Map(Object.entries({
+  "NK-循环-单选题-0353": "NK-循环-单选题-0283",
+  "NK-循环-单选题-0745": "NK-循环-单选题-0743",
+  "NK-循环-单选题-0880": "NK-循环-单选题-0878",
+  "NK-循环-单选题-1157": "NK-循环-单选题-1054",
+  "NK-泌尿-单选题-0329": "NK-泌尿-单选题-0288",
+  "NK-血液-单选题-0191": "NK-血液-单选题-0194",
+  "NK-呼吸-单选题-0095": "NK-呼吸-单选题-0082",
+  "NK-呼吸-单选题-0156": "NK-呼吸-单选题-0164",
+  "NK-呼吸-单选题-0203": "NK-呼吸-单选题-0164",
+  "NK-呼吸-单选题-0379": "NK-呼吸-单选题-0401",
+  "NK-循环-单选题-0463": "NK-循环-单选题-0461",
+  "NK-循环-单选题-0825": "NK-循环-单选题-0679",
+  "NK-循环-单选题-0967": "NK-循环-单选题-0939",
+  "NK-循环-单选题-1075": "NK-循环-单选题-1136",
+  "NK-循环-单选题-1128": "NK-循环-单选题-1136",
+  "NK-循环-单选题-1323": "NK-循环-单选题-1321",
+  "NK-循环-单选题-1343": "NK-循环-单选题-1353",
+  "NK-泌尿-单选题-0406": "NK-泌尿-单选题-0390",
+  "NK-泌尿-单选题-0385": "NK-泌尿-单选题-0362",
+  "NK-泌尿-单选题-0497": "NK-泌尿-单选题-0511",
+  "NK-血液-单选题-0208": "NK-血液-单选题-0314",
+  "NK-呼吸-单选题-0268": "NK-呼吸-单选题-0675",
+  "NK-呼吸-单选题-0255": "NK-呼吸-单选题-0194",
+  "NK-消化-单选题-0165": "NK-消化-单选题-0181",
+  "NK-消化-单选题-0259": "NK-消化-单选题-0215",
+  "NK-消化-单选题-0274": "NK-消化-单选题-0261",
+  "NK-消化-单选题-0275": "NK-消化-单选题-0261",
+  "NK-消化-单选题-0290": "NK-消化-单选题-0311",
+  "NK-消化-单选题-0353": "NK-消化-单选题-0350",
+  "NK-消化-单选题-0273": "NK-消化-单选题-0225"
+}));
+const rawQuestions = new Map(DB.qs.map(q=>[q.id,q]));
+const QS = DB.qs.filter(q=>!mergedIds.has(q.id));
+const UNITS = DB.units.map(u=>({...u,count:QS.filter(q=>q.system===u.sys && q.unit===u.unit).length}));
+DB.pickN=QS.filter(q=>q.p).length;
+function mergeStudy(data){
+  const archive={};
+  for(const [old,id] of mergedIds){
+    const src=rawQuestions.get(old), dst=rawQuestions.get(id);
+    const mark=data.marks?.[old], pick=data.picks?.[old], fav=data.fav?.[old];
+    const prior=data.merged?.[old];
+    if(prior) archive[old]=prior;
+    if(mark||pick||fav) archive[old]={mark,pick,fav};
+    if(data.lastId===old)data.lastId=id;
+    if(fav)(data.fav??={})[id]=1;
+    if((mark||pick)&&!data.marks?.[id]&&!data.picks?.[id]){
+      const norm=s=>String(s).normalize('NFKC').replace(/\s/g,'');
+      const match=pick===src.answer?dst.answer:Object.keys(dst.options).find(k=>norm(dst.options[k])===norm(src.options[pick]));
+      if(match)(data.picks??={})[id]=match;
+      if(mark)(data.marks??={})[id]=mark;
+    }
+    for(const key of ['marks','fav','picks'])if(data[key])delete data[key][old];
+  }
+  data.merged=archive;
+}
 for(const item of QS){const edit=reviewNotes[item.id]?.revision;if(edit){item.question=edit.question;item.options={...item.options,...edit.options}}}
 const cleaned=QS.find(q=>q.id==='NK-呼吸-单选题-0069');
 if(cleaned) cleaned.options.A=cleaned.options.A.split('tk.ipmph.com')[0].trim();
@@ -413,6 +469,7 @@ catch (_) { state = {}; }
 if(!state.marks) state.marks = {};
 if(!state.fav) state.fav = {};
 if(!state.picks) state.picks = {};
+mergeStudy(state);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) { window.dispatchEvent(new Event('storagefailure')); } };
 
 /* 分组：B1 共用备选答案的题合成卡片 */
@@ -823,7 +880,7 @@ setFold(localStorage.getItem('nk_fold')==='1');
 /* 清空作答记录：点两次确认，不用原生弹窗 */
 document.getElementById('wipe').onclick = () => {
   if (!confirm('清空本机作答记录？收藏将保留。')) return;
-  for(const id in pick) delete pick[id]; state.marks={}; state.picks={}; state.previous={}; state.lastId=null;
+  for(const id in pick) delete pick[id]; state.marks={}; state.picks={}; state.previous={}; state.merged={}; state.lastId=null;
   save(); rebuild(); renderTree();
   document.getElementById('studyNotice').textContent='已清空作答记录，收藏已保留。';
 };
@@ -1081,7 +1138,8 @@ document.getElementById('wipe').onclick = () => {
       if(data?.app==='neike' && data.data?.marks) data={format:'neike-study-v1',state:data.data};
       if(data.format !== 'neike-study-v1' || !data.state || typeof data.state !== 'object') throw new Error('记录格式不匹配');
       const incoming=data.state;
-      const next={marks:{},fav:{},picks:{},lastId:null,previous:{},contentRevision:incoming.contentRevision};
+      mergeStudy(incoming);
+      const next={merged:incoming.merged,marks:{},fav:{},picks:{},lastId:null,previous:{},contentRevision:incoming.contentRevision};
       for(const [id,q] of valid){
         const prior=incoming.previous?.[id];
         if(q.original && prior && /^[A-E]$/.test(String(prior.pick))) next.previous[id]={pick:String(prior.pick),mark:['ok','no','tried'].includes(prior.mark)?prior.mark:null};
