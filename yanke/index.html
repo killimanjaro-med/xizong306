@@ -275,7 +275,7 @@ aside,.card{box-shadow:0 3px 12px #15364a08}
 </head>
 <body>
 <header>
-  <div class="brand"><i></i>眼科题库<span class="stat" id="hdrSub">《眼科学》第10版 · 19 章 524 题 · 逐项解析</span></div>
+  <div class="brand"><i></i>眼科题库<span class="stat" id="hdrSub">《眼科学》第10版 · 19 章 518 题（2 题仅讨论） · 逐项解析</span></div>
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
   <nav class="subjectNav" aria-label="学科切换"><a href="../neike/index.html">内科</a><span aria-current="page">眼科</span><a href="../../ent-quiz/">耳鼻喉</a></nav>
@@ -344,7 +344,7 @@ aside,.card{box-shadow:0 3px 12px #15364a08}
       <span class="stat" id="pos"></span>
     </div>
     <div id="stage"></div>
-    <div class="foot">题源：人卫《眼科学》题库（眼科 A 300 题 + 扫描版眼科1-21章A）· 已筛查重复题并按第10版教材分章 · 当前收录 19 章 524 题（含2026-12-17按大纲缺口新增13题），扫描版新增题分批补入中 · 键盘：← → 切题，A–E 选项，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
+    <div class="foot">题源：人卫《眼科学》题库（眼科 A 300 题 + 扫描版眼科1-21章A）· 已筛查重复题并按第10版教材分章 · 当前收录 19 章 518 题（2 题仅讨论）（含2026-12-17按大纲缺口新增13题），扫描版新增题分批补入中 · 键盘：← → 切题，A–E 选项，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
   </main>
 </div>
 
@@ -370,7 +370,219 @@ aside,.card{box-shadow:0 3px 12px #15364a08}
 <script src="./seed.js"></script>
 <script>
 const DB = window.YK_SEED;
-const QS = DB.qs, UNITS = DB.units;
+const folded = {"YK-7-1169":"YK-7-1126","YK-2-1160":"YK-9-1032","YK-2-1178":"YK-2-1156","YK-12-115":"YK-12-267","YK-2-044":"YK-2-294","YK-18-1094":"YK-18-1162"};
+const revisions = {
+ "YK-4-159": {
+  "answer_note": "答案核对：原题库答案 C，已按《眼科学》第10版逐题核对，与教材一致",
+  "question": "上睑下垂是指向正前方注视时，上睑缘遮盖角膜上部超过角膜的"
+ },
+ "YK-6-225": {
+  "answer_note": "答案核对：原题库答案 A，已按《眼科学》第10版逐题核对，与教材一致",
+  "question": "患儿，男，8岁。双眼反复痒3年，春季多发，以下说法正确的是"
+ },
+ "YK-7-219": {
+  "answer_note": "答案核对：原题库答案 C，已按《眼科学》第10版逐题核对，与教材一致",
+  "question": "坏死性巩膜炎明显的症状是"
+ },
+ "YK-7-1078": {
+  "answer_note": "答案核对：原卷答案 C，第10版 P49 述角膜地形图「主要用于检查圆锥角膜等所致的不规则散光」，一致。",
+  "question": "圆锥角膜早期有效的诊断方法是"
+ },
+ "YK-7-1079": {
+  "answer_note": "答案核对：原卷答案 E，第10版 P96 病因均为损伤角膜内皮者，带状角膜变性为钙质沉着，一致。注：教材未逐字列出“严重角膜外伤”，但述“各种原因严重损伤角膜内皮细胞”，可涵盖。",
+  "question": "引起大泡性角膜病变的不包括"
+ },
+ "YK-10-013": {
+  "answer_note": "答案核对：原题库答案 A，已按《眼科学》第10版逐题核对，与教材一致",
+  "question": "一侧眼急性闭角型青光眼急性发作，对侧没发作眼为"
+ },
+ "YK-10-116": {
+  "answer_note": "答案核对：原题库答案 E，已按《眼科学》第10版逐题核对，与教材一致",
+  "question": "虹膜角膜内皮综合征的 Chandler 综合征不包括下列哪项"
+ },
+ "YK-10-1048": {
+  "answer_note": "答案核对：原卷答案 E，第10版 P130-P132 扩瞳药加重瞳孔阻滞，为闭角型青光眼禁忌，一致。",
+  "question": "原发性闭角型青光眼禁用"
+ },
+ "YK-17-1055": {
+  "answer_note": "答案核对：原卷答案 D，第10版 P24 提及 13q14 与视网膜母细胞瘤缺陷基因检测，一致。",
+  "question": "视网膜母细胞瘤的基因定位于人类染色体"
+ },
+ "YK-17-1068": {
+  "answer_note": "答案核对：原卷答案 E，第10版 P240 述 RB 男女发病率相近，一致。",
+  "question": "以下关于视网膜母细胞瘤描述错误的是"
+ },
+ "YK-4-042": {
+  "answer_note": "",
+  "answer": "",
+  "unscored": true,
+  "obsolete": true,
+  "obsolete_label": "缺少关键信息 · 仅供讨论，不计对错",
+  "explanation": "原图缺失，题面未交代病变位置及切口入路。皮肤面与结膜面的切口方向不同，仅凭“该种”不能确定答案。"
+ },
+ "YK-6-259": {
+  "answer_note": "",
+  "answer": "",
+  "unscored": true,
+  "obsolete": true,
+  "obsolete_label": "缺少关键信息 · 仅供讨论，不计对错",
+  "explanation": "缺少眼部图像和病原学线索。发热及耳前淋巴结肿大不能确定具体病原，也不能推定列出的抗病毒药都有效。"
+ },
+ "YK-2-120": {
+  "answer_note": "",
+  "question": "下列哪一条肌肉不受第Ⅲ脑神经支配？"
+ },
+ "YK-18-237": {
+  "answer_note": "原记录的病灶大小和积脓高度单位不全，题面省略数值。E 项原文不清，改用明确的鉴别项。",
+  "question": "患者，男，右眼角膜异物剔除后1天出现畏光、流泪、视力下降。右眼视力0.1，不能矫正。结膜混合充血，角膜可见黄白色坏死灶，周围水肿，伴前房积脓。最可能的诊断是",
+  "options": {
+   "A": "铜绿假单胞菌性角膜炎",
+   "B": "蚕食性角膜溃疡",
+   "C": "真菌性角膜炎",
+   "D": "病毒性角膜炎",
+   "E": "带状角膜变性"
+  },
+  "explanation": "A 角膜损伤后短时间内出现明显坏死和前房积脓，最支持急性化脓性感染，选项中以铜绿假单胞菌最相符。确诊病原仍需微生物学检查。\nB 蚕食性角膜溃疡通常从角膜周边开始，呈进行性蚕食。\nC 真菌感染也可积脓，但本例起病急，未描述羽毛状边缘或卫星灶。\nD 未描述典型树枝状上皮病灶，急性化脓性坏死更支持细菌感染。\nE 带状角膜变性以角膜钙盐沉积为特点，不能解释急性积脓。"
+ },
+ "YK-7-211": {
+  "answer_note": "原题混淆危险因素与常见程度。接触镜相关风险可参阅 CDC 真菌性角膜炎资料。",
+  "question": "下列哪一项属于与视力矫正器具使用相关的真菌性角膜炎危险因素？",
+  "explanation": "A 温热潮湿属于环境因素。\nB 植物性角膜外伤可将真菌带入角膜，属于外伤因素。\nC 角膜上皮缺损破坏屏障，可由多种原因引起。\nD 长期大量使用糖皮质激素属于药物因素。\nE 角膜接触镜属于矫正器具，镜片清洁或护理不当可增加感染风险。"
+ },
+ "YK-18-1162": {
+  "answer_note": "本题限定教材的解释框架。现代研究还强调感光细胞外节与色素上皮交界处损伤，不能把单纯水肿视为唯一机制。",
+  "question": "按《眼科学》第10版关于视网膜震荡后暂时性混浊的水肿学说，下列哪项最相符？"
+ },
+ "YK-12-233": {
+  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
+  "question": "某患者因右眼视力突然下降来诊，眼底见樱桃红点，考虑视网膜中央动脉阻塞。按视网膜动脉阻塞的传统移栓假说，前房穿刺的预期目的是什么？",
+  "obsolete": true,
+  "obsolete_label": "历史考点 · 不作为现行急救建议",
+  "explanation": "A 传统假说希望通过降低眼压使栓子移向远端，缩小缺血范围。这是设想的目的，并非已证实疗效。\nB 晶状体虹膜隔前移不是移栓目标。\nC 增加供氧是另一种治疗思路，不能直接说明该操作的机械作用。\nD 机械操作并不溶解血栓。\nE 收缩血管与改善灌注的设想相悖。"
+ },
+ "YK-12-275": {
+  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
+  "question": "某患者因右眼视力突然下降来诊，眼底见樱桃红点，考虑视网膜中央动脉阻塞。按视网膜动脉阻塞的传统移栓假说，眼球按摩的预期目的是什么？",
+  "obsolete": true,
+  "obsolete_label": "历史考点 · 不作为现行急救建议",
+  "explanation": "A 传统假说希望通过改变眼压使栓子移向远端，缩小缺血范围。这是设想的目的，并非已证实疗效。\nB 晶状体虹膜隔前移不是移栓目标。\nC 增加供氧是另一种治疗思路，不能直接说明该操作的机械作用。\nD 机械操作并不溶解血栓。\nE 收缩血管与改善灌注的设想相悖。"
+ },
+ "YK-12-158": {
+  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
+  "question": "按视网膜动脉阻塞的传统移栓假说，眼球按摩的预期目的是什么？",
+  "obsolete": true,
+  "obsolete_label": "历史考点 · 不作为现行急救建议",
+  "explanation": "A 传统假说希望通过改变眼压使栓子移向远端，缩小缺血范围。这是设想的目的，并非已证实疗效。\nB 晶状体虹膜隔前移不是移栓目标。\nC 增加供氧是另一种治疗思路，不能直接说明该操作的机械作用。\nD 机械操作并不溶解血栓。\nE 收缩血管与改善灌注的设想相悖。"
+ },
+ "YK-12-253": {
+  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
+  "question": "某患者因右眼视力突然下降来诊，眼底见樱桃红点，考虑视网膜中央动脉阻塞。按视网膜动脉阻塞的传统治疗假说，以下哪项与当时的治疗目标相反？",
+  "obsolete": true,
+  "obsolete_label": "历史考点 · 不作为现行急救建议",
+  "explanation": "A 溶栓意在恢复血流，临床适用性须由卒中团队评估。\nB 栓子移向近端可能阻断更多分支，与旧假说设想的远端移位相反，故选此项。\nC 增加氧供符合减少缺血损伤的目标。\nD 保护尚未受损的视网膜细胞符合治疗目标。\nE 扩张血管是以往尝试改善灌注的思路，不能据此认定临床有效。"
+ },
+ "YK-12-046": {
+  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
+  "question": "按视网膜动脉阻塞的传统治疗假说，以下哪项与当时的治疗目标相反？",
+  "obsolete": true,
+  "obsolete_label": "历史考点 · 不作为现行急救建议",
+  "explanation": "A 溶栓意在恢复血流，临床适用性须由卒中团队评估。\nB 栓子移向近端可能阻断更多分支，与旧假说设想的远端移位相反，故选此项。\nC 增加氧供符合减少缺血损伤的目标。\nD 保护尚未受损的视网膜细胞符合治疗目标。\nE 扩张血管是以往尝试改善灌注的思路，不能据此认定临床有效。"
+ },
+ "YK-18-1304": {
+  "answer_note": "",
+  "question": "严重眼化学伤已经充分冲洗并接受眼科评估，早期使用局部糖皮质激素的主要目的是什么？",
+  "options": {
+   "A": "抑制角膜细菌繁殖",
+   "B": "减轻眼表炎症反应",
+   "C": "促进角膜胶原合成",
+   "D": "加快角膜上皮迁移",
+   "E": "降低前房内压力"
+  },
+  "explanation": "A 抑制角膜细菌繁殖：激素没有直接抗菌作用。\nB 减轻眼表炎症反应：早期可抑制炎症细胞介导的组织损伤，应由眼科医生根据角膜修复情况调整。\nC 促进角膜胶原合成：持续应用反而可能抑制胶原合成，需监测角膜变薄。\nD 加快角膜上皮迁移：激素不是促进上皮修复的药物。\nE 降低前房内压力：激素可能引起眼压升高，不能作为降眼压药。",
+  "exam_basis": ""
+ },
+ "YK-18-1305": {
+  "answer_note": "",
+  "question": "电焊工夜间出现双眼强烈异物感、刺痛、畏光、流泪6小时。查体：双眼睑痉挛、结膜混合充血，角膜上皮弥漫点状脱落，荧光素钠染色呈点状着色。最可能的诊断是",
+  "options": {
+   "A": "细菌性角膜炎",
+   "B": "电光性眼炎",
+   "C": "急性闭角型青光眼",
+   "D": "角膜异物",
+   "E": "日光性视网膜病变"
+  },
+  "explanation": "A 细菌性角膜炎：更常见局灶性浸润或溃疡，本例是双眼弥漫点状损伤。\nB 电光性眼炎：电焊弧光中的紫外线可损伤角膜上皮，常在数小时后出现双眼剧痛和畏光。\nC 急性闭角型青光眼：常伴眼压升高、浅前房，不能很好解释双眼点状着色。\nD 角膜异物：常见局限性上皮缺损或可见异物。\nE 日光性视网膜病变：主要表现为中心视力下降或暗点，病变部位在黄斑。",
+  "exam_basis": ""
+ },
+ "YK-9-1303": {
+  "answer_note": "",
+  "question": "老年女性，双眼视力逐渐下降。右眼晶状体呈灰白色混浊、皮质肿胀、体积增大、前房变浅，斜照见新月形虹膜投影。该期最需要警惕的并发症是",
+  "options": {
+   "A": "晶状体溶解性青光眼",
+   "B": "晶状体膨胀继发急性闭角型青光眼",
+   "C": "新生血管性青光眼",
+   "D": "晶状体颗粒性青光眼",
+   "E": "色素性青光眼"
+  },
+  "explanation": "A 晶状体溶解性青光眼：常与过熟期晶状体蛋白漏出有关。\nB 晶状体膨胀继发急性闭角型青光眼：晶状体体积增大使前房变浅，房角易关闭，尤其要警惕眼压急升。\nC 新生血管性青光眼：多有眼部缺血及虹膜新生血管等线索。\nD 晶状体颗粒性青光眼：常见于手术或外伤后晶状体物质进入前房。\nE 色素性青光眼：主要涉及虹膜色素脱落和小梁网色素沉积。",
+  "exam_basis": ""
+ },
+ "YK-14-1301": {
+  "answer_note": "",
+  "question": "按教材归纳的儿童青少年近视防控“五方协作”框架，除学生、家庭、学校和医疗卫生机构外，另一方是",
+  "options": {
+   "A": "眼镜验配机构",
+   "B": "教育科研机构",
+   "C": "家长委员会",
+   "D": "体育社会组织",
+   "E": "政府部门"
+  },
+  "explanation": "A 眼镜验配机构：可参与验配服务，未被单列为五方之一。\nB 教育科研机构：可提供研究支持，与行政统筹职责不同。\nC 家长委员会：家校沟通组织，家庭与学校已分别列入。\nD 体育社会组织：可支持户外活动，但未作为独立主体列入。\nE 政府部门：承担政策、资源和多部门协调职责，与题列四方共同组成五方。",
+  "exam_basis": ""
+ },
+ "YK-14-1302": {
+  "answer_note": "",
+  "question": "对尚未近视的儿童，下列哪项日常干预有较明确的降低近视新发风险的证据？",
+  "options": {
+   "A": "增加日间户外活动",
+   "B": "阅读时佩戴防蓝光平光镜",
+   "C": "用眼部热敷取代户外休息",
+   "D": "定期训练远近调焦能力",
+   "E": "日常补充叶黄素制剂"
+  },
+  "explanation": "A 增加日间户外活动：增加户外活动时间是预防近视发生的重要措施。\nB 阅读时佩戴防蓝光平光镜：过滤部分蓝光并不等于已证实可以预防近视。\nC 用眼部热敷取代户外休息：热敷可缓解部分眼部不适，不能替代户外活动。\nD 定期训练远近调焦能力：训练可用于特定调节问题，不能据此推断可以降低近视发生率。\nE 日常补充叶黄素制剂：营养补充不能替代有证据支持的行为干预。",
+  "exam_basis": ""
+ },
+ "YK-14-1303": {
+  "answer_note": "",
+  "question": "下列哪种滴眼液可由眼科医生评估后用于延缓儿童近视进展？",
+  "options": {
+   "A": "复方托吡卡胺滴眼液",
+   "B": "低浓度阿托品滴眼液",
+   "C": "盐酸环喷托酯滴眼液",
+   "D": "盐酸去氧肾上腺素滴眼液",
+   "E": "硝酸毛果芸香碱滴眼液"
+  },
+  "explanation": "A 复方托吡卡胺滴眼液：主要用于散瞳检查。\nB 低浓度阿托品滴眼液：可作为近视控制的药物选择，需评估疗效、不良反应和适用性。\nC 盐酸环喷托酯滴眼液：主要用于睫状肌麻痹验光。\nD 盐酸去氧肾上腺素滴眼液：可用于散瞳，不是常规近视控制药物。\nE 硝酸毛果芸香碱滴眼液：作用包括缩瞳，不用于常规延缓儿童近视进展。",
+  "exam_basis": ""
+ },
+ "YK-14-1304": {
+  "answer_note": "",
+  "question": "下列措施中，哪一项主要用于改善看远清晰度，通常不作为延缓儿童近视进展的专门干预？",
+  "options": {
+   "A": "近视控制型离焦框架眼镜",
+   "B": "夜戴型角膜塑形镜",
+   "C": "近视控制型多焦软性接触镜",
+   "D": "低浓度阿托品滴眼液",
+   "E": "普通单焦框架眼镜"
+  },
+  "explanation": "A 近视控制型离焦框架眼镜：特定光学设计兼顾屈光矫正和近视控制。\nB 夜戴型角膜塑形镜：适当验配与随访下可用于减缓眼轴增长。\nC 近视控制型多焦软性接触镜：特定多焦设计用于控制近视进展。\nD 低浓度阿托品滴眼液：属于药物干预，不能代替屈光矫正。\nE 普通单焦框架眼镜：足矫可改善远视力，但普通单焦镜没有专门的近视控制设计。",
+  "exam_basis": ""
+ }
+};
+const QS = DB.qs.filter(q=>!folded[q.id]).map(q=>revisions[q.id]?{...q,...revisions[q.id],beforeEdit:q}:q);
+const UNITS = DB.units.map(u=>({...u,count:QS.filter(q=>q.system===u.sys&&q.unit===u.unit).length}));
+function activeMark(q){const m=state.marks[q.id];return m&&q.unscored?'tried':m;}
 const KEY = 'yk_eye_v3';
 let state;
 try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }
@@ -430,7 +642,7 @@ function rebuild(keepKey){
   cards = buildCards(baseList());
   let i = 0;
   if(keepKey){ const k = cards.findIndex(c=>c.key===keepKey); if(k>=0) i=k; }
-  else { const k = cards.findIndex(c=>c.qs.some(q=>q.id===state.lastId)); if(k>=0) i=k; }
+  else { const k = cards.findIndex(c=>c.qs.some(q=>q.id===(folded[state.lastId]||state.lastId))); if(k>=0) i=k; }
   cur = Math.max(0, Math.min(i, cards.length-1));
   updatePin();
   render();
@@ -499,9 +711,9 @@ function setFold(on){
 }
 
 function stats(){
-  const done = Object.keys(state.marks).length;
-  const ok = Object.values(state.marks).filter(v=>v==='ok').length;
-  document.getElementById('hdrStat').innerHTML = `已做 <b>${done}</b> / ${QS.length}　答对 <b>${ok}</b>　收藏 <b>${Object.keys(state.fav).length}</b>`;
+  const done = QS.filter(activeMark).length;
+  const ok = QS.filter(q=>activeMark(q)==='ok').length;
+  document.getElementById('hdrStat').innerHTML = `已做 <b>${done}</b> / ${QS.length}　答对 <b>${ok}</b>　收藏 <b>${QS.filter(q=>state.fav[q.id]).length}</b>`;
   const __tq=cards.reduce((a,c)=>a+c.qs.length,0);
   document.getElementById('pos').textContent = cards.length ? (`第 ${cur+1} / ${cards.length} 张卡` + (__tq!==cards.length ? ` · 共 ${__tq} 小题` : '')) : '无题目';
 }
@@ -592,6 +804,7 @@ function fbExpl(q){
       else s += '<div class="explead">' + esc(ln) + '</div>';
     });
   }
+  if(q.beforeEdit){const o=q.beforeEdit;s+='<details class=bkw><summary>查看调整前的题干和选项（历史作答按原字母保存）</summary>'+esc(o.question)+'<br>'+Object.entries(o.options).map(([k,v])=>k+'．'+esc(v)).join('<br>')+'</details>'}
   if(q.self_made) s += '<div class="selfmade-tag">📝 大纲自命题 · 非原有题库题，仅用于帮助理解知识点</div>';
   if(q.exam_basis) s += '<div class="exambasis-tag">🎯 ' + esc(q.exam_basis) + '</div>';
   if(q.answer_note) s += '<br><span class="stat">' + esc(q.answer_note) + '</span>';
@@ -615,7 +828,7 @@ function memPaintOne(q){
   if(o2) o2.querySelectorAll('.bopt').forEach(el=>el.classList.toggle('right', !!ans && el.dataset.k===ans));
   const fb = document.getElementById('fb') || document.querySelector(`[data-fb="${q.id}"]`);
   if(!fb) return;
-  if(!ans){ fb.innerHTML = '<div class="tip">这道题答案还没整理（影像题）。</div>'; return; }
+  if(!ans){fb.innerHTML='<div class=tip>仅供讨论，不计对错。'+fbExpl(q)+'</div>';return;}
   const expl = fbExpl(q);
   fb.innerHTML = `<div class="tip">答案 <b>${ans}</b>${expl}</div>`;
 }
@@ -628,12 +841,12 @@ function paintOne(q, sel){
   if(!st){ if(fb) fb.innerHTML=''; return; }
   if(opts) opts.querySelectorAll('.opt').forEach(el=>{
     el.classList.toggle('right', !!ans && el.dataset.k===ans);
-    el.classList.toggle('wrong', !!sel && el.dataset.k===sel && sel!==ans);
+    el.classList.toggle('wrong', !!ans && !!sel && el.dataset.k===sel && sel!==ans);
   });
   if(!fb) return;
   const expl = fbExpl(q);
   if(!ans){
-    fb.innerHTML = `<div class="tip">这道题答案还没整理（影像题），暂时空着。${sel?('你选了 <b>'+sel+'</b>。'):''}</div>`;
+    fb.innerHTML='<div class=tip>仅供讨论，不计对错。'+expl+'</div>';
     return;
   }
   if(st==='tried') fb.innerHTML = `<div class="tip">答案 <b>${ans}</b>${sel?('，你选的是 <b>'+sel+'</b>'):''}${expl}</div>`;
@@ -695,7 +908,7 @@ function paintPair(q, s){
   if(pickBox) pickBox.querySelectorAll('.bopt').forEach(x=>{
     x.classList.toggle('sel', !!s && x.dataset.k===s);
     x.classList.toggle('right', !!ans && x.dataset.k===ans);
-    x.classList.toggle('wrong', !!s && x.dataset.k===s && s!==ans);
+    x.classList.toggle('wrong', !!ans && !!s && x.dataset.k===s && s!==ans);
   });
   if(!box) return;
   const expl = fbExpl(q);
@@ -713,7 +926,7 @@ function cardQ(id){ return cards[cur].qs.find(q=>q.id===id); }
 
 /* ===== 答题卡总览 ===== */
 function cardStatus(c){
-  const sts = c.qs.map(q=>state.marks[q.id]).filter(Boolean);
+  const sts = c.qs.map(activeMark).filter(Boolean);
   if(!sts.length) return '';
   if(sts.some(s=>s==='no')) return 'no';
   if(sts.some(s=>s==='tried')) return 'tried';
@@ -932,7 +1145,7 @@ document.getElementById('wipe').onclick = () => {
   const originalList = baseList;
   baseList = function(){
     let list = originalList();
-    if(studyMode === 'wrong') list = list.filter(q => state.marks[q.id] === 'no');
+    if(studyMode === 'wrong') list = list.filter(q => activeMark(q) === 'no');
     if(studyMode === 'random') list = list.slice().sort((a,b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
     return list;
   };
@@ -946,7 +1159,7 @@ document.getElementById('wipe').onclick = () => {
     groups.flat().forEach((q,i) => order.set(q.id,i));
   }
   function updateOverview(){
-    const marks = QS.map(q => state.marks[q.id]);
+    const marks = QS.map(activeMark);
     const done = marks.filter(Boolean).length;
     const right = marks.filter(x => x === 'ok').length;
     const wrong = marks.filter(x => x === 'no').length;
@@ -982,7 +1195,7 @@ document.getElementById('wipe').onclick = () => {
   byId('allStudy').onclick = () => start('');
   byId('resumeStudy').onclick = () => {
     if(studyMode) start('');
-    const idx = cards.findIndex(c => c.qs.some(q => q.id === state.lastId));
+    const idx = cards.findIndex(c => c.qs.some(q => q.id === (folded[state.lastId] || state.lastId)));
     if(idx >= 0) { cur=idx; render(); }
     byId('stage').scrollIntoView({behavior:'smooth',block:'start'});
   };
@@ -1047,7 +1260,7 @@ document.getElementById('wipe').onclick = () => {
       byId('stage').scrollIntoView({behavior:'smooth',block:'start'});
     }
   });
-  const valid = new Map(QS.map(q => [String(q.id),q]));
+  const valid = new Map(DB.qs.map(q => [String(q.id),q]));
   byId('exportStudy').onclick = () => {
     const data = JSON.stringify({format:'yanke-study-v1', exportedAt:new Date().toISOString(), state},null,2);
     const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
