@@ -339,10 +339,10 @@ header .subjectNav{width:auto;margin:0;gap:2px}
 .actions .btn{padding:10px 6px;font-size:13px;flex:auto}
 #submit{min-width:0}
 }
-@media(max-width:820px){.study-metrics>div{flex:0 0 auto;white-space:nowrap;min-width:0}#ovTotal{display:none}.study-metrics{gap:3px}.study-metrics strong{font-size:17px}}@media(max-width:365px){.study-tools>button{flex:1 1 42%}.study-metrics>div{flex-direction:column;gap:1px}}</style></head>
+@media(max-width:820px){.study-metrics>div{flex:0 0 auto;white-space:nowrap;min-width:0}#ovTotal{display:none}.study-metrics{gap:3px}.study-metrics strong{font-size:17px}}@media(max-width:365px){.study-tools>button{flex:1 1 42%}.study-metrics>div{flex-direction:column;gap:1px}}</style><style>.bq.keyTarget{box-shadow:inset 3px 0 #08776d;padding-left:10px}</style></head>
 <body>
 <header>
-  <div class="brand"><i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 15H9L13 9L18 25L23 2L28 18L31 15H39" stroke="#66e3cc" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></i>眼科题库<span class="stat" id="hdrSub">《眼科学》第10版 · 19 章 518 题（2 题仅讨论） · 逐项解析</span></div>
+  <div class="brand"><i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 15H9L13 9L18 25L23 2L28 18L31 15H39" stroke="#66e3cc" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></i>眼科题库<span class="stat" id="hdrSub"></span></div>
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
   <nav class="subjectNav" aria-label="学科切换"><a href="../neike/index.html">内科</a><span aria-current="page">眼科</span><a href="../../ent-quiz/">耳鼻喉</a></nav>
@@ -411,7 +411,7 @@ header .subjectNav{width:auto;margin:0;gap:2px}
       <span class="stat" id="pos"></span>
     </div>
     <div id="stage"></div>
-    <div class="foot">题源：人卫《眼科学》题库（眼科 A 300 题 + 扫描版眼科1-21章A）· 已筛查重复题并按第10版教材分章 · 当前收录 19 章 518 题（2 题仅讨论）（含2026-12-17按大纲缺口新增13题），扫描版新增题分批补入中 · 键盘：← → 切题，A–E 选项，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
+    <div class="foot"><span id="buildInfo"></span> · 键盘：← → 切题，1–5 选择 A–E，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
   </main>
 </div>
 
@@ -647,6 +647,7 @@ const revisions = {
   "exam_basis": ""
  }
 };
+Object.assign(revisions,{"YK-13-034":{"question":"关于正常成人视盘的解剖，下列描述错误的是","options":{"A":"视盘位于黄斑中心凹的颞侧","B":"视盘水平径约为1.5 mm","C":"视网膜神经节细胞的轴突在此汇集并穿出眼球","D":"视盘中央的生理性凹陷称为视杯","E":"视盘垂直径通常略大于水平径"},"answer_note":"已明确解剖方位，保留原答案字母。","explanation":"正常眼底的视盘在黄斑中心凹的鼻侧，因此 A 的方向相反。判断相对方位无需区分视盘中心和边缘两个测量起点。"},"YK-13-1226":{"question":"按通常解剖位置，关于视交叉的毗邻关系，下列描述错误的是","options":{"A":"前上方邻近大脑前动脉及前交通动脉","B":"两侧邻近颈内动脉","C":"垂体位于视交叉的上方","D":"后上方邻近第三脑室","E":"视交叉位于蝶鞍上方"},"answer_note":"已明确解剖方位，保留原答案字母。","explanation":"通常视交叉在蝶鞍上方，垂体在鞍内、位于视交叉下方。垂体肿物向上生长可从下方压迫视交叉，故 C 将上下关系颠倒。"}});
 const QS = DB.qs.filter(q=>!folded[q.id]).map(q=>revisions[q.id]?{...q,...revisions[q.id],beforeEdit:q}:q);
 const UNITS = DB.units.map(u=>({...u,count:QS.filter(q=>q.system===u.sys&&q.unit===u.unit).length}));
 function activeMark(q){const m=state.marks[q.id];return m&&q.unscored?'tried':m;}
@@ -849,10 +850,8 @@ function bindSingle(q){
   if(sel) mark();
   opts.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{
     if(memMode) return;   /* 背题模式只读，不记录选择 */
-    sel = el.dataset.k; pick[q.id]=sel; state.picks[q.id]=sel;
-    const st = state.marks[q.id];
-    if(st==='ok' || st==='no') delete state.marks[q.id];   /* 改选即重新作答 */
-    save(); mark(); paintOne(q, sel); stats();
+    sel = el.dataset.k; if(!state.marks[q.id]){pick[q.id]=sel;state.picks[q.id]=sel;}
+    save(); mark(); clearDraftFeedback(opts,document.getElementById("fb")); stats();
   });
   const sbBtn = document.getElementById('submit'), rvBtn = document.getElementById('reveal');
   if(sbBtn) sbBtn.onclick = ()=>submitOne(q, sel);
@@ -900,6 +899,7 @@ function memPaintOne(q){
   fb.innerHTML = `<div class="tip">答案 <b>${ans}</b>${expl}</div>`;
 }
 /* 依据 state.marks 重绘选项颜色与反馈（刷新、跳回时恢复） */
+function clearDraftFeedback(root,box){root.querySelectorAll(".right,.wrong").forEach(x=>x.classList.remove("right","wrong"));if(box)box.innerHTML=""}
 function paintOne(q, sel){
   const opts = document.getElementById('opts');
   const fb = document.getElementById('fb');
@@ -930,6 +930,7 @@ function submitOne(q, sel){
 /* 直接看答案：不判对错，标为「已看答案」 */
 function showAnswerOne(q, sel){
   if(!sel) sel = state.picks[q.id] || null;
+  if(state.marks[q.id])return paintOne(q,state.picks[q.id]||null);
   state.marks[q.id] = 'tried';
   if(sel) state.picks[q.id] = sel;
   save(); paintOne(q, sel); stats();
@@ -942,12 +943,10 @@ function bindPair(qs){
       if(el.dataset.k===sel[q.id]) el.classList.add('sel');
       el.onclick=()=>{
         if(memMode) return;   /* 背题模式只读 */
-        sel[q.id] = el.dataset.k; state.picks[q.id] = el.dataset.k;
-        const st = state.marks[q.id];
-        if(st==='ok' || st==='no') delete state.marks[q.id];
+        sel[q.id] = el.dataset.k; if(!state.marks[q.id])state.picks[q.id]=el.dataset.k;
         save();
         document.querySelectorAll(`[data-pick="${q.id}"] .bopt`).forEach(x=>x.classList.toggle('sel', x.dataset.k===el.dataset.k));
-        paintPair(q, sel[q.id]); stats();
+        clearDraftFeedback(el.parentElement,el.closest(".bq").querySelector("[data-fb]")); stats();
       };
     });
   });
@@ -985,6 +984,7 @@ function paintPair(q, s){
 }
 /* B1 直接看答案 */
 function revealPair(q, s){
+  if(state.marks[q.id])return paintPair(q,state.picks[q.id]||null);
   state.marks[q.id] = 'tried';
   if(s) state.picks[q.id] = s;
   save(); paintPair(q, s); stats();
@@ -1070,7 +1070,11 @@ document.addEventListener('keydown', e=>{
   const card = cards[cur]; if(!card) return;
   if(e.key==='ArrowLeft'){ document.getElementById('prev').click(); }
   else if(e.key==='ArrowRight'){ document.getElementById('next').click(); }
-  else if(!memMode && /^[a-eA-E]$/.test(e.key) && card.kind==='s'){
+  else if(!memMode && /^[1-5]$/.test(e.key) && !e.isComposing){
+    const k = 'ABCDE'[Number(e.key)-1];
+    const el = document.querySelector(`:is(#opts .opt,.bq.keyTarget [data-pick] .bopt)[data-k="${k}"]`);
+    if(el){ e.preventDefault(); el.click(); if(card.kind==='b') el.closest('.bq').querySelector('[data-bsub]')?.focus(); }
+  } else if(!memMode && /^[a-eA-E]$/.test(e.key) && card.kind==='s'){
     const k = e.key.toUpperCase();
     const el = document.querySelector(`#opts .opt[data-k="${k}"]`);
     if(el){ el.click(); }
@@ -1283,7 +1287,19 @@ document.getElementById('wipe').onclick = () => {
     if(group.length){
       const firstFav=byId('fav');
       if(firstFav) firstFav.hidden=true;
+      function target(row){group.forEach(r=>r.classList.toggle('keyTarget',r===row))}
+      if(!memMode)target([...group].find(r=>!state.marks[r.dataset.id])||group[0]);
       group.forEach(row => {
+        if(!memMode){
+          row.onfocusin=()=>target(row);
+          row.onclick=e=>{
+            if(e.target.matches('[data-bsub]')&&state.marks[row.dataset.id]){
+              const next=[...group].find(r=>!state.marks[r.dataset.id]);
+              if(next){target(next);e.target.blur()}
+            }else target(row)
+          };
+        }
+
         const qid=row.dataset.id;
         const button=document.createElement('button');
         button.className='btn sub-fav';
@@ -1363,7 +1379,7 @@ document.getElementById('wipe').onclick = () => {
   render();
 })();
 </script>
-</body>
+<script>{const summary=QS.length+" 题 · 版本 2026.12.25";document.getElementById("hdrSub").textContent=summary;const info=document.getElementById("buildInfo");if(info)info.textContent=summary;else document.querySelector(".foot")?.append(" · "+summary)}</script></body>
 </html>
 
 

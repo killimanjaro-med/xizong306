@@ -366,7 +366,7 @@ header .subjectNav{width:auto;margin:0;gap:2px}
 @media(max-width:820px){.study-metrics>div{flex:0 0 auto;white-space:nowrap;min-width:0}#ovTotal{display:none}.study-metrics{gap:3px}.study-metrics strong{font-size:17px}}@media(max-width:365px){.study-tools>button{flex:1 1 42%}.study-metrics>div{flex-direction:column;gap:1px}}</style></head>
 <body>
 <header>
-  <div class="brand"><i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 15H9L13 9L18 25L23 2L28 18L31 15H39" stroke="#66e3cc" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></i>内科题库<span class="stat" id="hdrSub">4379 题 · 55 个讲义单元 · 第10版教材分章</span></div>
+  <div class="brand"><i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 15H9L13 9L18 25L23 2L28 18L31 15H39" stroke="#66e3cc" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></i>内科题库<span class="stat" id="hdrSub"></span></div>
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
   <nav class="subjectNav" aria-label="学科切换"><span aria-current="page">内科</span><a href="https://killimanjaro-med.github.io/xizong306/yanke/index.html">眼科</a><a href="https://killimanjaro-med.github.io/ent-quiz/">耳鼻喉</a></nav>
@@ -435,7 +435,7 @@ header .subjectNav{width:auto;margin:0;gap:2px}
       <span class="stat" id="pos"></span>
     </div>
     <div id="stage"></div>
-    <div class="foot">题源：人卫《内科学》一类题库 44 册 + 一类新增 6 册 · 共 4346 题 · 键盘：← → 切题，1–5 选择 A–E，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
+    <div class="foot"><span id="buildInfo"></span> · 键盘：← → 切题，1–5 选择 A–E，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
   </main>
 </div>
 
@@ -2175,6 +2175,8 @@ const digestiveWhy = {
  "NK-消化-单选题-0902": "溃疡边缘不规则、底部凹凸不平且伴消瘦黑便，应警惕溃疡型胃癌并取活检。"
 };
 for(const q of QS)if(digestiveWhy[q.id])q.explanation=digestiveWhy[q.id];
+const clinicalEdits={"NK-风湿免疫-AI-0001":{"answer_note":"自编题 · 已复核选项和解析","question":"下列哪项符合类风湿关节炎的常见流行病学特点？","explanation":"类风湿关节炎可在各年龄段发病，女性较多，发病高峰随研究人群而异。","options":{"A":"男性发病率明显高于女性","B":"好发于儿童及青少年","C":"女性较男性多见，成人期常见","D":"仅累及四肢小关节，不累及内脏","E":"与遗传因素完全无关"}},"NK-风湿免疫-AI-0002":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0003":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0006":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0007":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0012":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0014":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0016":{"answer_note":"自编题 · 已复核选项和解析","question":"下列哪项检查能同时敏感显示类风湿关节炎早期滑膜炎、骨髓水肿和骨侵蚀？","explanation":"MRI可显示滑膜炎和骨髓水肿，并能在普通X线出现改变前发现骨侵蚀。"},"NK-风湿免疫-AI-0004":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0008":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0009":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0010":{"answer_note":"自编题 · 已复核选项和解析","question":"类风湿关节炎患者在尺骨鹰嘴附近出现质硬、无痛的皮下结节，最可能是","explanation":"类风湿结节好发于伸侧受压部位，常见于血清学阳性患者。"},"NK-风湿免疫-AI-0011":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0015":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0005":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0013":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0017":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0018":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0019":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0020":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0021":{"answer_note":"自编题 · 已复核选项和解析","question":"无禁忌证的中高疾病活动度初治类风湿关节炎患者，常用的首选传统合成改善病情抗风湿药是","explanation":"甲氨蝶呤是常用基础药物，可控制滑膜炎并延缓关节结构损伤。"},"NK-风湿免疫-AI-0022":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0023":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0024":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0025":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0026":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0036":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0037":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0038":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0029":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0030":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0031":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0034":{"answer_note":"自编题 · 已复核选项和解析","question":"下列哪组均属于神经精神狼疮可见的中枢神经系统表现？","explanation":"认知功能障碍、癫痫和精神症状均可见于神经精神狼疮，归因前需排除感染及药物等因素。"},"NK-风湿免疫-AI-0027":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0035":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0039":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0033":{"answer_note":"自编题 · 已复核选项和解析","question":"系统性红斑狼疮患者出现贫血，哪项最支持免疫介导的红细胞破坏？","explanation":"溶血证据伴直接抗人球蛋白试验阳性，支持自身免疫性溶血性贫血。"},"NK-风湿免疫-AI-0040":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0028":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0032":{"answer_note":"自编题 · 已复核选项和解析","question":"狼疮肾炎活检显示至少一半肾小球有活动性增生性病变，符合哪一型？","explanation":"弥漫性狼疮肾炎累及至少50%的肾小球，属于Ⅳ型。"},"NK-风湿免疫-AI-0041":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0042":{"answer_note":"自编题 · 已复核选项和解析","question":"下列哪项可作为活动性Ⅲ或Ⅳ型狼疮肾炎的经典诱导治疗方案？","explanation":"经典方案为糖皮质激素联合吗替麦考酚酯或环磷酰胺，具体方案及激素减量需结合肾功能和风险。"},"NK-风湿免疫-AI-0043":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0044":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0045":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0065":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0049":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0046":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0047":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0048":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0050":{"answer_note":"自编题 · 已复核选项和解析","question":"活动期大动脉炎控制血管壁炎症常用的初始治疗方案是","explanation":"活动期常联合糖皮质激素和非激素免疫抑制药，以控制血管炎症并减少激素暴露。","options":{"A":"糖皮质激素联合非激素免疫抑制药","B":"单用抗生素","C":"单用抗凝药","D":"首选手术旁路移植","E":"单用非甾体抗炎药即可治愈"}},"NK-风湿免疫-AI-0051":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0052":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0053":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0054":{"answer_note":"自编题 · 已复核选项和解析","question":"下列哪项能为巨细胞动脉炎提供直接的组织病理学证据？","explanation":"颞动脉活检可显示肉芽肿性动脉炎，病变呈节段性，阴性结果不能完全排除疾病。"},"NK-风湿免疫-AI-0057":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0058":{"answer_note":"自编题 · 已复核选项和解析","question":"肉芽肿性多血管炎累及肺时，下列哪项胸部CT表现最具提示性？","explanation":"多发肺结节可因中央坏死形成空洞，结合上气道及肾脏受累有助识别。"},"NK-风湿免疫-AI-0059":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0060":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0061":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0064":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0055":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0056":{"answer_note":"自编题 · 已复核选项和解析"},"NK-风湿免疫-AI-0063":{"answer_note":"自编题 · 已复核选项和解析","question":"白塞病患者出现视力下降，哪组炎症性眼病最能提示白塞病眼部受累？","explanation":"复发性葡萄膜炎及视网膜血管炎可造成不可逆视力损伤。"},"NK-呼吸-单选题-0085":{"explanation":"青霉素G抑制细胞壁合成，适用于对青霉素敏感的肺炎链球菌，经验治疗还要考虑当地耐药情况。"},"NK-呼吸-单选题-0047":{"explanation":"肺炎支原体没有细胞壁，大环内酯类可抑制其蛋白合成，选药需考虑耐药情况。"},"NK-呼吸-单选题-0048":{"explanation":"已明确为青霉素敏感的肺炎链球菌感染时，可选针对性较强的青霉素治疗。"},"NK-呼吸-单选题-0112":{"explanation":"肺炎克雷伯菌有厚荚膜，典型痰液黏稠，可呈砖红色胶冻样。"},"NK-呼吸-单选题-0080":{"explanation":"红霉素属于大环内酯类，作用于核糖体，能覆盖敏感的无细胞壁支原体。"},"NK-呼吸-单选题-0674":{"explanation":"胸片可直接显示肺内浸润影及其分布，帮助判断是否存在肺部病变。"},"NK-呼吸-单选题-0099":{"explanation":"支原体感染偶可伴冷凝集素相关末梢循环异常，但雷诺现象并非人人出现。"},"NK-呼吸-单选题-0127":{"explanation":"肺炎衣原体感染以呼吸道症状为主，肺外症状并非多数患者的特点。"},"NK-呼吸-单选题-0241":{"explanation":"浸润型肺结核是既往感染后再次发病的常见形式，归入继发性肺结核。"},"NK-呼吸-单选题-0415":{"explanation":"哮喘发作时小气道狭窄，呼气时受压更明显，故呼气费力且延长。"},"NK-呼吸-单选题-0574":{"explanation":"肺腺癌常起源于远端气道或肺泡区域，影像上多见周围型病灶。"},"NK-呼吸-单选题-0588":{"explanation":"肺鳞癌常累及较大的支气管，通常呈中央型，可导致阻塞性肺炎。"},"NK-呼吸-单选题-0634":{"explanation":"与吸烟和职业致癌物暴露相比，饮酒不属于本题所列典型肺癌直接危险因素。"},"NK-呼吸-单选题-0600":{"explanation":"肿瘤侵犯支气管黏膜及小血管可致痰中带血，声音嘶哑则多提示喉返神经受累。"},"NK-呼吸-单选题-0630":{"explanation":"结核球和周围型肺癌均可呈孤立肺结节，卫星灶和典型钙化更支持结核。"},"NK-呼吸-单选题-0612":{"explanation":"小细胞肺癌增殖快，对细胞毒化疗初始反应常较好，但容易复发。"},"NK-消化-单选题-0095":{"explanation":"功能性消化不良缺少需要手术纠正的器质性病变，治疗以调整饮食和缓解症状为主。"},"NK-消化-单选题-0099":{"explanation":"胃壁细胞同时分泌盐酸和内因子，内因子是回肠吸收维生素B12所必需的。"},"NK-消化-单选题-0100":{"explanation":"胃窦G细胞释放胃泌素，促进壁细胞分泌胃酸。"},"NK-消化-单选题-0101":{"explanation":"胃主细胞分泌无活性的胃蛋白酶原，进入酸性环境后才转为胃蛋白酶。"},"NK-消化-单选题-0142":{"explanation":"胃泌素瘤自主分泌胃泌素，导致胃酸分泌过多及难治性消化性溃疡。"},"NK-消化-单选题-0184":{"explanation":"胃蛋白酶负责消化蛋白质，刺激胃酸分泌的主要信号是乙酰胆碱、胃泌素和组胺。"},"NK-消化-单选题-0164":{"explanation":"胃溃疡常发生在胃体与胃窦交界的小弯侧，尤其是胃角附近。"},"NK-消化-单选题-0181":{"explanation":"幽门管本来就狭窄，溃疡周围水肿或瘢痕收缩容易阻碍胃排空。"},"NK-消化-单选题-0193":{"explanation":"球后溃疡邻近较大血管，向深部侵蚀可造成严重出血。"},"NK-消化-单选题-0214":{"explanation":"回盲部肠内容物停留较久且淋巴组织丰富，利于结核分枝杆菌侵入。"},"NK-消化-单选题-0225":{"explanation":"吞咽含结核分枝杆菌的痰液可使病原体经消化道到达肠黏膜。"},"NK-消化-单选题-0261":{"explanation":"回盲部淋巴滤泡丰富、肠内容物通过较慢，是肠结核的好发部位。"},"NK-消化-单选题-0240":{"explanation":"干酪型结核性腹膜炎坏死广泛，容易形成脓肿和瘘管，病情较重。"},"NK-消化-单选题-0349":{"explanation":"结肠黏膜炎症影响水分吸收并增加渗出，典型表现为黏液脓血便和腹泻。"},"NK-消化-单选题-0288":{"explanation":"克罗恩病可累及全消化道，以末段回肠及邻近结肠受累多见。"},"NK-消化-单选题-0376":{"explanation":"功能性胃肠病以脑肠互动异常为主，缺少可由手术纠正的明确结构病变。"},"NK-消化-单选题-0476":{"explanation":"甲型肝炎一般不转为慢性感染，因而通常不会沿慢性炎症和纤维化途径发展为肝硬化。"},"NK-消化-单选题-0493":{"explanation":"门静脉压力升高阻碍脾静脉回流，长期淤血可致脾大及脾功能亢进。"},"NK-消化-单选题-0388":{"explanation":"心率124次/分、血压70/40 mmHg伴大量呕血提示重度失血，按成人休克分级估算最符合失血超过1500 mL，不能仅凭血红蛋白精确定量。","question":"患者，男，50岁，5年前曾诊断肝硬化，5小时前突然出现呕血，伴头昏、心悸来诊。检查：P124次/min，BP70/40mmHg，Hb60g/L。估计出血量是"},"NK-消化-单选题-0566":{"explanation":"肝脏清除氨能力下降及门体分流可使血氨升高，血氨仅辅助判断，不能单独确诊或分级。"},"NK-消化-单选题-0767":{"explanation":"抑肽酶不能消除复发诱因，恢复期预防复发应着重处理病因。"},"NK-消化-单选题-0842":{"explanation":"按传统大体分型，髓质型常沿食管壁广泛浸润，实际预后还取决于分期。"},"NK-消化-单选题-0844":{"explanation":"蕈伞型主要向腔内生长，较早引起症状，传统分型中预后相对较好。"},"NK-消化-单选题-0840":{"explanation":"早期食管病变尚未造成固定狭窄，进食粗硬食物时可有间歇性哽噎感。"},"NK-消化-单选题-0845":{"explanation":"肿瘤逐渐缩窄食管腔，吞咽困难常由固体食物逐步发展到液体。"},"NK-消化-单选题-0833":{"explanation":"上段尤其颈段食管癌手术涉及重要邻近结构，题中放疗体现局部控制，临床常采用同步放化疗。"},"NK-消化-单选题-0834":{"explanation":"可切除的中下段食管癌常以手术为综合治疗的重要环节，是否联合放化疗取决于分期。"},"NK-消化-单选题-0777":{"explanation":"进展期胃癌常因肿瘤中心坏死脱落形成边缘不规则的溃疡。"},"NK-消化-单选题-0790":{"explanation":"慢性萎缩性胃炎可伴肠化生和异型增生，胃癌风险随病变范围及程度增加。"},"NK-消化-单选题-0791":{"explanation":"印戒细胞内黏液将细胞核推向一侧，细胞黏附性差，可呈弥漫浸润，预后仍需结合分期。"},"NK-消化-单选题-0794":{"explanation":"按传统教材分布，胃癌常发生于胃窦及幽门附近，部位构成随人群而异。"},"NK-消化-单选题-0795":{"explanation":"胃癌预后主要取决于浸润深度、淋巴结及远处转移，性别不能单独判定预后。"},"NK-消化-单选题-0796":{"explanation":"胃癌多起源于胃黏膜腺上皮，因此组织学以腺癌为主。"},"NK-消化-单选题-0801":{"explanation":"单纯非萎缩性胃炎不属于典型癌前病变，若进展为萎缩和肠化生则需重新评估风险。"},"NK-消化-单选题-0773":{"explanation":"胃的静脉血主要经门静脉进入肝脏，癌细胞可沿该途径形成肝转移。"},"NK-消化-单选题-0724":{"explanation":"直肠上静脉经肠系膜下静脉汇入门静脉系统，癌细胞可随血流到达肝脏。"},"NK-消化-单选题-0706":{"explanation":"增生型肠结核可造成肠腔狭窄并模拟结肠癌，但并非典型癌前病变。"},"NK-消化-单选题-0744":{"explanation":"大肠息肉中腺瘤性息肉可经异型增生演变为癌，风险与大小及病理类型有关。"},"NK-消化-单选题-0720":{"explanation":"结肠癌环周生长可使肠腔逐渐狭窄，形成机械性梗阻。"},"NK-消化-单选题-0702":{"explanation":"早期肝癌局限于肝内且肿瘤负荷小，更有机会接受根治性治疗。"},"NK-消化-单选题-0814":{"explanation":"胰腺导管腺癌多位于胰头部，因此可较早压迫胆总管下段。"},"NK-消化-单选题-0818":{"explanation":"胰头邻近胆总管下段，肿瘤压迫胆道会引起进行性梗阻性黄疸。"},"NK-消化-单选题-0805":{"explanation":"胰腺位于腹膜后，肿瘤累及神经丛可引起背痛，部分患者俯卧或前倾时减轻。"},"NK-泌尿-单选题-0538":{"explanation":"菊粉可自由滤过，肾小管既不重吸收也不分泌，故其清除率反映肾小球滤过率。"},"NK-泌尿-单选题-0485":{"explanation":"肾小体负责滤过，肾小管负责重吸收和分泌，两者共同组成肾单位。"},"NK-泌尿-单选题-0208":{"explanation":"题中发热、关节炎及黏膜损害提示活动性狼疮，在所列药物中泼尼松可较快控制炎症，长期基础治疗还需评估羟氯喹。"},"NK-泌尿-单选题-0240":{"explanation":"急性肾损伤的预后主要取决于病因、严重程度及多器官受累情况，性别并非主要判断依据。"},"NK-泌尿-单选题-0174":{"explanation":"短暂肉眼血尿可随炎症消退，持续蛋白尿或肾功能损害更能提示不良预后。"},"NK-泌尿-单选题-0175":{"explanation":"肾小球炎症使滤过率下降，水钠排出减少，血容量增加而出现水肿。"},"NK-泌尿-单选题-0263":{"explanation":"膜性肾病伴严重低白蛋白血症时易呈高凝状态，尤其需警惕肾静脉血栓。"},"NK-泌尿-单选题-0321":{"explanation":"环磷酰胺可抑制异常免疫反应，是否适用取决于病理类型及风险，不能仅凭激素无效决定。"},"NK-泌尿-单选题-0354":{"explanation":"局灶节段性肾小球硬化可伴持续大量蛋白尿和激素抵抗，未缓解者易进展至肾衰竭。"},"NK-泌尿-单选题-0326":{"explanation":"肾小球滤过屏障通透性增高导致大量蛋白漏出，是肾病综合征的核心表现。"},"NK-泌尿-单选题-0268":{"explanation":"微小病变通常对糖皮质激素敏感，初治时常可诱导蛋白尿缓解。"},"NK-泌尿-单选题-0296":{"explanation":"微小病变以足突弥漫融合为特征，多数患者接受糖皮质激素后可缓解。"},"NK-泌尿-单选题-0298":{"explanation":"膜性肾病大量丢失尿蛋白并伴凝血和抗凝失衡，静脉血栓风险升高。"},"NK-泌尿-单选题-0487":{"explanation":"慢性肾衰竭进展后滤过率降低，排磷能力不足导致磷潴留。"},"NK-血液-单选题-0479":{"explanation":"人体大部分铁参与红细胞内血红蛋白合成，用于结合和运输氧。"},"NK-血液-单选题-0006":{"explanation":"贫血使血液携氧量下降，机体常通过心率增快和增加心排血量代偿。"},"NK-血液-单选题-0141":{"explanation":"牛奶含铁较少，长期以奶类为主而缺乏富铁辅食易发生缺铁。"},"NK-血液-单选题-0148":{"explanation":"铁蛋白是可动员的储铁形式，主要分布在肝脏及单核吞噬细胞系统。"},"NK-血液-单选题-0244":{"explanation":"急性早幼粒细胞白血病异常细胞可促凝并激活纤溶，容易并发弥散性血管内凝血。"},"NK-血液-单选题-0355":{"explanation":"经典低级别滤泡性淋巴瘤生长较缓慢，病程常较长，属于惰性淋巴瘤。"},"NK-血液-单选题-0370":{"explanation":"淋巴结活检可观察组织结构并结合免疫表型分型，是确诊淋巴瘤的重要依据。"},"NK-血液-单选题-0412":{"explanation":"红细胞主要负责携氧，虽可影响血流和血小板分布，但不属于题中所列经典止血系统的主要组成。","question":"经典止血机制中，下列哪项不属于血管壁、血小板、凝血及抗凝系统的主要组成成分？"},"NK-血液-单选题-0421":{"explanation":"巨核细胞增多伴成熟障碍支持免疫性血小板减少，需要治疗时糖皮质激素可减少免疫性破坏。"},"NK-血液-单选题-0443":{"explanation":"产板巨核细胞减少提示血小板生成受抑，免疫性血小板减少需治疗时常用短程糖皮质激素。"},"NK-血液-单选题-0461":{"explanation":"巨核细胞成熟障碍支持免疫性血小板减少，糖皮质激素可抑制抗体介导的血小板清除。"},"NK-内分泌和代谢-单选题-0229":{"explanation":"左甲状腺素可在外周转化为活性更高的T3，是原发性甲减常用的替代药物。"},"NK-内分泌和代谢-单选题-0079":{"explanation":"胰岛素用量与进食或运动不匹配时血糖可过度下降，需警惕低血糖。"},"NK-内分泌和代谢-单选题-0140":{"explanation":"低血糖常引起出汗、心悸及意识改变，便频并非其典型表现。"},"NK-内分泌和代谢-单选题-0191":{"explanation":"持续醛固酮增多可出现醛固酮逃逸，排钠代偿使明显水肿并不常见。"},"NK-风湿免疫-单选题-9105":{"explanation":"原发性雷诺现象多见于年轻女性，寒冷或情绪刺激可诱发指端血管痉挛。"}};
+for(const q of QS)if(clinicalEdits[q.id])Object.assign(q,clinicalEdits[q.id]);
 const KEY = 'nk_neike_v1';
 let state;
 try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }
@@ -2381,10 +2383,8 @@ function bindSingle(q){
   if(sel) mark();
   opts.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{
     if(memMode) return;   /* 背题模式只读，不记录选择 */
-    sel = el.dataset.k; pick[q.id]=sel; state.picks[q.id]=sel;
-    const st = state.marks[q.id];
-    if(st==='ok' || st==='no') delete state.marks[q.id];   /* 改选即重新作答 */
-    save(); mark(); paintOne(q, sel); stats();
+    sel = el.dataset.k; if(!state.marks[q.id]){pick[q.id]=sel;state.picks[q.id]=sel;}
+    save(); mark(); clearDraftFeedback(opts,document.getElementById("fb")); stats();
   });
   const sbBtn = document.getElementById('submit'), rvBtn = document.getElementById('reveal');
   if(sbBtn) sbBtn.onclick = ()=>submitOne(q, sel);
@@ -2415,6 +2415,7 @@ function memPaintOne(q){
   fb.innerHTML = `<div class="tip">答案 <b>${ans}</b>${expl}</div>`;
 }
 /* 依据 state.marks 重绘选项颜色与反馈（刷新、跳回时恢复） */
+function clearDraftFeedback(root,box){root.querySelectorAll(".right,.wrong").forEach(x=>x.classList.remove("right","wrong"));if(box)box.innerHTML=""}
 function paintOne(q, sel){
   const holdY=window.scrollY, restore=()=>requestAnimationFrame(()=>window.scrollTo(0,holdY));
   const opts = document.getElementById('opts');
@@ -2447,6 +2448,7 @@ function submitOne(q, sel){
 /* 直接看答案：不判对错，标为「已看答案」 */
 function showAnswerOne(q, sel){
   if(!sel) sel = state.picks[q.id] || null;
+  if(state.marks[q.id])return paintOne(q,state.picks[q.id]||null);
   state.marks[q.id] = 'tried';
   if(sel) state.picks[q.id] = sel;
   save(); paintOne(q, sel); stats();
@@ -2459,12 +2461,10 @@ function bindPair(a,b){
       if(el.dataset.k===sel[q.id]) el.classList.add('sel');
       el.onclick=()=>{
         if(memMode) return;   /* 背题模式只读 */
-        sel[q.id] = el.dataset.k; state.picks[q.id] = el.dataset.k;
-        const st = state.marks[q.id];
-        if(st==='ok' || st==='no') delete state.marks[q.id];
+        sel[q.id] = el.dataset.k; if(!state.marks[q.id])state.picks[q.id]=el.dataset.k;
         save();
         document.querySelectorAll(`[data-pick="${q.id}"] .bopt`).forEach(x=>x.classList.toggle('sel', x.dataset.k===el.dataset.k));
-        paintPair(q, sel[q.id]); stats();
+        clearDraftFeedback(el.parentElement,el.closest(".bq").querySelector("[data-fb]")); stats();
       };
     });
   });
@@ -2502,6 +2502,7 @@ function paintPair(q, s){
 }
 /* B1 直接看答案 */
 function revealPair(q, s){
+  if(state.marks[q.id])return paintPair(q,state.picks[q.id]||null);
   state.marks[q.id] = 'tried';
   if(s) state.picks[q.id] = s;
   save(); paintPair(q, s); stats();
@@ -2883,5 +2884,5 @@ document.getElementById('wipe').onclick = () => {
   render();
 })();
 </script>
-</body>
+<script>{const summary=QS.length+" 题 · 版本 2026.12.25";document.getElementById("hdrSub").textContent=summary;const info=document.getElementById("buildInfo");if(info)info.textContent=summary;else document.querySelector(".foot")?.append(" · "+summary)}</script></body>
 </html>
