@@ -368,7 +368,18 @@ html[data-theme="dark"] .sourceTabs button[aria-pressed=true]{color:#0f171e}
   .visitorBar{margin:14px auto 20px;padding:5px 12px;gap:9px;font-size:11px}
 }
 </style>
-</head>
+<style>
+#sourceChoice,#syllabusLevel{max-width:9em;cursor:pointer;font:inherit}
+@media(max-width:640px){
+body .toolbar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;padding:6px 2px;scrollbar-width:thin}
+body .toolbar>*{flex-shrink:0!important;width:auto!important;margin:0!important}
+body .toolbar #typeSeg{order:5;display:flex!important;flex-wrap:nowrap!important}
+body .toolbar .modeGroup{order:3}
+body .toolbar .sourceTabs{display:inline-flex!important;white-space:nowrap}
+body .toolbar button{white-space:nowrap;min-height:36px}
+body .toolbar #mSheet{order:-1}
+}
+</style></head>
 <body>
 <header>
   <div class="brand"><i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 15H9L13 9L18 25L23 2L28 18L31 15H39" stroke="#66e3cc" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></i>眼科题库<span class="stat" id="hdrSub"></span></div>
@@ -445,7 +456,7 @@ html[data-theme="dark"] .sourceTabs button[aria-pressed=true]{color:#0f171e}
         <button class="btn" data-type="A4">A4</button>
         <button class="btn" data-type="B1">B1</button>
       </div>
-      <span class="modeGroup" id="modeGroup">
+      <select class="utilBtn" id="syllabusLevel" aria-label="按大纲推定等级筛选"><option value="">全部练习</option><option>掌握</option><option>熟悉</option><option>了解</option><option>拓展</option><option value="讨论">讨论题（2）</option></select><span class="modeGroup" id="modeGroup">
         <button class="mBtn on" id="mQz" title="刷题模式：正常作答，提交后判对错">开始刷题</button>
         <button class="mBtn" id="mMem" title="背题模式：直接显示答案，点「开始刷题」恢复">背题模式</button>
       </span>
@@ -481,7 +492,7 @@ html[data-theme="dark"] .sourceTabs button[aria-pressed=true]{color:#0f171e}
   </div>
 </div>
 
-<script src="./seed.js"></script>
+<script src="./seed.js?v=local1226d"></script>
 <script>
 const DB = window.YK_SEED;
 const folded = {"YK-7-1169":"YK-7-1126","YK-2-1160":"YK-9-1032","YK-2-1178":"YK-2-1156","YK-12-115":"YK-12-267","YK-2-044":"YK-2-294","YK-18-1094":"YK-18-1162"};
@@ -526,22 +537,6 @@ const revisions = {
   "answer_note": "答案核对：原卷答案 E，第10版 P240 述 RB 男女发病率相近，一致。",
   "question": "以下关于视网膜母细胞瘤描述错误的是"
  },
- "YK-4-042": {
-  "answer_note": "",
-  "answer": "",
-  "unscored": true,
-  "obsolete": true,
-  "obsolete_label": "缺少关键信息 · 仅供讨论，不计对错",
-  "explanation": "原图缺失，题面未交代病变位置及切口入路。皮肤面与结膜面的切口方向不同，仅凭“该种”不能确定答案。"
- },
- "YK-6-259": {
-  "answer_note": "",
-  "answer": "",
-  "unscored": true,
-  "obsolete": true,
-  "obsolete_label": "缺少关键信息 · 仅供讨论，不计对错",
-  "explanation": "缺少眼部图像和病原学线索。发热及耳前淋巴结肿大不能确定具体病原，也不能推定列出的抗病毒药都有效。"
- },
  "YK-2-120": {
   "answer_note": "",
   "question": "下列哪一条肌肉不受第Ⅲ脑神经支配？"
@@ -566,41 +561,6 @@ const revisions = {
  "YK-18-1162": {
   "answer_note": "本题限定教材的解释框架。现代研究还强调感光细胞外节与色素上皮交界处损伤，不能把单纯水肿视为唯一机制。",
   "question": "按《眼科学》第10版关于视网膜震荡后暂时性混浊的水肿学说，下列哪项最相符？"
- },
- "YK-12-233": {
-  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
-  "question": "某患者因右眼视力突然下降来诊，眼底见樱桃红点，考虑视网膜中央动脉阻塞。按视网膜动脉阻塞的传统移栓假说，前房穿刺的预期目的是什么？",
-  "obsolete": true,
-  "obsolete_label": "历史考点 · 不作为现行急救建议",
-  "explanation": "A 传统假说希望通过降低眼压使栓子移向远端，缩小缺血范围。这是设想的目的，并非已证实疗效。\nB 晶状体虹膜隔前移不是移栓目标。\nC 增加供氧是另一种治疗思路，不能直接说明该操作的机械作用。\nD 机械操作并不溶解血栓。\nE 收缩血管与改善灌注的设想相悖。"
- },
- "YK-12-275": {
-  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
-  "question": "某患者因右眼视力突然下降来诊，眼底见樱桃红点，考虑视网膜中央动脉阻塞。按视网膜动脉阻塞的传统移栓假说，眼球按摩的预期目的是什么？",
-  "obsolete": true,
-  "obsolete_label": "历史考点 · 不作为现行急救建议",
-  "explanation": "A 传统假说希望通过改变眼压使栓子移向远端，缩小缺血范围。这是设想的目的，并非已证实疗效。\nB 晶状体虹膜隔前移不是移栓目标。\nC 增加供氧是另一种治疗思路，不能直接说明该操作的机械作用。\nD 机械操作并不溶解血栓。\nE 收缩血管与改善灌注的设想相悖。"
- },
- "YK-12-158": {
-  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
-  "question": "按视网膜动脉阻塞的传统移栓假说，眼球按摩的预期目的是什么？",
-  "obsolete": true,
-  "obsolete_label": "历史考点 · 不作为现行急救建议",
-  "explanation": "A 传统假说希望通过改变眼压使栓子移向远端，缩小缺血范围。这是设想的目的，并非已证实疗效。\nB 晶状体虹膜隔前移不是移栓目标。\nC 增加供氧是另一种治疗思路，不能直接说明该操作的机械作用。\nD 机械操作并不溶解血栓。\nE 收缩血管与改善灌注的设想相悖。"
- },
- "YK-12-253": {
-  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
-  "question": "某患者因右眼视力突然下降来诊，眼底见樱桃红点，考虑视网膜中央动脉阻塞。按视网膜动脉阻塞的传统治疗假说，以下哪项与当时的治疗目标相反？",
-  "obsolete": true,
-  "obsolete_label": "历史考点 · 不作为现行急救建议",
-  "explanation": "A 溶栓意在恢复血流，临床适用性须由卒中团队评估。\nB 栓子移向近端可能阻断更多分支，与旧假说设想的远端移位相反，故选此项。\nC 增加氧供符合减少缺血损伤的目标。\nD 保护尚未受损的视网膜细胞符合治疗目标。\nE 扩张血管是以往尝试改善灌注的思路，不能据此认定临床有效。"
- },
- "YK-12-046": {
-  "answer_note": "旧题机制辨析。美国心脏协会指出，眼球按摩和前房穿刺用于视网膜中央动脉阻塞未证实有效，且可能有害。急性疑似病例需立即转急诊进行卒中评估。",
-  "question": "按视网膜动脉阻塞的传统治疗假说，以下哪项与当时的治疗目标相反？",
-  "obsolete": true,
-  "obsolete_label": "历史考点 · 不作为现行急救建议",
-  "explanation": "A 溶栓意在恢复血流，临床适用性须由卒中团队评估。\nB 栓子移向近端可能阻断更多分支，与旧假说设想的远端移位相反，故选此项。\nC 增加氧供符合减少缺血损伤的目标。\nD 保护尚未受损的视网膜细胞符合治疗目标。\nE 扩张血管是以往尝试改善灌注的思路，不能据此认定临床有效。"
  },
  "YK-18-1304": {
   "answer_note": "",
@@ -696,6 +656,12 @@ const revisions = {
 };
 Object.assign(revisions,{"YK-13-034":{"question":"关于正常成人视盘的解剖，下列描述错误的是","options":{"A":"视盘位于黄斑中心凹的颞侧","B":"视盘水平径约为1.5 mm","C":"视网膜神经节细胞的轴突在此汇集并穿出眼球","D":"视盘中央的生理性凹陷称为视杯","E":"视盘垂直径通常略大于水平径"},"answer_note":"已明确解剖方位，保留原答案字母。","explanation":"正常眼底的视盘在黄斑中心凹的鼻侧，因此 A 的方向相反。判断相对方位无需区分视盘中心和边缘两个测量起点。"},"YK-13-1226":{"question":"按通常解剖位置，关于视交叉的毗邻关系，下列描述错误的是","options":{"A":"前上方邻近大脑前动脉及前交通动脉","B":"两侧邻近颈内动脉","C":"垂体位于视交叉的上方","D":"后上方邻近第三脑室","E":"视交叉位于蝶鞍上方"},"answer_note":"已明确解剖方位，保留原答案字母。","explanation":"通常视交叉在蝶鞍上方，垂体在鞍内、位于视交叉下方。垂体肿物向上生长可从下方压迫视交叉，故 C 将上下关系颠倒。"}});
 const QS = DB.qs.filter(q=>!folded[q.id]).map(q=>revisions[q.id]?{...q,...revisions[q.id],beforeEdit:q}:q);
+const detailNotes={"YK-7-146":["培养需要时间","碱液透明组织，便于直接观察菌丝","PAS属于染色法","银染依赖染色反应","两项均为染色法"],"YK-8-060":["急性细菌性眼内炎可出现前房积脓","白塞病可伴前房积脓","典型炎症轻而慢性，通常无前房积脓","重症角膜溃疡可伴前房积脓","急性发作时可见前房积脓"],"YK-11-165":["外伤可损伤眼内血管","新生血管破裂可出血","静脉阻塞继发新生血管可出血","息肉样病灶破裂可出血","动脉阻塞主要造成缺血，通常不是常见出血原因"],"YK-12-1089":["10个视盘面积是传统中央静脉阻塞判定口径","15高于本题传统界值","4低于传统界值","分支静脉阻塞传统界值约为5个视盘面积","8高于传统界值"],"YK-13-034":["方向相反，视盘在黄斑中心凹鼻侧","水平径约1.5 mm","轴突汇集形成视神经","中央生理性凹陷为视杯","垂直径通常略大"],"YK-13-1226":["前上方邻近大脑前动脉及前交通动脉","两侧邻近颈内动脉","方向相反，垂体通常在视交叉下方","后上方邻近第三脑室","视交叉通常位于蝶鞍上方"],"YK-15-003":["可引起形觉剥夺","器质性黄斑病变可直接损害视力","斜视可致单眼受抑制","持续视物模糊可影响视觉发育","过度遮盖可导致遮盖性弱视"],"YK-16-292":["符合甲状腺自身免疫相关的限定","属于感染性炎症","属于血管性病变","不符合所述眶病","亦可对激素有反应，但不符合特定病因"],"YK-17-171":["炎性病变","与甲状腺自身免疫相关","传统称海绵状血管瘤，现称海绵状静脉畸形","并非本题所指最常见病变","虽属良性，常见程度不及海绵状静脉畸形"],"YK-9-1301":["过熟期晶状体缩小，前房加深","膨胀期可见虹膜投影","核下沉见于过熟期","完全混浊见于成熟期","周边楔形混浊见于初发期"],"YK-9-1304":["过熟期晶状体体积缩小","皮质液化后核可下沉","蛋白渗漏可引发炎症","晶状体蛋白可影响房水流出","体积增大、前房变浅与虹膜投影属于膨胀期"]};
+for(const q of QS)if(detailNotes[q.id])q.explanation=q.explanation.split('\n')[0]+'\n'+detailNotes[q.id].map((t,i)=>'ABCDE'[i]+' '+t).join('\n');
+const scored=QS.filter(q=>!q.unscored && q.answer);
+const eyeLevel=document.getElementById('syllabusLevel');
+const eyeMatch=q=>eyeLevel.value==='讨论'?!!q.unscored:!q.unscored&&(!eyeLevel.value||q.syllabusLevel===eyeLevel.value);
+eyeLevel.onchange=()=>{filter.sys='';filter.unit='';rebuild();renderTree()};
 const UNITS = DB.units.map(u=>({...u,count:QS.filter(q=>q.system===u.sys&&q.unit===u.unit).length}));
 function activeMark(q){const m=state.marks[q.id];return m&&q.unscored?'tried':m;}
 const KEY = 'yk_eye_v3';
@@ -738,7 +704,7 @@ const pick = {}; /* 当前卡片的临时选择 */
 
 function qMatch(q, kw){
   if(!kw) return true;
-  const s = (q.question + ' ' + (q.unit||'') + ' ' + (q.zhang||'') + ' ' + Object.values(q.options||{}).join(' ')).toLowerCase();
+  const s = (q.question + ' ' + (q.group_text||'') + ' ' + (q.unit||'') + ' ' + (q.zhang||'') + ' ' + Object.values(q.options||{}).join(' ')).toLowerCase();
   return s.includes(kw.toLowerCase());
 }
 
@@ -764,7 +730,7 @@ for(const [button,group] of [[rwButton,rwQuestions],[ownButton,ownQuestions]]){
   };
 }
 function baseList(){
-  const pool=sourcePool;
+  const pool=sourcePool.filter(eyeMatch);
   const PICK = '🎯 精选题库';
   let list = (filter.sys === PICK)
     ? pool.filter(q => q.p)
@@ -792,7 +758,7 @@ function renderTree(){
   const keepTop = aside ? aside.scrollTop : 0;
   const bySys = {};
   UNITS.forEach(u => {
-    const count=sourcePool!==QS ? (sourceCounts.get(JSON.stringify([u.sys,u.unit]))||0) : u.count;
+    const count=sourcePool.filter(q=>eyeMatch(q)&&q.system===u.sys&&q.unit===u.unit).length;
     (bySys[u.sys] ||= []).push({...u,count});
   });
   let html = '';
@@ -852,9 +818,9 @@ function setFold(on){
 }
 
 function stats(){
-  const done = QS.filter(activeMark).length;
+  const done = scored.filter(activeMark).length;
   const ok = QS.filter(q=>activeMark(q)==='ok').length;
-  document.getElementById('hdrStat').innerHTML = `已做 <b>${done}</b> / ${QS.length}　答对 <b>${ok}</b>　收藏 <b>${QS.filter(q=>state.fav[q.id]).length}</b>`;
+  document.getElementById('hdrStat').innerHTML = `已做 <b>${done}</b> / ${scored.length}　答对 <b>${ok}</b>　收藏 <b>${QS.filter(q=>state.fav[q.id]).length}</b>`;
   const __tq=cards.reduce((a,c)=>a+c.qs.length,0);
   document.getElementById('pos').textContent = cards.length ? (`第 ${cur+1} / ${cards.length} 张卡` + (__tq!==cards.length ? ` · 共 ${__tq} 小题` : '')) : '无题目';
 }
@@ -872,7 +838,7 @@ function render(){
       <span class="qno">${q0.system} · ${q0.unit}</span>
       <span class="pill">${q0['题型']}</span>
       ${q0.p?'<span class="pill pick">🎯 精选</span>':''}
-      <span class="pill sys">${q0.zhang}${q0.sub?(' / '+q0.sub):''}</span>
+      <span class="pill" title="${esc(q0.syllabusBasis)}">${q0.unscored?'讨论 · 不计分':q0.syllabusLevel+' · 推定'}</span><span class="pill sys">${q0.zhang}${q0.sub?(' / '+q0.sub):''}</span>
       ${q0.conf==='低'?'<span class="pill low">低置信归类</span>':''}
       <span class="sp" style="flex:1"></span>
       <button class="btn" id="fav" style="padding:3px 9px">${state.fav[q0.id]?'★ 已收藏':'☆ 收藏'}</button>
@@ -943,6 +909,7 @@ function fbExpl(q){
       else s += '<div class="explead">' + esc(ln) + '</div>';
     });
   }
+  if(q.syllabusBasis)s+='<div class="stat">'+esc(q.syllabusBasis)+'</div>';
   if(q.beforeEdit){const o=q.beforeEdit;s+='<details class=bkw><summary>查看调整前的题干和选项（历史作答按原字母保存）</summary>'+esc(o.question)+'<br>'+Object.entries(o.options).map(([k,v])=>k+'．'+esc(v)).join('<br>')+'</details>'}
   if(q.self_made) s += '<div class="selfmade-tag">📝 大纲自命题 · 非原有题库题，仅用于帮助理解知识点</div>';
   if(q.exam_basis) s += '<div class="exambasis-tag">🎯 ' + esc(q.exam_basis) + '</div>';
@@ -1294,7 +1261,13 @@ document.getElementById('wipe').onclick = () => {
     return list;
   };
   function shuffle(){
-    const groups = buildCards(originalList()).map(c => c.qs);
+    const groups=[],cases=new Map();
+    for(const c of buildCards(originalList())){
+      const id=c.qs[0].caseId;
+      if(!id){groups.push(c.qs);continue}
+      if(!cases.has(id)){cases.set(id,[]);groups.push(cases.get(id))}
+      cases.get(id).push(...c.qs)
+    }
     for(let i=groups.length-1;i>0;i--){
       const j = Math.floor(Math.random()*(i+1));
       [groups[i],groups[j]] = [groups[j],groups[i]];
@@ -1303,15 +1276,15 @@ document.getElementById('wipe').onclick = () => {
     groups.flat().forEach((q,i) => order.set(q.id,i));
   }
   function updateOverview(){
-    const marks = QS.map(activeMark);
+    const marks = scored.map(activeMark);
     const done = marks.filter(Boolean).length;
     const right = marks.filter(x => x === 'ok').length;
     const wrong = marks.filter(x => x === 'no').length;
     byId('ovDone').textContent = done;
-    byId('ovTotal').textContent = '共 ' + QS.length + ' 小题';
+    byId('ovTotal').textContent = '共 ' + scored.length + ' 小题';
     byId('ovRate').textContent = right + wrong ? Math.round(100*right/(right+wrong)) + '%' : '—';
     byId('ovWrong').textContent = wrong;
-    byId('ovBar').style.width = (QS.length ? 100*done/QS.length : 0) + '%';
+    byId('ovBar').style.width = (scored.length ? 100*done/scored.length : 0) + '%';
     byId('reviewStudy').setAttribute('aria-pressed', String(studyMode === 'wrong'));
     byId('randomStudy').setAttribute('aria-pressed', String(studyMode === 'random'));
     byId('allStudy').hidden = !studyMode;
@@ -1708,7 +1681,7 @@ document.getElementById('wipe').onclick = () => {
   updateExportMeta();
 })();
 </script>
-<script>{const summary=QS.length+" 题 · 版本 2026.12.26";document.getElementById("hdrSub").textContent=summary;const info=document.getElementById("buildInfo");if(info)info.textContent=summary;else document.querySelector(".foot")?.append(" · "+summary)}</script><script>if(location.protocol==="file:")document.querySelectorAll("[data-local-quiz]").forEach(a=>a.href=a.dataset.localQuiz)</script></body>
+<script>{const summary=scored.length+" 道练习 · 2 道讨论 · 版本 2026.12.26";document.getElementById("hdrSub").textContent=summary;const info=document.getElementById("buildInfo");if(info)info.textContent=summary;else document.querySelector(".foot")?.append(" · "+summary)}</script><script>if(location.protocol==="file:")document.querySelectorAll("[data-local-quiz]").forEach(a=>a.href=a.dataset.localQuiz)</script></body>
 </html>
 
 
