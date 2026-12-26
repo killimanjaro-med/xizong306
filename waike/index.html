@@ -301,13 +301,24 @@ mark{background:var(--mark-bg);color:var(--mark-ink);padding:0 2px;border-radius
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
-</head>
+<style>
+#sourceChoice,#syllabusLevel{max-width:9em;cursor:pointer;font:inherit}
+@media(max-width:640px){
+body .toolbar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;padding:6px 2px;scrollbar-width:thin}
+body .toolbar>*{flex-shrink:0!important;width:auto!important;margin:0!important}
+body .toolbar #typeSeg{order:5;display:flex!important;flex-wrap:nowrap!important}
+body .toolbar .modeGroup{order:3}
+body .toolbar .sourceTabs{display:inline-flex!important;white-space:nowrap}
+body .toolbar button{white-space:nowrap;min-height:36px}
+body .toolbar #mSheet{order:-1}
+}
+</style></head>
 <body>
 <header>
   <div class="brand"><i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 15H9L13 9L18 25L23 2L28 18L31 15H39" stroke="#66e3cc" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></i>外科题库<span class="stat" id="hdrSub"></span></div>
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
-  <nav class="subjectNav" aria-label="学科切换"><a href="https://killimanjaro-med.github.io/xizong306/neike/" data-local-quiz="../../内科题库/人卫内科题库-网页发布/index.html">内科</a><a href="https://killimanjaro-med.github.io/xizong306/yanke/" data-local-quiz="../../内科题库/人卫眼科题库-网页发布/index.html">眼科</a><span aria-current="page">外科</span></nav>
+  <nav class="subjectNav" aria-label="学科切换"><a href="https://killimanjaro-med.github.io/xizong306/neike/">内科</a><a href="https://killimanjaro-med.github.io/xizong306/yanke/">眼科</a><span aria-current="page">外科</span></nav>
   <button class="themeBtn" id="themeBtn" type="button" title="切换深色/浅色主题" aria-label="切换深色/浅色主题">🌙</button>
 </header>
 
@@ -378,7 +389,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);padding:0 2px;border-radius
         <button class="btn" data-type="A4">A4</button>
         <button class="btn" data-type="B1">B1</button>
       </div>
-      <select id="syllabusLevel" aria-label="大纲掌握程度" class="utilBtn">
+      <select id="sourceChoice" class="utilBtn" aria-label="题目来源"><option value="">全部来源</option><option value="rw">人卫题库</option><option value="own">自编题</option></select><select id="syllabusLevel" aria-label="大纲掌握程度" class="utilBtn">
         <option value="">全部要求</option>
         <option value="掌握">掌握</option>
         <option value="熟悉">熟悉</option>
@@ -424,7 +435,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);padding:0 2px;border-radius
   <div class="lb-hint">点击空白处或按 Esc 关闭</div>
 </div>
 
-<script src="./seed.js"></script>
+<script src="./seed.js?v=20261226-surgery-6653"></script>
 <script>
 const stageImageIds=new Set(["WK00727","WK00729","WK00731","WK00745","WK00749","WK00342","WK00351","WK00352","WK00368","WK00376","WK00387","WK00409","WK00420","WK00434","WK00457","WK00544","WK00552","WK00569","WK00574","WK00582","WK00605","WK00609","WK00758","WK00795","WK00797","WK00910","WK00927","WK01002","WK01013","WK01017","WK01025","WK01033","WK01052","WK00055","WK00062","WK00090","WK00091","WK00094","WK00109","WK00112","WK00114","WK00147","WK00149","WK00155","WK00207","WK00216","WK00239","WK00241","WK00247","WK07255","WK02299"]);
 const DB = window.NEIKE_SEED;
@@ -556,12 +567,19 @@ function qMatch(q, kw){
   const s = [q.id||'', q.question||'', q.group_text||'', q.unit||'', q.zhang||'', Object.values(q.options||{}).join(' '), q.explanation||'', q.ref||''].join(' ').toLowerCase();
   return s.includes(kw.toLowerCase());
 }
+const sourceChoice=document.getElementById('sourceChoice');
+function sourceMatches(q){
+ const own=wkDisplayTitle(q).tags.includes('替代练习题');
+ return !sourceChoice.value||(sourceChoice.value==='own')===own;
+}
+sourceChoice.onchange=()=>{if(studyMode==='random')shuffleOrder();renderTree();rebuild(undefined,true)};
 function rawBaseList(){
   const PICK = '🎯 精选题库';
   let list = (filter.sys === PICK)
     ? QS.filter(q => q.p && q.answer && !q.reviewReason)
     : QS.filter(q => q.answer && !q.reviewReason && (!filter.sys || q.system===filter.sys) && (!filter.unit || q.unit===filter.unit));
   const level = document.getElementById('syllabusLevel').value;
+  list=list.filter(sourceMatches);
   if(level) list = list.filter(q => q.syllabusLevel === level);
   if(filter.type) list = list.filter(q => q['题型'] === filter.type);
   if(filter.kw) list = list.filter(q => qMatch(q, filter.kw));
@@ -589,7 +607,7 @@ function shuffleOrder(){
 function wkPracticeRows(){
   const selected = filter.sys === '🎯 精选题库';
   const level = document.getElementById('syllabusLevel').value;
-  return QS.filter(q => q.answer && !q.reviewReason && (!selected || q.p) && (!level || q.syllabusLevel === level));
+  return QS.filter(q => q.answer && !q.reviewReason && sourceMatches(q) && (!selected || q.p) && (!level || q.syllabusLevel === level));
 }
 function countStatsByUnit(){
   const level = document.getElementById('syllabusLevel').value;
@@ -597,7 +615,7 @@ function countStatsByUnit(){
   const sysMap = new Map();
   const pickStat = {total:0, done:0, wrong:0};
   QS.forEach(q => {
-    if(!q.answer || q.reviewReason) return;
+    if(!q.answer || q.reviewReason || !sourceMatches(q)) return;
     if(level && q.syllabusLevel !== level) return;
     const m = currentMark(q);
     if(q.p){ pickStat.total++; if(m) pickStat.done++; if(m==='no') pickStat.wrong++; }
@@ -757,7 +775,7 @@ function wkAuditBadges(q){
 const STATUS_LABELS = {
   curated_textbook:'教材实页校订',
   curated_guideline:'指南来源',
-  reviewed_suggestion:'复核建议',
+  literature_checked:'文献复核', reviewed_suggestion:'复核建议',
   section_answer_key:'题源答案区',
   guideline_reviewed:'指南复核',
   thyroid_document:'专题文档',
@@ -779,10 +797,10 @@ function fbExpl(q){
   }
   const meta = [];
   if(q.answer_note) meta.push('<span>' + esc(q.answer_note) + '</span>');
-  const sl = STATUS_LABELS[q.surgeryAnswerStatus];
+  const sl = q.surgeryAnswerStatus==='reviewed_suggestion'?'参考答案 · 教材原页待核':STATUS_LABELS[q.surgeryAnswerStatus];
   if(sl) meta.push('<span class="pill src-tag">' + esc(sl) + '</span>');
   if(q.ref){
-    const lbl = (q.surgeryAnswerStatus==='curated_guideline' || /https?:\/\//.test(q.ref)) ? '参考依据：' : '教材依据：';
+    const lbl = (q.surgeryAnswerStatus==='reviewed_suggestion'||q.surgeryAnswerStatus==='curated_guideline' || /https?:\/\//.test(q.ref)) ? '参考依据：' : '教材依据：';
     meta.push('<span>' + lbl + formatRef(q.ref) + '</span>');
   }
   if(meta.length) s += '<div class="expmeta">' + meta.join('') + '</div>';
@@ -1292,7 +1310,15 @@ document.getElementById('exportStudy').onclick = () => {
 };
 function sanitizeImport(incoming){
   const next = {marks:{}, fav:{}, picks:{}, lastId:null, previous:{}, revisionHistory:{}, questionRevisions:{}, contentRevision:incoming.contentRevision};
-  for(const [id, q] of valid){
+  // Current questions and retired surgery IDs: preserve their study records without restoring questions.
+  const importedIds = new Set(valid.keys());
+  for(const key of ['marks','fav','picks','previous','revisionHistory','questionRevisions']){
+    for(const id of Object.keys(incoming[key]||{})){
+      if(/^WK[0-9]{5}$/.test(id)) importedIds.add(id);
+    }
+  }
+  for(const id of importedIds){
+    const q = valid.get(id);
     const rev = incoming.questionRevisions?.[id];
     if(typeof rev==='string' && /^[a-f0-9]{24}$/.test(rev)) next.questionRevisions[id] = rev;
     if(Array.isArray(incoming.revisionHistory?.[id])) next.revisionHistory[id] = incoming.revisionHistory[id].filter(r=>r&&(!r.pick||/^[A-E]$/.test(r.pick))&&(!r.mark||['ok','no','tried'].includes(r.mark))&&typeof r.revision==='string').map(r=>({pick:r.pick||null,mark:r.mark||null,revision:r.revision.slice(0,24)}));
@@ -1301,7 +1327,7 @@ function sanitizeImport(incoming){
     if(['ok','no','tried'].includes(incoming.marks?.[id])) next.marks[id] = incoming.marks[id];
     if(incoming.fav?.[id]) next.fav[id] = 1;
     const p = incoming.picks?.[id];
-    if(typeof p==='string' && Object.hasOwn(q.options||{}, p)) next.picks[id] = p;
+    if(typeof p==='string' && (q ? Object.hasOwn(q.options||{}, p) : /^[A-E]$/.test(p))) next.picks[id] = p;
   }
   if(valid.has(String(incoming.lastId))) next.lastId = incoming.lastId;
   return next;
@@ -1324,6 +1350,8 @@ function mergeStates(base, inc){
   }
   for(const id of Object.keys(inc.picks)){ if(!out.picks[id]) out.picks[id] = inc.picks[id]; }
   for(const id of Object.keys(inc.revisionHistory)){ if(!out.revisionHistory[id]) out.revisionHistory[id] = inc.revisionHistory[id]; }
+  for(const id of Object.keys(inc.previous)){ if(!valid.has(id) && !out.previous[id]) out.previous[id] = inc.previous[id]; }
+  for(const id of Object.keys(inc.questionRevisions)){ if(!valid.has(id) && !out.questionRevisions[id]) out.questionRevisions[id] = inc.questionRevisions[id]; }
   return {out, added};
 }
 let pendingImport = null;
@@ -1382,6 +1410,6 @@ rebuild();
 setFold(localStorage.getItem(FOLD_KEY) === '1');
 updateExportMeta();
 </script>
-<script>if(location.protocol==="file:")document.querySelectorAll("[data-local-quiz]").forEach(a=>a.href=a.dataset.localQuiz);</script>
+
 </body>
 </html>
