@@ -264,12 +264,14 @@ mark{background:var(--mark-bg);color:var(--mark-ink);padding:0 2px;border-radius
   .study-metrics{justify-content:space-between}
 }
 @media(max-width:820px){
+  html,body{overflow-x:hidden}
   header{padding:9px 12px;gap:6px;flex-wrap:nowrap}
   .brand{font-size:15.5px;gap:5px}
   .brand i{width:28px}
-  #hdrStat{display:none}
-  .subjectNav{gap:2px;font-size:12.5px}
-  .subjectNav a,.subjectNav span{padding:5px 7px}
+  #hdrSub,#hdrStat{display:none}
+  .subjectNav{gap:2px;font-size:12px;flex-wrap:nowrap}
+  .subjectNav a,.subjectNav span{padding:4px 6px}
+  .themeBtn{width:28px;height:28px;font-size:13px;flex:0 0 28px}
   .study-overview{padding:10px 12px;gap:8px;margin:10px 10px 0}
   .study-metrics>div{padding:0 0 0 9px;gap:4px;flex:0 0 auto;white-space:nowrap}
   .study-metrics strong{font-size:17px}
@@ -305,7 +307,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);padding:0 2px;border-radius
   <div class="brand"><i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 15H9L13 9L18 25L23 2L28 18L31 15H39" stroke="#66e3cc" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></i>外科题库<span class="stat" id="hdrSub"></span></div>
   <div class="stat" id="hdrStat"></div>
   <div class="sp"></div>
-  <nav class="subjectNav" aria-label="学科切换"><a href="https://killimanjaro-med.github.io/xizong306/neike/">内科</a><a href="https://killimanjaro-med.github.io/xizong306/yanke/">眼科</a><span aria-current="page">外科</span></nav>
+  <nav class="subjectNav" aria-label="学科切换"><a href="https://killimanjaro-med.github.io/xizong306/neike/" data-local-quiz="../../内科题库/人卫内科题库-网页发布/index.html">内科</a><a href="https://killimanjaro-med.github.io/xizong306/yanke/" data-local-quiz="../../内科题库/人卫眼科题库-网页发布/index.html">眼科</a><span aria-current="page">外科</span></nav>
   <button class="themeBtn" id="themeBtn" type="button" title="切换深色/浅色主题" aria-label="切换深色/浅色主题">🌙</button>
 </header>
 
@@ -1380,5 +1382,6 @@ rebuild();
 setFold(localStorage.getItem(FOLD_KEY) === '1');
 updateExportMeta();
 </script>
+<script>if(location.protocol==="file:")document.querySelectorAll("[data-local-quiz]").forEach(a=>a.href=a.dataset.localQuiz);</script>
 </body>
 </html>
