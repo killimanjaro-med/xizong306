@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="人卫第10版医学题库总入口：内科、眼科、外科三科统一界面与学习记录，纯前端免登录刷题。">
+<meta name="description" content="人卫第10版医学题库：外科与眼科在线互联，内科暂时关闭入口。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23103947'/%3E%3Cpath d='M3 21H10L14 14L19 32L24 8L29 24L32 21H37' stroke='%2366e3cc' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
-<title>医学题库总入口 · 内科 / 眼科 / 外科</title>
+<title>医学题库总入口 · 外科 / 眼科</title>
 <script>
 (function(){
   try{
@@ -98,13 +98,13 @@ footer a{color:var(--brand);text-decoration:underline}
 
 <main>
   <section class="hero">
-    <span class="kicker">人卫第10版教材 · 三科互联刷题站</span>
+    <span class="kicker">人卫第10版教材 · 两科互联刷题站</span>
     <h1>选择要练习的学科</h1>
-    <p>内科、眼科、外科现已统一界面与深浅色主题，支持刷题/背题切换、错题复练、随机乱序、答对自动切题与 JSON 合并导入导出。免登录，打开即练。</p>
+    <p>外科、眼科目前开放并支持互相切换。内科入口暂时关闭。支持刷题/背题切换、错题复练、随机乱序及记录导入导出。</p>
     <div class="totals">
-      <div><strong>11,389</strong><span>道有效练习题</span></div>
-      <div><strong>2,200</strong><span>道精选重点题</span></div>
-      <div><strong>3</strong><span>科互跳 · 记录独立保存</span></div>
+      <div><strong>7,131</strong><span>道有效练习题</span></div>
+      <div><strong>1,200</strong><span>道精选重点题</span></div>
+      <div><strong>2</strong><span>科互跳 · 记录独立保存</span></div>
     </div>
   </section>
 
@@ -128,7 +128,7 @@ footer a{color:var(--brand);text-decoration:underline}
     <article class="subjCard">
       <div class="subjTop">
         <div class="subjTitle"><span class="subjBadge">眼</span><h2>眼科学题库</h2></div>
-        <span class="ver">第10版 · 123单元</span>
+        <span class="ver">第10版 · 115单元</span>
       </div>
       <div class="subjNum"><strong>478</strong><span>道可评分练习题</span></div>
       <div class="tags">
@@ -136,7 +136,7 @@ footer a{color:var(--brand);text-decoration:underline}
         <span class="tag">人卫/自编筛选</span>
         <span class="tag">教材原页折叠</span>
       </div>
-      <p class="desc">题库整体最精炼，最短解析 55 字、零弱引用、零缺图，支持配图滚轮缩放灯箱与教材原页核定引用。</p>
+      <p class="desc">按第10版教材校订章节、引用及医学解析，支持配图放大与题库筛选。</p>
       <a class="goBtn" href="./yanke/">进入眼科题库 →</a>
     </article>
 
@@ -151,18 +151,18 @@ footer a{color:var(--brand);text-decoration:underline}
         <span class="tag">病例组卡 A3/A4/B1</span>
         <span class="tag">51 张按需影像</span>
       </div>
-      <p class="desc">全库 100% 解析 ≥30 字、96.6% 教材/指南核定引用，支持教学大纲要求分级筛选与懒加载高清影像。</p>
+      <p class="desc">按第10版教材和教学大纲校订，支持掌握程度分级、共用题组练习及按需影像。</p>
       <a class="goBtn" href="./waike/">进入外科题库 →</a>
     </article>
   </section>
 
   <div class="noteBox">
-    <b>数据与使用提示：</b>三科作答记录分别独立保存在本机浏览器（<code>nk_neike_v1</code> / <code>yk_eye_v3</code> / <code>surgery_ui_v1</code>），不会互相覆盖，也不会上传服务器。更换设备或清理缓存前，请点各科「记录管理 → 导出记录」备份 JSON。主题偏好三科共用，切换科室时自动保持深/浅一致。
+    <b>数据与使用提示：</b>两科作答记录分别独立保存在本机浏览器（<code>yk_eye_v3</code> / <code>surgery_ui_v1</code>），不会互相覆盖，也不会上传服务器。更换设备或清理缓存前，请点各科「记录管理 → 导出记录」备份 JSON。主题偏好两科共用，切换科室时自动保持深/浅一致。
   </div>
 </main>
 
 <footer>
-  <div>原根站旧版内科（4,379 题）已归档停用入口，请统一从上方「进入内科题库」访问最新 4,258 题版本。</div>
+  <div>内科题库入口暂时关闭，不影响已保存的浏览器学习记录。</div>
   <div>如需查看归档旧版西综306：<a href="./西综306题库-网页发布/">西综306题库（旧版存档）</a></div>
 </footer>
 
