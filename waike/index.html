@@ -371,6 +371,15 @@ body .study-overview .study-metrics small{color:#c0d9e4!important}
 .visitorBar .vsep{width:1px;height:12px;background:var(--line)}
 .visitorBar.loading b{color:var(--sub);opacity:.55}.toolbar:not(.expanded)>#sourceChoice{display:none!important}.toolbar.expanded>#sourceChoice{order:5;display:inline-flex!important}body .toolbar.expanded{flex-wrap:wrap!important;height:auto!important;max-height:none!important}body .toolbar #filters,body .toolbar #focusMode{order:0}#visitorBar{margin:20px auto}body .study-overview .trace{pointer-events:none}</style></head>
 <body>
+<div id="bootTip" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg,#eff5f5);color:var(--ink,#163348);transition:opacity .28s ease;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:24px;text-align:center">
+  <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.5px;color:var(--brand,#006e69)">
+    <svg viewBox="0 0 40 28" width="34" height="24" aria-hidden="true"><path d="M1 15H9L13 9L18 25L23 2L28 18L31 15H39" stroke="#14b8a6" stroke-width="2.8" fill="none" stroke-linejoin="round"><animate attributeName="stroke-dasharray" values="0,120;120,0;0,120" dur="1.8s" repeatCount="indefinite"/></path></svg>
+    <span>外科题库正在铺开</span>
+  </div>
+  <p id="bootQuote" style="margin:0;max-width:420px;font-size:15px;line-height:1.7;color:var(--ink2,#374151)"></p>
+  <span style="font-size:12px;color:var(--sub,#536979);letter-spacing:.4px">解剖清晰 · 手稳心定 · 准备开刷</span>
+</div>
+<script>(function(){var q=["多理清一个解剖层面，考场和术野就少一分慌张。","厚厚的外科学，是一题一题刷薄的，稳住慢慢来。","别怕错题，现在暴露的每一个盲区，都是未来的得分点。","先定诊断再谈术式，做题和上台一样讲逻辑。","不用一次记住全部，今天的你已经比昨天更扎实了。","喝口水，深呼吸，像做好无菌准备一样稳住心态。","鉴别诊断是练出来的，每一轮复盘都在长临床直觉。","道阻且长，行则将至——未来那个靠谱的外科医生正在成型。","错一题赚一题，考前踩过的坑，正式上场就不会再踩。","解剖清楚，手稳心定，这一页题刷完就更近一步。"];var el=document.getElementById('bootQuote');if(el)el.textContent=q[Math.floor(Math.random()*q.length)];})();</script>
 <header>
   <div class="brand"><i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 15H9L13 9L18 25L23 2L28 18L31 15H39" stroke="#66e3cc" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></i>外科题库<span class="stat" id="hdrSub"></span></div>
   <div class="stat" id="hdrStat"></div>
@@ -492,10 +501,33 @@ body .study-overview .study-metrics small{color:#c0d9e4!important}
   <div class="lb-hint">点击空白处或按 Esc 关闭</div>
 </div>
 
-<script src="./seed.js?v=20261228-surgery-final"></script>
+<script src="./seed.js?v=local-20261229-fast"></script>
 <script>
 const stageImageIds=new Set(["WK00727","WK00729","WK00731","WK00745","WK00749","WK00342","WK00351","WK00352","WK00368","WK00376","WK00387","WK00409","WK00420","WK00434","WK00457","WK00544","WK00552","WK00569","WK00574","WK00582","WK00605","WK00609","WK00758","WK00795","WK00797","WK00910","WK00927","WK01002","WK01013","WK01017","WK01025","WK01033","WK01052","WK00055","WK00062","WK00090","WK00091","WK00094","WK00109","WK00112","WK00114","WK00147","WK00149","WK00155","WK00207","WK00216","WK00239","WK00241","WK00247","WK07255","WK02299"]);
-const DB = window.NEIKE_SEED;
+const _rawDB = window.NEIKE_SEED;
+const DB = _rawDB.v === 3 ? (() => {
+  const { keys, dictKeys, dict, qrows, ...rest } = _rawDB;
+  const dkSet = new Set(dictKeys);
+  const qs = qrows.map(r => {
+    const o = {};
+    for (let i = 0; i < r.length; i++) {
+      const v = r[i];
+      if (v === null) continue;
+      const k = keys[i];
+      if (k === 'options' && Array.isArray(v)) {
+        o[k] = { A: v[0], B: v[1], C: v[2], D: v[3], E: v[4] };
+      } else if (dkSet.has(k) && typeof v === 'number') {
+        o[k] = dict[k][v];
+      } else if (v && typeof v === 'object' && v.__n === 1) {
+        o[k] = null;
+      } else {
+        o[k] = v;
+      }
+    }
+    return o;
+  });
+  return { ...rest, qs };
+})() : _rawDB;
 const QS = DB.qs, UNITS = DB.units;
 const KEY = 'surgery_ui_v1';
 const THEME_KEY = 'surgery_theme_v1';
@@ -1465,6 +1497,7 @@ window.addEventListener('storagefailure', () => notice('浏览器无法保存记
 renderTree();
 rebuild();
 setFold(localStorage.getItem(FOLD_KEY) === '1');
+const _bt=document.getElementById('bootTip');if(_bt){requestAnimationFrame(()=>{_bt.style.opacity='0';setTimeout(()=>_bt.remove(),300);});}
 updateExportMeta();
 </script>
 
