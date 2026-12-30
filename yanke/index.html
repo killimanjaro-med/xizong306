@@ -535,7 +535,7 @@ body .study-overview .study-metrics small{color:#c0d9e4!important}
       <span class="stat" id="pos"></span>
     </div>
     <div id="stage"></div>
-    <div class="foot"><span id="buildInfo"></span> · 键盘：← → 切题，1–5 选择 A–E，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
+    <div class="foot">键盘：← → 切题，1–5 选择 A–E，空格/回车提交，G 打开答题卡，Esc 关闭 · 答题记录保存在本机浏览器</div>
   </main>
 </div>
 
@@ -1628,7 +1628,7 @@ document.getElementById('wipe').onclick = () => {
   updateExportMeta();
 })();
 </script>
-<script>{const summary=scored.length+" 道练习 · "+QS.filter(q=>q.unscored||!q.answer).length+" 道讨论 · 版本 2026.12.26";document.getElementById("hdrSub").textContent=summary;const info=document.getElementById("buildInfo");if(info)info.textContent=summary;else document.querySelector(".foot")?.append(" · "+summary)}</script><div class="visitorBar loading" id="visitorBar" aria-label="访客统计">
+<div class="visitorBar loading" id="visitorBar" aria-label="访客统计">
   <span class="vi"><b id="vToday">–</b><i>今日访客</i></span>
   <span class="vsep"></span>
   <span class="vi"><b id="vTotal">–</b><i>总访客</i></span>
