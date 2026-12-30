@@ -663,11 +663,16 @@ function sourceMatches(q){
  return !sourceChoice.value||(sourceChoice.value==='own')===own;
 }
 sourceChoice.onchange=()=>{if(studyMode==='random')shuffleOrder();renderTree();rebuild(undefined,true)};
+const ZT2026_KEY = '📝 2026真题';
+const ZT2026_LIST = ["WK05261","WK01873","WK01875","WK01861","WK06734","WK01069","WK01715","WK01714","WK05162","WK05377","WK05378","WK04229","WK05652","WK05653","WK06646","WK07387","WK04618","WK00677","WK07435","WK04174","WK04057","WK03989","WK02761","WK04119","WK03866","WK00605","WK05136","WK06192","WK06678","WK05037","WK03524","WK02129","WK00323","WK03137","WK02300","WK00284","WK01978","WK02055","WK02054","WK01946","WK02013","WK03906","WK02976","WK02980","WK02998","WK04393","WK03871","WK07537","WK05056","WK05057","WK07662","WK07638","WK07639","WK07640","WK07641","WK07654","WK07655","WK07143","WK07144","WK00197","WK04356","WK04697","WK06043","WK04067","WK06178","WK05955","WK06076","WK06305","WK06218","WK05951","WK06026","WK06120","WK05952","WK01530","WK03793","WK02619","WK01551","WK03449","WK03022","WK00564","WK00635","WK01462","WK05330","WK01525","WK01549","WK04921","WK01299","WK02884","WK00453","WK05318","WK05817","WK00950","WK07400","WK05595","WK06086","WK00885","WK05819","WK01780","WK04781","WK01677","WK00994","WK04967","WK00951","WK01576","WK04990","WK01622","WK05836","WK00774","WK07009","WK00807","WK04737","WK04738","WK05874"];
+const ZT2026_ORDER = new Map(ZT2026_LIST.map((id, i) => [id, i]));
 function rawBaseList(){
   const PICK = '🎯 精选题库';
   let list = (filter.sys === PICK)
     ? QS.filter(q => q.p && q.answer && !q.reviewReason)
-    : QS.filter(q => q.answer && !q.reviewReason && (!filter.sys || q.system===filter.sys) && (!filter.unit || q.unit===filter.unit));
+    : (filter.sys === ZT2026_KEY)
+      ? QS.filter(q => ZT2026_ORDER.has(q.id) && q.answer && !q.reviewReason)
+      : QS.filter(q => q.answer && !q.reviewReason && (!filter.sys || q.system===filter.sys) && (!filter.unit || q.unit===filter.unit));
   const level = document.getElementById('syllabusLevel').value;
   list=list.filter(sourceMatches);
   if(level) list = list.filter(q => q.syllabusLevel === level);
@@ -676,6 +681,7 @@ function rawBaseList(){
   if(filter.mode === 'todo') list = list.filter(q => !currentMark(q));
   if(filter.mode === 'fav') list = list.filter(q => state.fav[q.id]);
   if(filter.sys === PICK) list = list.slice().sort((a,b) => wkRankOf(a) - wkRankOf(b));
+  if(filter.sys === ZT2026_KEY) list = list.slice().sort((a,b) => (ZT2026_ORDER.get(a.id) ?? 0) - (ZT2026_ORDER.get(b.id) ?? 0));
   return list;
 }
 function baseList(){
@@ -696,26 +702,29 @@ function shuffleOrder(){
 
 function wkPracticeRows(){
   const selected = filter.sys === '🎯 精选题库';
+  const isZt = filter.sys === ZT2026_KEY;
   const level = document.getElementById('syllabusLevel').value;
-  return QS.filter(q => q.answer && !q.reviewReason && sourceMatches(q) && (!selected || q.p) && (!level || q.syllabusLevel === level));
+  return QS.filter(q => q.answer && !q.reviewReason && sourceMatches(q) && (!selected || q.p) && (!isZt || ZT2026_ORDER.has(q.id)) && (!level || q.syllabusLevel === level));
 }
 function countStatsByUnit(){
   const level = document.getElementById('syllabusLevel').value;
   const unitMap = new Map();
   const sysMap = new Map();
   const pickStat = {total:0, done:0, wrong:0};
+  const ztStat = {total:0, done:0, wrong:0};
   QS.forEach(q => {
     if(!q.answer || q.reviewReason || !sourceMatches(q)) return;
     if(level && q.syllabusLevel !== level) return;
     const m = currentMark(q);
     if(q.p){ pickStat.total++; if(m) pickStat.done++; if(m==='no') pickStat.wrong++; }
+    if(ZT2026_ORDER.has(q.id)){ ztStat.total++; if(m) ztStat.done++; if(m==='no') ztStat.wrong++; }
     const uk = wkDirectoryKey(q.system, q.unit);
     let u = unitMap.get(uk); if(!u){ u={total:0,done:0,wrong:0}; unitMap.set(uk,u); }
     u.total++; if(m) u.done++; if(m==='no') u.wrong++;
     let s = sysMap.get(q.system); if(!s){ s={total:0,done:0,wrong:0}; sysMap.set(q.system,s); }
     s.total++; if(m) s.done++; if(m==='no') s.wrong++;
   });
-  return {unitMap, sysMap, pickStat};
+  return {unitMap, sysMap, pickStat, ztStat};
 }
 function formatCntHtml(st){
   const prog = st.done > 0 ? `<span class="done">${st.done}</span>/${st.total}` : `${st.total}`;
@@ -725,10 +734,10 @@ function formatCntHtml(st){
 function refreshTreeCounts(){
   const tree = document.getElementById('tree');
   if(!tree) return;
-  const {unitMap, sysMap, pickStat} = countStatsByUnit();
+  const {unitMap, sysMap, pickStat, ztStat} = countStatsByUnit();
   tree.querySelectorAll('.unit').forEach(el => {
     const s = el.dataset.sys, u = el.dataset.unit;
-    const st = (!u && s==='🎯 精选题库') ? pickStat : (unitMap.get(wkDirectoryKey(s,u)) || {total:0,done:0,wrong:0});
+    const st = (!u && s==='🎯 精选题库') ? pickStat : (!u && s===ZT2026_KEY) ? ztStat : (unitMap.get(wkDirectoryKey(s,u)) || {total:0,done:0,wrong:0});
     const old = el.querySelector('.cntWrap');
     if(old) old.outerHTML = formatCntHtml(st);
   });
@@ -778,7 +787,7 @@ function renderTree(){
   const box = document.getElementById('tree');
   const aside = document.getElementById('aside');
   const keepTop = aside ? aside.scrollTop : 0;
-  const {unitMap, sysMap, pickStat} = countStatsByUnit();
+  const {unitMap, sysMap, pickStat, ztStat} = countStatsByUnit();
   const bySys = {};
   UNITS.forEach(u => {
     const st = unitMap.get(wkDirectoryKey(u.sys, u.unit)) || {total:0,done:0,wrong:0};
@@ -790,6 +799,10 @@ function renderTree(){
   if(DB.pickN){
     const onP = filter.sys==='🎯 精选题库' ? ' active pinned' : '';
     html += `<div class="unit pick${onP}" data-sys="🎯 精选题库" data-unit=""><span class="utitle">🎯 期末精选${onP?' <span class="pin">📌</span>':''}</span>${formatCntHtml(pickStat)}</div>`;
+  }
+  {
+    const onZ = filter.sys===ZT2026_KEY ? ' active pinned' : '';
+    html += `<div class="unit pick${onZ}" data-sys="${esc(ZT2026_KEY)}" data-unit=""><span class="utitle">📝 2026真题${onZ?' <span class="pin">📌</span>':''}</span>${formatCntHtml(ztStat)}</div>`;
   }
   for(const sys in bySys){
     const st = sysMap.get(sys) || {total:0,done:0,wrong:0};
@@ -809,7 +822,7 @@ function renderTree(){
   });
   box.querySelectorAll('.unit').forEach(el => el.onclick = () => {
     const s = el.dataset.sys, u = el.dataset.unit;
-    const enteringPick = !u && s==='🎯 精选题库' && filter.sys!==s;
+    const enteringPick = !u && (s==='🎯 精选题库' || s===ZT2026_KEY) && filter.sys!==s;
     if(!u){ filter.sys = (filter.sys===s ? '' : s); filter.unit = ''; }
     else if(filter.sys===s && filter.unit===u){ filter.unit = ''; }
     else { filter.sys = s; filter.unit = u; }
@@ -826,7 +839,8 @@ function updatePin(){
   const railCnt = document.getElementById('railCnt');
   const pinned = !!(filter.sys || filter.unit);
   const isPick = filter.sys === '🎯 精选题库';
-  const title = isPick ? '期末精选 · 大纲重点' : (filter.unit ? (filter.sys + ' · ' + filter.unit) : (filter.sys ? filter.sys + ' · 全部单元' : ''));
+  const isZt = filter.sys === ZT2026_KEY;
+  const title = isPick ? '期末精选 · 大纲重点' : isZt ? '2026真题 · 回忆匹配' : (filter.unit ? (filter.sys + ' · ' + filter.unit) : (filter.sys ? filter.sys + ' · 全部单元' : ''));
   lbl.textContent = pinned ? title : '未固定目录';
   lbl.classList.toggle('off', !pinned);
   clear.style.display = pinned ? '' : 'none';
