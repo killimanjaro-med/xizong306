@@ -802,7 +802,7 @@ function renderTree(){
   }
   {
     const onZ = filter.sys===ZT2026_KEY ? ' active pinned' : '';
-    html += `<div class="unit pick${onZ}" data-sys="${esc(ZT2026_KEY)}" data-unit=""><span class="utitle">📝 2026真题${onZ?' <span class="pin">📌</span>':''}</span>${formatCntHtml(ztStat)}</div>`;
+    html += `<div class="unit pick${onZ}" data-sys="${esc(ZT2026_KEY)}" data-unit=""><span class="utitle">📝 根据26真题回忆筛选${onZ?' <span class="pin">📌</span>':''}</span>${formatCntHtml(ztStat)}</div>`;
   }
   for(const sys in bySys){
     const st = sysMap.get(sys) || {total:0,done:0,wrong:0};
@@ -840,7 +840,7 @@ function updatePin(){
   const pinned = !!(filter.sys || filter.unit);
   const isPick = filter.sys === '🎯 精选题库';
   const isZt = filter.sys === ZT2026_KEY;
-  const title = isPick ? '期末精选 · 大纲重点' : isZt ? '2026真题 · 回忆匹配' : (filter.unit ? (filter.sys + ' · ' + filter.unit) : (filter.sys ? filter.sys + ' · 全部单元' : ''));
+  const title = isPick ? '期末精选 · 大纲重点' : isZt ? '根据26真题回忆筛选' : (filter.unit ? (filter.sys + ' · ' + filter.unit) : (filter.sys ? filter.sys + ' · 全部单元' : ''));
   lbl.textContent = pinned ? title : '未固定目录';
   lbl.classList.toggle('off', !pinned);
   clear.style.display = pinned ? '' : 'none';
